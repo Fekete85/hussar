@@ -54,9 +54,11 @@ public struct LichessAuth: Sendable {
     }
 
     /// Full sign-in: opens the browser (via `open`), waits for the loopback redirect, exchanges the code.
-    public func signIn(open: @Sendable (URL) -> Void, transport: LichessTransport = URLSessionTransport(), userAgent: String) async throws -> String {
+    /// `iconPNG`: the app icon for the page the browser shows after the redirect.
+    public func signIn(open: @Sendable (URL) -> Void, transport: LichessTransport = URLSessionTransport(), userAgent: String,
+                       iconPNG: Data? = nil) async throws -> String {
         let verifier = Self.codeVerifier(), state = UUID().uuidString
-        let receiver = try LoopbackReceiver(state: state)
+        let receiver = try LoopbackReceiver(state: state, iconPNG: iconPNG)
         let redirect = "http://localhost:\(receiver.port)/"
         open(authorizeURL(redirect: redirect, challenge: Self.codeChallenge(verifier), state: state))
         let code = try await receiver.code(timeout: .seconds(600))
@@ -82,11 +84,13 @@ final class LoopbackReceiver: @unchecked Sendable {
     let listener: NWListener
     let port: UInt16
     private let state: String
+    private let iconPNG: Data?
     private var continuation: CheckedContinuation<String, Error>?
     private let lock = NSLock()
 
-    init(state: String) throws {
+    init(state: String, iconPNG: Data? = nil) throws {
         self.state = state
+        self.iconPNG = iconPNG
         let params = NWParameters.tcp
         params.requiredLocalEndpoint = NWEndpoint.hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: params)
@@ -127,12 +131,66 @@ final class LoopbackReceiver: @unchecked Sendable {
             let path = req.split(separator: " ").dropFirst().first.map(String.init) ?? ""
             let items = URLComponents(string: "http://x" + path)?.queryItems ?? []
             let code = items.first { $0.name == "state" }?.value == state ? items.first { $0.name == "code" }?.value : nil
-            let body = code != nil ? "<h2>Hussar: signed in.</h2><p>You can close this tab.</p>" : "<h2>Hussar: sign-in failed.</h2>"
+            let hungarian = req.lowercased().range(of: "accept-language:[^\\r\\n]*?\\bhu", options: .regularExpression) != nil
+                && !(req.lowercased().range(of: "accept-language: *en", options: .regularExpression) != nil)
+            let body = SignInPage.html(success: code != nil, hungarian: hungarian, iconPNG: self.iconPNG)
             let resp = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: \(body.utf8.count)\r\nConnection: close\r\n\r\n\(body)"
             conn.send(content: Data(resp.utf8), completion: .contentProcessed { _ in conn.cancel() })
             if let code {
                 self.lock.withLock { self.continuation?.resume(returning: code); self.continuation = nil }
             }
         }
+    }
+}
+
+/// The page the browser shows after the Lichess redirect: the app's look (ivory, forest green,
+/// gold), its icon, light and dark mode, English or Hungarian by the browser's language.
+enum SignInPage {
+    static func html(success: Bool, hungarian hu: Bool, iconPNG: Data?) -> String {
+        let title = success ? (hu ? "Bejelentkeztél a Lichessbe" : "You are signed in to Lichess")
+                            : (hu ? "A bejelentkezés nem sikerült" : "Sign-in did not work")
+        let text = success ? (hu ? "A Huszár már eléri a fiókodat: játszhatsz, és fogadhatod a kihívásokat. Ezt a lapot nyugodtan bezárhatod, és visszatérhetsz az alkalmazásba."
+                                 : "Hussar can now use your account: play, and receive challenges. You can close this tab and go back to the app.")
+                           : (hu ? "Zárd be ezt a lapot, és próbáld újra a Huszárban: Lichess → Bejelentkezés."
+                                 : "Close this tab and try again in Hussar: Lichess → Sign in.")
+        let note = hu ? "A belépési kulcs csak a Mac kulcskarikájában van; a Lichess-játszmákban a Huszár semmilyen segítséget nem ad."
+                      : "Your token stays in this Mac's keychain. In Lichess games Hussar gives no assistance of any kind."
+        let icon = iconPNG.map { "<img class=\"icon\" src=\"data:image/png;base64,\($0.base64EncodedString())\" alt=\"\">" }
+            ?? "<div class=\"icon fallback\">♞</div>"
+        let badge = success ? "<div class=\"badge ok\">✓</div>" : "<div class=\"badge fail\">!</div>"
+        return """
+        <!DOCTYPE html><html lang="\(hu ? "hu" : "en")"><head><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1"><title>Hussar – \(title)</title>
+        <style>
+        :root { --bg:#F4EEE1; --card:#FFFDF8; --ink:#2B2B2B; --muted:#6B6457; --forest:#2F4A3A; --gold:#C9A24A; --brick:#B5523B;
+                --sq1:#F4E8D8; --sq2:#94AA8F; color-scheme: light dark; }
+        @media (prefers-color-scheme: dark) { :root { --bg:#1C211E; --card:#262C28; --ink:#EEE8DC; --muted:#A9A397; --sq1:#2C332E; --sq2:#344238; } }
+        * { box-sizing: border-box; }
+        body { margin:0; min-height:100vh; display:grid; place-items:center; font:16px/1.5 -apple-system, "SF Pro Text", system-ui, sans-serif;
+               color:var(--ink); background:var(--bg);
+               background-image: conic-gradient(var(--sq1) 25%, var(--sq2) 0 50%, var(--sq1) 0 75%, var(--sq2) 0);
+               background-size: 96px 96px; background-blend-mode: normal; }
+        body::before { content:""; position:fixed; inset:0; background:var(--bg); opacity:.88; }
+        .card { position:relative; width:min(460px, 92vw); padding:40px 36px 30px; text-align:center; background:var(--card);
+                border-radius:22px; box-shadow: 0 20px 60px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05);
+                animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+        .iconwrap { position:relative; width:112px; height:112px; margin:0 auto 18px; }
+        .icon { width:112px; height:112px; border-radius:24px; }
+        .fallback { display:grid; place-items:center; font-size:64px; background:var(--forest); color:var(--gold); }
+        .badge { position:absolute; right:-8px; bottom:-8px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+                 color:#fff; font-weight:700; font-size:20px; border:3px solid var(--card); animation: pop .4s .35s both; }
+        .ok { background:var(--forest); } .fail { background:var(--brick); }
+        h1 { margin:0 0 10px; font-size:24px; letter-spacing:-.01em; color:var(--forest); }
+        @media (prefers-color-scheme: dark) { h1 { color:var(--gold); } }
+        p { margin:0 0 14px; } .note { font-size:13px; color:var(--muted); margin-top:22px; padding-top:16px; border-top:1px solid rgba(127,127,127,.2); }
+        .brand { font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:12px; color:var(--gold); margin-bottom:6px; }
+        @keyframes rise { from { opacity:0; transform: translateY(14px) scale(.98); } to { opacity:1; transform:none; } }
+        @keyframes pop { from { opacity:0; transform: scale(.4); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .card, .badge { animation:none; } }
+        </style></head><body>
+        <main class="card"><div class="iconwrap">\(icon)\(badge)</div>
+        <div class="brand">\(hu ? "Huszár" : "Hussar")</div><h1>\(title)</h1><p>\(text)</p>\(success ? "<p class=\"note\">\(note)</p>" : "")</main>
+        </body></html>
+        """
     }
 }

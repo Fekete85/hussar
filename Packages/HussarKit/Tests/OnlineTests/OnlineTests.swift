@@ -151,3 +151,20 @@ struct LoopbackTests {
         #expect(try await code == "abc")
     }
 }
+
+@Suite("Signed-in page")
+struct SignInPageTests {
+    @Test func languageAndOutcome() throws {
+        let png = Data([0x89, 0x50, 0x4E, 0x47])
+        let hu = SignInPage.html(success: true, hungarian: true, iconPNG: png)
+        #expect(hu.contains("Bejelentkeztél a Lichessbe") && hu.contains("data:image/png;base64,") && hu.contains("prefers-color-scheme: dark"))
+        let en = SignInPage.html(success: false, hungarian: false, iconPNG: nil)
+        #expect(en.contains("Sign-in did not work") && en.contains("♞"))
+        if let dir = ProcessInfo.processInfo.environment["HUSSAR_DUMP_PAGE"] {   // visual check
+            let icon = try? Data(contentsOf: URL(fileURLWithPath: dir + "/icon.png"))
+            for (name, ok, h) in [("ok-hu", true, true), ("ok-en", true, false), ("fail-en", false, false)] {
+                try SignInPage.html(success: ok, hungarian: h, iconPNG: icon).write(toFile: "\(dir)/\(name).html", atomically: true, encoding: .utf8)
+            }
+        }
+    }
+}

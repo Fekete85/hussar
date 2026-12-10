@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 – 2026-12-10
+- The browser page after the Lichess sign-in has the app's look: its icon, ivory and forest green
+  over a faint board pattern, light and dark mode, English or Hungarian by the browser's language;
+  a clear page when sign-in fails.
+
 ## 1.1.1 – 2026-12-10
 - **Fix:** Lichess sign-in redirected to `localhost:0` and never completed: the local sign-in
   listener got its connection handler after it was started, so it never became ready. The handler

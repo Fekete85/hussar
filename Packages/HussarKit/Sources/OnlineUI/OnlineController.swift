@@ -57,6 +57,18 @@ public final class OnlineController {
 
     // MARK: Sign-in
 
+    /// The app icon as PNG (256 px) for the browser's "signed in" page.
+    static func appIconPNG() -> Data? {
+        let img = NSApp?.applicationIconImage ?? NSImage()
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 256, pixelsHigh: 256, bitsPerSample: 8, samplesPerPixel: 4,
+                                         hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return nil }
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        img.draw(in: NSRect(x: 0, y: 0, width: 256, height: 256))
+        NSGraphicsContext.restoreGraphicsState()
+        return rep.representation(using: .png, properties: [:])
+    }
+
     public func signIn() {
         guard !offline else { status = .offline("offline"); return }
         status = .signingIn
@@ -65,7 +77,7 @@ public final class OnlineController {
         Task {
             do {
                 let token = try await auth.signIn(open: { url in DispatchQueue.main.async { NSWorkspace.shared.open(url) } },
-                                                  transport: transport, userAgent: ua)
+                                                  transport: transport, userAgent: ua, iconPNG: Self.appIconPNG())
                 TokenStore.save(token)
                 connect(token: token)
             } catch {
