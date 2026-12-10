@@ -64,7 +64,9 @@ public enum GroundingValidator {
             let moving = f.moveFacts.contains { $0.piece == claim.piece && ($0.to == claim.square || $0.from == claim.square) }
             if !pairs.contains(key) && !moving { errs.append("\(claim.piece.rawValue) on \(claim.square)"); continue }
             if let mine = claim.mine {
-                let possible = owners[key] ?? ownerOfMover(f, claim).map { [$0] } ?? []
+                var possible = owners[key] ?? ownerOfMover(f, claim).map { [$0] } ?? []
+                // a piece the facts capture there (on a later board of a line) belongs to the other side
+                possible.formUnion(f.moveFacts.filter { $0.captured == claim.piece && $0.capturedSquare == claim.square }.map { $0.color.opposite })
                 if !possible.isEmpty && !possible.contains(mine ? f.player : f.player.opposite) {
                     errs.append("owner of \(claim.piece.rawValue) on \(claim.square)")
                 }

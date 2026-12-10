@@ -43,7 +43,12 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
     0.10/0.20/0.30), `FactSet` / `PositionFacts` (all facts from code), `GroundingValidator`
     (squares, SAN, piece-on-square, ownership from the real boards, numbers, HU terms),
     `CoachService` (LM Studio, `reasoning_effort: none`, ttl, one retry, then `Templates` EN/HU),
-    recap and chat answers. Never imported by online modules.
+    recap and chat answers. 1.1: `MovePurpose` (aims of a move, code only: captures, threats via
+    null-move, stops, develops, centre, castling, open file, passed pawn, prepares), `Candidate`
+    (MultiPV hint alternatives, cp win-chance drop < 0.05 / < 0.10), `PlanFacts`, `WhyFacts`
+    (mine / theirs), `Ground`/`GroundBuilder` (grounding over several boards), `PurposeTemplates`,
+    `ExplainPrompt`; recorded live answers with their facts in `Fixtures/recorded-explain.json`.
+    Never imported by online modules.
   - `Training` – `PuzzleStore` (read-only SQLite, `Models/puzzles.sqlite`), `PuzzleSession`,
     `SpacedRepetition` (SM-2 variant, 20/day), `EndgameDrill` (positions checked with Stockfish),
     `OpeningBook`, `Calibration`.
