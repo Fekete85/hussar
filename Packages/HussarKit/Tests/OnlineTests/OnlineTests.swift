@@ -138,3 +138,16 @@ struct SameTimeControlTests {
         #expect(state(initial: nil, inc: 0, days: nil).sameTimeControlSeek == nil)
     }
 }
+
+@Suite("Sign-in loopback")
+struct LoopbackTests {
+    /// 1.1.0 regression: the listener never became ready, the redirect went to localhost:0.
+    @Test func listensOnARealPortAndReturnsTheCode() async throws {
+        let r = try LoopbackReceiver(state: "s1")
+        #expect(r.port != 0)
+        async let code = r.code(timeout: .seconds(10))
+        let (data, _) = try await URLSession.shared.data(from: URL(string: "http://localhost:\(r.port)/?code=abc&state=s1")!)
+        #expect(String(decoding: data, as: UTF8.self).contains("signed in"))
+        #expect(try await code == "abc")
+    }
+}

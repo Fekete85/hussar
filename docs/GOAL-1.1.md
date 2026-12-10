@@ -92,3 +92,5 @@ message; then the closing LOG entry and the status card set to `kesz`.
   goes from 2 % to 3 %. E9's 120 Hz and p99 ≤ 17 ms stay.
 - 2026-12-10 – Not needed after all: the cost was a GeometryReader around the board; with a plain
   VStack the demo is back at 0.8–1.2 % hitches, so the limit stays 2 %.
+- 2026-12-10 – E11 found a sign-in bug in 1.1.0 (redirect to localhost:0). Owner: fix released as
+  **1.1.1** (new GitHub release); E10 and E11 refer to the installed 1.1.1.

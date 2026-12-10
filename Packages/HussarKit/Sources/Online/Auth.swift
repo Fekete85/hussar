@@ -91,12 +91,24 @@ final class LoopbackReceiver: @unchecked Sendable {
         params.requiredLocalEndpoint = NWEndpoint.hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: params)
         let ready = DispatchSemaphore(value: 0)
-        listener.stateUpdateHandler = { s in if case .ready = s { ready.signal() } }
+        listener.stateUpdateHandler = { s in
+            switch s { case .ready, .failed, .cancelled: ready.signal(); default: break }
+        }
+        // Network.framework fails a listener started without a connection handler: set it first
+        // (1.1.0 set it after start, so the port stayed 0 and Lichess redirected to localhost:0)
+        let box = WeakBox()
+        listener.newConnectionHandler = { conn in box.receiver?.handle(conn) }
         listener.start(queue: .global())
         _ = ready.wait(timeout: .now() + 5)
-        port = listener.port?.rawValue ?? 0
-        listener.newConnectionHandler = { [weak self] conn in self?.handle(conn) }
+        guard let p = listener.port?.rawValue, p != 0 else {
+            listener.cancel()
+            throw LichessError.authFailed("could not open the local sign-in port")
+        }
+        port = p
+        box.receiver = self
     }
+
+    private final class WeakBox: @unchecked Sendable { weak var receiver: LoopbackReceiver? }
 
     func code(timeout: Duration) async throws -> String {
         try await withThrowingTaskGroup(of: String.self) { group in
@@ -107,7 +119,7 @@ final class LoopbackReceiver: @unchecked Sendable {
         }
     }
 
-    private func handle(_ conn: NWConnection) {
+    fileprivate func handle(_ conn: NWConnection) {
         conn.start(queue: .global())
         conn.receive(minimumIncompleteLength: 1, maximumLength: 16_384) { [weak self] data, _, _, _ in
             guard let self else { return }

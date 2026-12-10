@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-10
+- **Fix:** Lichess sign-in redirected to `localhost:0` and never completed: the local sign-in
+  listener got its connection handler after it was started, so it never became ready. The handler
+  is now set first; if no port opens, sign-in reports an error instead of opening a broken link.
+
 ## 1.1.0 – 2026-12-10
 From the owner's feedback on 1.0 ([brief](docs/GOAL-1.1.md), [design](docs/design/v1.1-coach-and-board.md)).
 
