@@ -88,7 +88,7 @@ public final class ReviewController {
     /// "Retry your mistake": the position before the move becomes a puzzle (solution = the better move).
     public func retry(_ item: ReviewItem) {
         guard let before = try? GameState(fen: game.startFEN, uciMoves: Array(game.uciMoves.prefix(item.ply))) else { return }
-        try? store?.addCard(id: cardID(item), kind: "mistake", fen: before.fen, solution: [item.facts.best.uci],
+        _ = try? store?.addCard(id: cardID(item), kind: "mistake", fen: before.fen, solution: [item.facts.best.uci],
                             themes: item.facts.bestMotifs.map(\.kind.rawValue), rating: 0)
         added.insert(cardID(item))
     }

@@ -32,6 +32,13 @@ targets:
         buildPhase: resources
       - path: Models/puzzles.sqlite
         buildPhase: resources
+      - path: Licenses
+        type: folder
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
       - path: Models/stockfish
         buildPhase:
           copyFiles:

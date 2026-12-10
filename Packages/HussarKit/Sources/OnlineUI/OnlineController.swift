@@ -234,6 +234,7 @@ public final class OnlineController {
     }
 
     private func notify(title: String, body: String) {
+        Sounds.play(.notify)
         guard !NSApp.isActive else { return }
         let content = UNMutableNotificationContent()
         content.title = title; content.body = body; content.sound = .default

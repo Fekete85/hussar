@@ -104,7 +104,7 @@ public final class PuzzleController {
             board.animateLastMove(of: shown)
             session = s
             feedback = s.result == .solved ? .solved : .correct
-            if let reply = attempt.reply {
+            if attempt.reply != nil {
                 board.movableSide = nil
                 let final = s.game
                 Task { [weak self] in
@@ -140,7 +140,7 @@ public final class PuzzleController {
             try? store?.saveCards()
         } else if !solved, s.puzzle.rating > 0 {
             // a missed puzzle comes back tomorrow
-            try? store?.addCard(id: "puzzle-\(s.puzzle.id)", kind: "puzzle", fen: s.puzzle.fen, solution: s.puzzle.moves,
+            _ = try? store?.addCard(id: "puzzle-\(s.puzzle.id)", kind: "puzzle", fen: s.puzzle.fen, solution: s.puzzle.moves,
                                 themes: s.puzzle.themes, rating: s.puzzle.rating, due: .now.addingTimeInterval(missedDelay))
         }
         board.movableSide = nil

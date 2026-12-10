@@ -1,5 +1,6 @@
 import SwiftUI
 import L10n
+import BoardUI
 import LocalUI
 import Coach
 import ServiceManagement
@@ -7,6 +8,7 @@ import ServiceManagement
 public struct SettingsView: View {
     @AppStorage(L10n.overrideKey) private var language = "system"
     @AppStorage("showCoordinates") private var showCoordinates = true
+    @AppStorage(Sounds.enabledKey) private var sounds = true
     @AppStorage(LLMPreferences.enabledKey) private var llmEnabled = true
     @AppStorage(LLMPreferences.endpointKey) private var llmEndpoint = LLMSettings().endpoint.absoluteString
     @AppStorage(LLMPreferences.modelKey) private var llmModel = LLMSettings().model
@@ -30,6 +32,7 @@ public struct SettingsView: View {
             }
             .accessibilityIdentifier("settings-language")
             Toggle(isOn: $showCoordinates) { Text("Show coordinates", bundle: .l10n) }
+            Toggle(isOn: $sounds) { Text("Sounds", bundle: .l10n) }
             Toggle(isOn: $showMenuBar) { Text("Show Lichess games in the menu bar", bundle: .l10n) }
             Toggle(isOn: $launchAtLogin) { Text("Open at login", bundle: .l10n) }
                 .onChange(of: launchAtLogin) { _, on in

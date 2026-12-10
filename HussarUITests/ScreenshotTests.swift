@@ -39,6 +39,19 @@ final class ScreenshotTests: XCTestCase {
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES '^[a-h][1-8].*'"), object: card)], timeout: 20)
         sleep(1) // arrow draw-in animation
         try save("learn-hint", lang)
+        // the capture animation, caught mid-flight
+        app.terminate()
+        let demo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../Fixtures/demo-italian.pgn").standardized
+        launch(lang, extra: ["-demoPGN", demo.path])
+        square("c3").click(); square("b2").click()      // …Bxb2 captures a pawn
+        usleep(150_000)
+        try save("capture", lang)
+        app.terminate()
+        launch(lang)
+        app.buttons["new-game"].firstMatch.click()
+        app.buttons["newgame-start"].click()
+        square("e2").click(); square("e4").click()
+        _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: app.buttons["hint"])], timeout: 20)
         app.radioButtons.element(boundBy: 1).click()           // Coach tab
         app.buttons["coach-why"].click()
         _ = app.descendants(matching: .any)["coach-answer"].firstMatch.waitForExistence(timeout: 30)

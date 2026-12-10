@@ -1,0 +1,12 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "About Hussar" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About Hussar" } },
+        "hu" : { "stringUnit" : { "state" : "translated", "value" : "A Huszár névjegye" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

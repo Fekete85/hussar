@@ -16,6 +16,16 @@ public struct RootView: View {
     public var body: some View {
         content
             .modifier(LocaleOverride(setting: language))
+            .overlay(alignment: .bottomTrailing) {
+                if FrameStats.enabled {
+                    // performance test hook: frame statistics since the last reset
+                    TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+                        Text(verbatim: " ").accessibilityIdentifier("hook-frames").accessibilityValue(FrameStats.shared.summary)
+                    }
+                    Button { FrameStats.shared.reset() } label: { Text(verbatim: " ") }
+                        .buttonStyle(.plain).accessibilityIdentifier("hook-frames-reset")
+                }
+            }
             .onAppear { app.coachLanguage = coachLanguage }
             .onChange(of: language) { _, _ in app.coachLanguage = coachLanguage }
     }
@@ -101,7 +111,8 @@ struct WelcomeView: View {
     let start: () -> Void
     var body: some View {
         VStack(spacing: 16) {
-            Image(systemName: "checkerboard.rectangle").font(.system(size: 56)).foregroundStyle(Theme.forest)
+            Art.image("welcome").resizable().scaledToFit().frame(maxWidth: 420)
+                .accessibilityHidden(true)
             Text("Welcome to Hussar", bundle: .l10n).font(.largeTitle.weight(.semibold))
             Text("A calm place to learn chess. No clock unless you want one.", bundle: .l10n)
                 .foregroundStyle(.secondary)
@@ -123,7 +134,7 @@ struct HistoryView: View {
         Group {
             if games.isEmpty {
                 VStack(spacing: 10) {
-                    Image(systemName: "tray").font(.system(size: 40)).foregroundStyle(.secondary)
+                    Art.image("empty").resizable().scaledToFit().frame(width: 180).accessibilityHidden(true)
                     Text("No games yet", bundle: .l10n).font(.title3)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

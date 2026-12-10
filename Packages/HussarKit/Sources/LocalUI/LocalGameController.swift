@@ -344,3 +344,5 @@ public final class LocalGameController {
         board.movableSide = hasOpponent ? (game.sideToMove == record.playerColor ? game.sideToMove : nil) : game.sideToMove
     }
 }
+
+

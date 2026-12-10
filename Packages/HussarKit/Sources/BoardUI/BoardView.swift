@@ -42,16 +42,16 @@ extension NotationLanguage {
 
 public struct BoardView: View {
     @Bindable var model: BoardModel
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { systemReduceMotion || Motion.forced }
     @Environment(\.locale) private var locale
     @State private var drag: (id: Int, from: Sq, location: CGPoint)?
     @State private var shake: CGFloat = 0
+    @AppStorage("showCoordinates") private var coordinatesSetting = true
 
     public init(model: BoardModel) { self.model = model }
 
-    private var moveAnimation: Animation {
-        reduceMotion ? .easeInOut(duration: 0.12) : .spring(duration: 0.26, bounce: 0.12)
-    }
+    private var moveAnimation: Animation { Motion.move(reduce: reduceMotion) }
 
     public var body: some View {
         GeometryReader { geo in
@@ -77,9 +77,17 @@ public struct BoardView: View {
                         .position(drag?.id == item.id ? drag!.location : center(item.square, s))
                         .scaleEffect(drag?.id == item.id ? 1.12 : 1)
                         .zIndex(drag?.id == item.id ? 10 : 1)
-                        .transition(reduceMotion ? .opacity : .scale(scale: 0.4).combined(with: .opacity))
+                        // a captured piece just fades here; its farewell is the CaptureBurst below
+                        .transition(.opacity)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
+                }
+                ForEach(model.captures) { fx in
+                    CaptureBurst(piece: fx.piece, size: s, away: direction(from: fx.fromSquare, to: fx.square, s), reduceMotion: reduceMotion)
+                        .position(center(fx.square, s))
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                        .zIndex(5)
                 }
                 ArrowLayer(arrows: model.arrows, square: s, center: { center($0, s) }, reduceMotion: reduceMotion)
                     .allowsHitTesting(false)
@@ -90,6 +98,7 @@ public struct BoardView: View {
                         .zIndex(20)
                 }
                 accessibilityGrid(s)
+                if FrameStats.enabled { FrameProbe().frame(width: 1, height: 1).allowsHitTesting(false) }
             }
             .frame(width: side, height: side)
             .contentShape(Rectangle())
@@ -119,7 +128,7 @@ public struct BoardView: View {
                     ctx.fill(Path(r), with: .color(Theme.forest.opacity(0.22)))
                 }
             }
-            guard model.showCoordinates else { return }
+            guard model.showCoordinates && coordinatesSetting else { return }
             let font = Font.system(size: max(9, s * 0.16), weight: .semibold, design: .rounded)
             for i in 0..<8 {
                 // rank numbers on the left edge, file letters on the bottom edge
@@ -185,7 +194,7 @@ public struct BoardView: View {
                           model.beginDrag(at: start) {
                     // a quick flick arrives as start + end only: still a drag move
                     var t = Transaction(); t.disablesAnimations = true
-                    withTransaction(t) { model.drop(from: start, on: end) }
+                    withTransaction(t) { _ = model.drop(from: start, on: end) }
                 } else if let sq = square(at: g.location, s) {
                     model.tap(sq)
                 }
@@ -221,6 +230,13 @@ public struct BoardView: View {
         return displaySquare(col: col, row: row)
     }
 
+    /// Unit vector on screen from one square towards another (the direction a victim is knocked).
+    private func direction(from a: Sq, to b: Sq, _ s: CGFloat) -> CGVector {
+        let p = center(a, s), q = center(b, s)
+        let dx = q.x - p.x, dy = q.y - p.y, len = max(hypot(dx, dy), 1)
+        return CGVector(dx: dx / len, dy: dy / len)
+    }
+
     /// The picker hangs from the promotion square towards the centre of the board.
     private func promotionAnchor(_ to: Sq, color: PieceColor, _ s: CGFloat) -> CGPoint {
         let c = center(to, s)
@@ -241,6 +257,41 @@ struct PieceView: View {
             .shadow(color: .black.opacity(0.18), radius: 1.5, y: 1)
             .id(piece) // a promotion swaps the image with a cross-fade
             .transition(.opacity)
+    }
+}
+
+/// A capture: the victim tips over and is knocked away from the attacker while a gold ring spreads
+/// on the square. With Reduce Motion: a quick fade only.
+struct CaptureBurst: View {
+    let piece: BoardPiece
+    let size: CGFloat
+    let away: CGVector
+    let reduceMotion: Bool
+    @State private var t: CGFloat = 0
+
+    var body: some View {
+        ZStack {
+            if !reduceMotion {
+                Circle()
+                    .stroke(Theme.gold.opacity(0.9 * (1 - t)), lineWidth: size * 0.06 * (1 - t) + 1)
+                    .frame(width: size * (0.4 + 0.9 * t), height: size * (0.4 + 0.9 * t))
+                ForEach(0..<6, id: \.self) { i in
+                    let a = Double(i) / 6 * 2 * .pi
+                    Circle().fill(Theme.gold.opacity(0.8 * (1 - t)))
+                        .frame(width: size * 0.07, height: size * 0.07)
+                        .offset(x: cos(a) * size * 0.55 * t, y: sin(a) * size * 0.55 * t)
+                }
+            }
+            PieceView(piece: piece)
+                .frame(width: size * 0.9, height: size * 0.9)
+                .rotationEffect(.degrees(reduceMotion ? 0 : Double(away.dx >= 0 ? 35 : -35) * t))
+                .scaleEffect(reduceMotion ? 1 : 1 - 0.35 * t)
+                .offset(x: reduceMotion ? 0 : away.dx * size * 0.6 * t, y: reduceMotion ? 0 : away.dy * size * 0.6 * t - size * 0.15 * sin(.pi * t))
+                .opacity(1 - t)
+        }
+        .onAppear {
+            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .easeOut(duration: 0.55)) { t = 1 }
+        }
     }
 }
 

@@ -14,7 +14,10 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
 - Tests: `scripts/test.sh` (all, prints `RESULT:`) · `scripts/test.sh --unit` · package only:
   `cd Packages/HussarKit && swift test`
 - Strings: edit `l10n/strings.tsv` → `python3 scripts/tools/l10n.py build` (check runs in test.sh)
-- Screenshots: `scripts/shot.sh <name> <en|hu> [-- -demoPGN <file>]`
+- Screenshots: `scripts/screenshots.sh` (window only, EN + HU) · `scripts/shot.sh <name> <en|hu>`
+- Release: `scripts/package.sh` (sign, notarize with the keychain profile, staple, DMG)
+- Performance (D11): `PerformanceUITests` – the app plays a line itself (`-perfDemo`) while a display
+  link records frame times (`-frameStats`); `-reduceMotion` forces the reduced path
 
 ## Layout
 - `Hussar/` – app target: `HussarApp` + `AppDelegate` (AppKit main window hosting `RootView`;
@@ -27,7 +30,9 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
     `GameStore` (main actor). `-uitest` = in-memory, `-uitestStore <dir>` = folder.
   - `BoardUI` – `BoardModel` (stable piece identities → animations; `sync` matches pieces,
     `apply` moves exactly the pieces of a move), `BoardView` (Canvas squares, pieces, drag,
-    arrows, promotion picker, check glow, VoiceOver squares `square-e4`), piece SVGs.
+    arrows, promotion picker, check glow, capture burst, VoiceOver squares `square-e4`), piece SVGs,
+    `Art` (illustrations), `Sounds` (per-piece effects, played off the main thread – on it they cost
+    12–20 ms a move), `FrameStats`/`Motion`.
   - `L10n` – the single String Catalog (generated) + `L10n.string(_:locale:)`.
   - `Engine` – `StockfishEngine` actor (UCI subprocess, lazy start, `shutdown()` when inactive;
     scores are Stockfish-normalised: 100 cp ≈ 50 % win chance).

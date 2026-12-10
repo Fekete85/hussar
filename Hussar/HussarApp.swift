@@ -12,6 +12,11 @@ struct HussarApp: App {
         Settings {
             SettingsView()
         }
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button(String(localized: "About Hussar")) { AppDelegate.showAbout() }
+            }
+        }
         MenuBarExtra(isInserted: $showMenuBar) {
             MenuBarContent(app: delegate.model)
         } label: {
@@ -42,6 +47,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window = w
         NSApp.activate()
         if !ProcessInfo.processInfo.arguments.contains("-uitest") { OnlineController.requestNotificationPermission() }
+    }
+
+    /// About panel with the licence and the source link (AGPL-3.0 §13: offer the source).
+    static func showAbout() {
+        let text = """
+        Free software under the GNU AGPL v3.0.
+        Source code: https://github.com/Fekete85/hussar
+        Stockfish 19 (GPL-3.0) · Maia-3 (AGPL-3.0, CSSLab) · chesskit-swift (MIT) · Lichess puzzles and openings (CC0).
+        Details: THIRD_PARTY_NOTICES.md in the app bundle.
+        """
+        let credits = NSMutableAttributedString(string: text, attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor])
+        if let r = text.range(of: "https://github.com/Fekete85/hussar") {
+            credits.addAttribute(.link, value: URL(string: "https://github.com/Fekete85/hussar")!, range: NSRange(r, in: text))
+        }
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+        NSApp.activate()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

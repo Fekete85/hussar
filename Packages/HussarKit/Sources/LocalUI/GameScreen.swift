@@ -44,6 +44,7 @@ public struct GameScreen: View {
                 case .coach: CoachPanel(controller: controller)
                 case .notes: NotesPanel(controller: controller)
                 }
+                MoveEntry(controller: controller)
                 controls
             }
             .frame(width: 280)
@@ -67,6 +68,7 @@ public struct GameScreen: View {
             }
         }
         .onChange(of: controller.outcome) { _, new in
+            if new != nil { Sounds.play(.gameend) }
             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.3).delay(0.35)) {
                 showEndCard = new != nil
             }
@@ -165,7 +167,9 @@ struct MoveList: View {
             .frame(maxHeight: .infinity)
             .background(RoundedRectangle(cornerRadius: 8).fill(.background.secondary))
             .onChange(of: game.moves.count) { _, _ in
-                if let last = rows.last { withAnimation { proxy.scrollTo(last.number, anchor: .bottom) } }
+                // after the piece animation has started, not in the same frame
+                guard let last = rows.last else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo(last.number, anchor: .bottom) }
             }
             .accessibilityIdentifier("move-list")
         }
@@ -359,6 +363,30 @@ struct ClockRow: View {
 }
 
 /// The coach conversation: "Why?" about the last move, and free questions (grounded, ADR-0003).
+/// Keyboard move entry: type a move in SAN (English or Hungarian piece letters) and press Return.
+struct MoveEntry: View {
+    let controller: LocalGameController
+    @Environment(\.locale) private var locale
+    @State private var text = ""
+    @State private var rejected = false
+
+    var body: some View {
+        TextField(text: $text, prompt: Text("Type a move (e.g. Nf3)", bundle: .l10n)) { EmptyView() }
+            .textFieldStyle(.roundedBorder)
+            .onSubmit {
+                let lang = NotationLanguage(locale)
+                let san = SANLocalizer.standardize(text.trimmingCharacters(in: .whitespaces), from: lang)
+                if controller.play(san: san) || controller.play(san: text.trimmingCharacters(in: .whitespaces)) { text = ""; rejected = false } else { rejected = true }
+            }
+            .overlay(alignment: .trailing) {
+                if rejected { Image(systemName: "exclamationmark.circle").foregroundStyle(Theme.brick).padding(.trailing, 6) }
+            }
+            .disabled(controller.isOver || !controller.isOwnersTurn)
+            .accessibilityIdentifier("move-entry")
+            .accessibilityLabel(Text("Type a move", bundle: .l10n))
+    }
+}
+
 struct CoachPanel: View {
     let controller: LocalGameController
     @Environment(\.locale) private var locale
@@ -370,8 +398,13 @@ struct CoachPanel: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
                         if controller.coachMessages.isEmpty {
-                            Text("Ask “Why?” after a move, or ask about the position.", bundle: .l10n)
-                                .foregroundStyle(.secondary).padding(8)
+                            HStack(alignment: .top, spacing: 10) {
+                                Art.image("coach").resizable().scaledToFit().frame(width: 56, height: 56)
+                                    .accessibilityHidden(true)
+                                Text("Ask “Why?” after a move, or ask about the position.", bundle: .l10n)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(8)
                         }
                         ForEach(controller.coachMessages) { m in
                             HStack {
@@ -416,7 +449,7 @@ struct RecapCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(Theme.gold)
+                Art.image("coach").resizable().scaledToFit().frame(width: 40, height: 40).accessibilityHidden(true)
                 Text("Where was I?", bundle: .l10n).font(.headline)
                 Spacer()
                 Button(action: dismiss) { Image(systemName: "xmark") }.buttonStyle(.borderless).accessibilityIdentifier("recap-close")

@@ -6,6 +6,7 @@ import ChessCore
 import Persistence
 import LocalUI
 import OnlineUI
+import BoardUI
 
 /// App-wide state: the store, the open local game and the sidebar selection.
 @MainActor
@@ -76,6 +77,8 @@ public final class AppModel {
                                                                playerColor: .white, opponentName: "Maia", outcome: doc.game.outcome),
                                            store: store, engines: engines)
         }
+        Sounds.preload()
+        if arguments.contains("-perfDemo") { runPerfDemo() }
         online.onFinishedGame = { [weak self] pgn, color, id in self?.importLichess(pgn: pgn, color: color, id: id) }
         let center = NotificationCenter.default
         for name in [NSApplication.willResignActiveNotification, NSApplication.willTerminateNotification] {
@@ -106,6 +109,26 @@ public final class AppModel {
             og.showNotesReminder = true          // online: the owner's notes only, no AI
         } else if let g = game, !g.isOver {
             g.makeRecap(language: coachLanguage)
+        }
+    }
+
+    /// Performance check (D11): the app plays an animated line by itself, without UI automation
+    /// in the loop, while the frame probe records; the summary is then in the `hook-frames` element.
+    private func runPerfDemo() {
+        let line = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "e1g1", "f8c5", "d2d4", "e5d4", "f3d4", "c6d4", "d1d4", "e8g8", "d4c5", "d7d6"]
+        guard let g = try? LocalGameController(record: GameRecord(mode: .analysis), store: store, engines: engines) else { return }
+        game = g
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            FrameStats.shared.reset()
+            for (i, u) in line.enumerated() {
+                let from = Sq(String(u.prefix(2)))!, to = Sq(String(u.suffix(2)))!
+                g.board.onMoveRequest(from, to, nil)
+                if i % 5 == 4 { g.flipBoard() }
+                try? await Task.sleep(for: .milliseconds(450))
+            }
+            try? await Task.sleep(for: .milliseconds(500))
+            FrameStats.shared.freeze()
         }
     }
 

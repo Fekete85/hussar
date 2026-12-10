@@ -33,6 +33,7 @@ public final class BoardModel {
     public private(set) var targets: [Sq] = []
     public private(set) var lastMove: (from: Sq, to: Sq)?
     public private(set) var checkSquare: Sq?
+    public private(set) var captures: [CaptureEffect] = []
     public var arrows: [BoardArrow] = []
     /// A promotion waiting for the piece choice.
     public private(set) var pendingPromotion: (from: Sq, to: Sq, color: PieceColor)?
@@ -105,6 +106,24 @@ public final class BoardModel {
         lastMove = (move.from, move.to)
         self.checkSquare = checkSquare
         clearSelection()
+        if let victim = move.captured, let sq = move.capturedSquare {
+            let fx = CaptureEffect(id: newID(), piece: victim, square: sq, fromSquare: move.from)
+            captures.append(fx)
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(700))
+                self?.captures.removeAll { $0.id == fx.id }
+            }
+        }
+        Sounds.play(for: move)
+    }
+
+    /// A captured piece's farewell animation (drawn by the view, removed after it finished).
+    public struct CaptureEffect: Identifiable, Equatable, Sendable {
+        public let id: Int
+        public let piece: BoardPiece
+        public let square: Sq
+        /// Where the capturing piece came from (the victim is knocked away from it).
+        public let fromSquare: Sq
     }
 
     // MARK: User input
