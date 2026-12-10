@@ -1,0 +1,743 @@
+[
+ {
+  "fen": "r2qkb1r/pQp2p1p/2npbn2/8/4Pp2/3B1N2/PPP3PP/RNB1K2R b KQkq - 0 9",
+  "side": "black",
+  "played": "Qb8",
+  "best": "Bd7",
+  "eval_before_cp": -23,
+  "eval_after_cp": -656,
+  "best_line": "9...Bd7 10. O-O Rb8 11. Qa6",
+  "opponent_reply_line": "10. Qxc6+ Bd7 11. Qc3",
+  "hanging_after_played": [
+   {
+    "piece": "knight",
+    "square": "c6"
+   },
+   {
+    "piece": "pawn",
+    "square": "f4"
+   }
+  ],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 633,
+  "_allowed": {
+   "moves": [
+    "Bd7",
+    "O-O",
+    "Qa6",
+    "Qb8",
+    "Qc3",
+    "Qxc6+",
+    "Rb8"
+   ],
+   "squares": [
+    "a6",
+    "b8",
+    "c3",
+    "c6",
+    "d7",
+    "d8",
+    "e6",
+    "f4"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "rnb2bnr/pppk2pp/5q2/4Q3/4P3/8/PPPP2PP/RNB1KB1R w KQ - 1 8",
+  "side": "white",
+  "played": "Qd4+",
+  "best": "Qh5",
+  "eval_before_cp": -211,
+  "eval_after_cp": -1047,
+  "best_line": "8. Qh5 Bd6 9. Be2 Nc6",
+  "opponent_reply_line": "8...Qxd4 9. Be2 Qxe4",
+  "hanging_after_played": [
+   {
+    "piece": "queen",
+    "square": "d4"
+   }
+  ],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 836,
+  "_allowed": {
+   "moves": [
+    "Bd6",
+    "Be2",
+    "Nc6",
+    "Qd4+",
+    "Qh5",
+    "Qxd4",
+    "Qxe4"
+   ],
+   "squares": [
+    "c6",
+    "d4",
+    "d6",
+    "e2",
+    "e4",
+    "e5",
+    "h5"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r2qkb1r/ppp3pp/3p4/3nn3/8/4QP2/PPbB2PP/2R1KBNR w Kkq - 0 12",
+  "side": "white",
+  "played": "Rxc2",
+  "best": "Qd4",
+  "eval_before_cp": -314,
+  "eval_after_cp": -893,
+  "best_line": "12. Qd4 Bf5 13. Qxd5 c6",
+  "opponent_reply_line": "12...Nxe3 13. Bxe3 Be7",
+  "hanging_after_played": [
+   {
+    "piece": "queen",
+    "square": "e3"
+   }
+  ],
+  "best_move_forks": [
+   {
+    "piece": "knight",
+    "square": "d5"
+   },
+   {
+    "piece": "knight",
+    "square": "e5"
+   }
+  ],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 579,
+  "_allowed": {
+   "moves": [
+    "Be7",
+    "Bf5",
+    "Bxe3",
+    "Nxe3",
+    "Qd4",
+    "Qxd5",
+    "Rxc2",
+    "c6"
+   ],
+   "squares": [
+    "c1",
+    "c2",
+    "c6",
+    "d4",
+    "d5",
+    "e3",
+    "e5",
+    "e7",
+    "f5"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "6k1/p5pp/p3p3/2b2p2/1P3P2/2P1P3/P4KPP/R1Br4 b - - 2 18",
+  "side": "black",
+  "played": "Bxe3+",
+  "best": "Be7",
+  "eval_before_cp": 0,
+  "eval_after_cp": -628,
+  "best_line": "18...Be7 19. Ke2 Rg1 20. Kf3",
+  "opponent_reply_line": "19. Kxe3 Re1+ 20. Kf2",
+  "hanging_after_played": [
+   {
+    "piece": "bishop",
+    "square": "e3"
+   }
+  ],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 628,
+  "_allowed": {
+   "moves": [
+    "Be7",
+    "Bxe3+",
+    "Ke2",
+    "Kf2",
+    "Kf3",
+    "Kxe3",
+    "Re1+",
+    "Rg1"
+   ],
+   "squares": [
+    "c5",
+    "e1",
+    "e2",
+    "e3",
+    "e7",
+    "f2",
+    "f3",
+    "g1"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "pawn",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r1b1Rbk1/p1p3pp/1p6/6N1/5n2/2NP4/PPn2PPP/R1B3K1 b - - 3 17",
+  "side": "black",
+  "played": "Bd7",
+  "best": "Nxa1",
+  "eval_before_cp": -219,
+  "eval_after_cp": -819,
+  "best_line": "17...Nxa1 18. Bxf4 Bb7 19. Rxa8",
+  "opponent_reply_line": "18. Rxa8 Bc6 19. Bxf4",
+  "hanging_after_played": [
+   {
+    "piece": "rook",
+    "square": "a8"
+   },
+   {
+    "piece": "knight",
+    "square": "f4"
+   }
+  ],
+  "best_move_forks": [],
+  "best_is_capture": true,
+  "best_captures": "rook",
+  "mate_threat_after_played": false,
+  "drop_cp": 600,
+  "_allowed": {
+   "moves": [
+    "Bb7",
+    "Bc6",
+    "Bd7",
+    "Bxf4",
+    "Nxa1",
+    "Rxa8"
+   ],
+   "squares": [
+    "a1",
+    "a8",
+    "b7",
+    "c2",
+    "c6",
+    "c8",
+    "d7",
+    "f4"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r1bq4/1ppnnk2/p2p1p2/3Pp1Pp/4PP2/P1NB4/1PP1Q3/2KR2N1 b - - 0 17",
+  "side": "black",
+  "played": "exf4",
+  "best": "Qh8",
+  "eval_before_cp": -233,
+  "eval_after_cp": -691,
+  "best_line": "17...Qh8 18. Nf3 exf4 19. Rh1",
+  "opponent_reply_line": "18. Qxh5+ Kf8 19. Qh6+",
+  "hanging_after_played": [
+   {
+    "piece": "pawn",
+    "square": "h5"
+   }
+  ],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 458,
+  "_allowed": {
+   "moves": [
+    "Kf8",
+    "Nf3",
+    "Qh6+",
+    "Qh8",
+    "Qxh5+",
+    "Rh1",
+    "exf4"
+   ],
+   "squares": [
+    "d8",
+    "e5",
+    "f3",
+    "f4",
+    "f8",
+    "h1",
+    "h5",
+    "h6",
+    "h8"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r2qrnk1/pp3pp1/2p1bB1p/8/1b1PP3/2NB4/PPQ1N1PP/R4RK1 b - - 0 14",
+  "side": "black",
+  "played": "Qxf6",
+  "best": "gxf6",
+  "eval_before_cp": -415,
+  "eval_after_cp": -795,
+  "best_line": "14...gxf6 15. Rf3 Ng6 16. Raf1",
+  "opponent_reply_line": "15. Rxf6 gxf6 16. Kh1",
+  "hanging_after_played": [
+   {
+    "piece": "queen",
+    "square": "f6"
+   }
+  ],
+  "best_move_forks": [],
+  "best_is_capture": true,
+  "best_captures": "bishop",
+  "mate_threat_after_played": false,
+  "drop_cp": 380,
+  "_allowed": {
+   "moves": [
+    "Kh1",
+    "Ng6",
+    "Qxf6",
+    "Raf1",
+    "Rf3",
+    "Rxf6",
+    "gxf6"
+   ],
+   "squares": [
+    "d8",
+    "f1",
+    "f3",
+    "f6",
+    "g6",
+    "g7",
+    "h1"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "1rq2rk1/4ppbp/3pbnp1/1p4B1/ppP1P3/1Q1P2P1/R2N1PBP/5RK1 w - - 0 20",
+  "side": "white",
+  "played": "Qb2",
+  "best": "Qxb4",
+  "eval_before_cp": -510,
+  "eval_after_cp": -815,
+  "best_line": "20. Qxb4 bxc4 21. Qxa4 cxd3",
+  "opponent_reply_line": "20...bxc4 21. Qb1 Qd7",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": true,
+  "best_captures": "pawn",
+  "mate_threat_after_played": false,
+  "drop_cp": 305,
+  "_allowed": {
+   "moves": [
+    "Qb1",
+    "Qb2",
+    "Qd7",
+    "Qxa4",
+    "Qxb4",
+    "bxc4",
+    "cxd3"
+   ],
+   "squares": [
+    "a4",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "c4",
+    "d3",
+    "d7"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "1rq2rk1/4ppbp/pp1pbnp1/n5B1/1pPNP3/3P2P1/Q4PBP/RN3RK1 w - - 2 16",
+  "side": "white",
+  "played": "Rc1",
+  "best": "Nd2",
+  "eval_before_cp": -309,
+  "eval_after_cp": -711,
+  "best_line": "16. Nd2 Bd7 17. Nc2 h6",
+  "opponent_reply_line": "16...Ng4 17. Nxe6 fxe6",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 402,
+  "_allowed": {
+   "moves": [
+    "Bd7",
+    "Nc2",
+    "Nd2",
+    "Ng4",
+    "Nxe6",
+    "Rc1",
+    "fxe6",
+    "h6"
+   ],
+   "squares": [
+    "b1",
+    "c1",
+    "c2",
+    "d2",
+    "d7",
+    "e6",
+    "f1",
+    "g4",
+    "h6"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "rnb2r2/ppk3pp/2p3n1/8/3PP2q/3BQ1N1/PPPB3P/R3K2R b KQ - 4 17",
+  "side": "black",
+  "played": "Bh3",
+  "best": "Bg4",
+  "eval_before_cp": -348,
+  "eval_after_cp": -564,
+  "best_line": "17...Bg4 18. Be2 Nf4 19. O-O-O",
+  "opponent_reply_line": "18. O-O-O Nd7 19. Nf5",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 216,
+  "_allowed": {
+   "moves": [
+    "Be2",
+    "Bg4",
+    "Bh3",
+    "Nd7",
+    "Nf4",
+    "Nf5",
+    "O-O-O"
+   ],
+   "squares": [
+    "c8",
+    "d7",
+    "e2",
+    "f4",
+    "f5",
+    "g4",
+    "h3"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "rnb2r2/pp1k2pp/2p3n1/8/3PP2q/3BQ1N1/PPP4P/R1B1K2R b KQ - 2 16",
+  "side": "black",
+  "played": "Nf4",
+  "best": "Kc7",
+  "eval_before_cp": -353,
+  "eval_after_cp": -546,
+  "best_line": "16...Kc7 17. Bd2 Bg4 18. Be2",
+  "opponent_reply_line": "17. O-O Nh3+ 18. Kh1",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 193,
+  "_allowed": {
+   "moves": [
+    "Bd2",
+    "Be2",
+    "Bg4",
+    "Kc7",
+    "Kh1",
+    "Nf4",
+    "Nh3+",
+    "O-O"
+   ],
+   "squares": [
+    "c7",
+    "d2",
+    "d7",
+    "e2",
+    "f4",
+    "g4",
+    "g6",
+    "h1",
+    "h3"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r1bqrnk1/pp3ppp/2p2n2/3p4/1b1PP3/2NB1P2/PPQ1N1PP/R1B2RK1 b - - 0 11",
+  "side": "black",
+  "played": "h6",
+  "best": "dxe4",
+  "eval_before_cp": 28,
+  "eval_after_cp": -317,
+  "best_line": "11...dxe4 12. fxe4 Ne6 13. d5",
+  "opponent_reply_line": "12. e5 N6d7 13. f4",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": true,
+  "best_captures": "pawn",
+  "mate_threat_after_played": false,
+  "drop_cp": 345,
+  "_allowed": {
+   "moves": [
+    "N6d7",
+    "Ne6",
+    "d5",
+    "dxe4",
+    "e5",
+    "f4",
+    "fxe4",
+    "h6"
+   ],
+   "squares": [
+    "d5",
+    "d7",
+    "e4",
+    "e5",
+    "e6",
+    "f4",
+    "h6",
+    "h7"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r1b1k2r/5p2/p4q2/1pp1N2p/8/2N3P1/PPP4P/R2QKB1R b KQkq - 0 18",
+  "side": "black",
+  "played": "Bb7",
+  "best": "Qxe5+",
+  "eval_before_cp": -629,
+  "eval_after_cp": -861,
+  "best_line": "18...Qxe5+ 19. Qe2 Qxe2+ 20. Bxe2",
+  "opponent_reply_line": "19. Qd7+ Kf8 20. Qxb7",
+  "hanging_after_played": [],
+  "best_move_forks": [
+   {
+    "piece": "king",
+    "square": "e1"
+   },
+   {
+    "piece": "knight",
+    "square": "c3"
+   }
+  ],
+  "best_is_capture": true,
+  "best_captures": "knight",
+  "mate_threat_after_played": false,
+  "drop_cp": 232,
+  "_allowed": {
+   "moves": [
+    "Bb7",
+    "Bxe2",
+    "Kf8",
+    "Qd7+",
+    "Qe2",
+    "Qxb7",
+    "Qxe2+",
+    "Qxe5+"
+   ],
+   "squares": [
+    "b7",
+    "c3",
+    "c8",
+    "d7",
+    "e1",
+    "e2",
+    "e5",
+    "f6",
+    "f8"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "r3kbnr/pppq1ppp/2np4/8/2BPPB2/5Q2/PPP3PP/RN3RK1 b kq - 0 8",
+  "side": "black",
+  "played": "O-O-O",
+  "best": "Nxd4",
+  "eval_before_cp": -24,
+  "eval_after_cp": -298,
+  "best_line": "8...Nxd4 9. Qc3 Ne6 10. Qb3",
+  "opponent_reply_line": "9. c3 Nf6 10. Nd2",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": true,
+  "best_captures": "pawn",
+  "mate_threat_after_played": false,
+  "drop_cp": 274,
+  "_allowed": {
+   "moves": [
+    "Nd2",
+    "Ne6",
+    "Nf6",
+    "Nxd4",
+    "O-O-O",
+    "Qb3",
+    "Qc3",
+    "c3"
+   ],
+   "squares": [
+    "b3",
+    "c3",
+    "c6",
+    "c8",
+    "d2",
+    "d4",
+    "e6",
+    "e8",
+    "f6"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ },
+ {
+  "fen": "6r1/ppq2p1k/4pprp/3p4/3P1bPB/2P2Q1P/PP1N4/3RR1K1 b - - 0 27",
+  "side": "black",
+  "played": "f5",
+  "best": "h5",
+  "eval_before_cp": -276,
+  "eval_after_cp": -321,
+  "best_line": "27...h5 28. Kf2 f5 29. gxf5",
+  "opponent_reply_line": "28. Rf1 Rxg4+ 29. hxg4",
+  "hanging_after_played": [],
+  "best_move_forks": [],
+  "best_is_capture": false,
+  "best_captures": null,
+  "mate_threat_after_played": false,
+  "drop_cp": 45,
+  "_allowed": {
+   "moves": [
+    "Kf2",
+    "Rf1",
+    "Rxg4+",
+    "f5",
+    "gxf5",
+    "h5",
+    "hxg4"
+   ],
+   "squares": [
+    "f1",
+    "f2",
+    "f5",
+    "f6",
+    "g4",
+    "h5",
+    "h6"
+   ],
+   "pieces": [
+    "bishop",
+    "king",
+    "knight",
+    "pawn",
+    "queen",
+    "rook"
+   ]
+  }
+ }
+]

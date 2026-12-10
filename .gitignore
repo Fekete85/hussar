@@ -1,0 +1,13 @@
+# spike artefacts: third-party sources, models, binaries, Python env
+spike/vendor/
+spike/models/
+spike/bin/
+spike/.venv/
+spike/sf-build.log
+spike/stockfish-uci/sfuci
+spike/lichess/lichess-spike
+__pycache__/
+.DS_Store
+.build/
+DerivedData/
+*.xcuserstate
