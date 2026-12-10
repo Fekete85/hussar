@@ -25,6 +25,9 @@ public struct GameScreen: View {
                 .layoutPriority(1)
             VStack(alignment: .leading, spacing: 12) {
                 header
+                if controller.hasOpponent { opponentRow }
+                if controller.record.clock != nil { ClockRow(controller: controller) }
+                if controller.hintsAllowed, let h = controller.hint { HintCard(hint: h, language: NotationLanguage(locale)) }
                 Picker("", selection: $tab) {
                     Text("Moves", bundle: .l10n).tag(Tab.moves)
                     Text("Notes", bundle: .l10n).tag(Tab.notes)
@@ -43,7 +46,7 @@ public struct GameScreen: View {
         .padding(24)
         .overlay {
             if showEndCard, let outcome = controller.outcome {
-                GameEndCard(outcome: outcome, playerColor: controller.record.mode == .analysis ? nil : controller.record.playerColor) {
+                GameEndCard(outcome: outcome, playerColor: controller.hasOpponent ? controller.record.playerColor : nil) {
                     withAnimation { showEndCard = false }
                 }
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
@@ -81,15 +84,43 @@ public struct GameScreen: View {
         return controller.game.sideToMove == .white ? Text("White to move", bundle: .l10n) : Text("Black to move", bundle: .l10n)
     }
 
+    private var opponentRow: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "person.crop.circle.fill").foregroundStyle(Theme.forest)
+            Text("Maia \(controller.record.opponentRating ?? 0)", bundle: .l10n).font(.headline)
+            if controller.opponentThinking {
+                ProgressView().controlSize(.small)
+                Text("thinking…", bundle: .l10n).foregroundStyle(.secondary).font(.callout)
+                    .accessibilityIdentifier("opponent-thinking")
+            }
+            Spacer()
+        }
+        .animation(.easeInOut(duration: 0.2), value: controller.opponentThinking)
+    }
+
     private var controls: some View {
         HStack(spacing: 8) {
+            if controller.hintsAllowed {
+                Button { controller.requestHint() } label: {
+                    Label { Text("Hint", bundle: .l10n) } icon: { Image(systemName: "lightbulb") }
+                }
+                .labelStyle(.titleAndIcon)
+                .disabled(!controller.isOwnersTurn || controller.opponentThinking || (controller.hint?.tier ?? 0) >= 3)
+                .keyboardShortcut("h", modifiers: .command)
+                .accessibilityIdentifier("hint")
+            }
             Button { controller.takeBack() } label: { Label { Text("Take back", bundle: .l10n) } icon: { Image(systemName: "arrow.uturn.backward") } }
-                .disabled(controller.game.moves.isEmpty)
+                .disabled(!controller.canTakeBack)
                 .keyboardShortcut("z", modifiers: .command)
                 .accessibilityIdentifier("takeback")
             Button { controller.flipBoard() } label: { Label { Text("Flip board", bundle: .l10n) } icon: { Image(systemName: "arrow.up.arrow.down") } }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
                 .accessibilityIdentifier("flip")
+            Spacer()
+            if controller.hasOpponent && !controller.isOver {
+                Button(role: .destructive) { controller.resign() } label: { Label { Text("Resign", bundle: .l10n) } icon: { Image(systemName: "flag") } }
+                    .accessibilityIdentifier("resign")
+            }
         }
         .labelStyle(.iconOnly)
         .controlSize(.large)
@@ -233,4 +264,75 @@ struct GameEndCard: View {
 
 extension NotationLanguage {
     init(_ locale: Locale) { self = L10n.code(for: locale) == "hu" ? .hungarian : .english }
+}
+
+/// The three hint tiers. Tier 3 names the move; its UCI is the accessibility value (UI tests).
+struct HintCard: View {
+    let hint: Hint
+    let language: NotationLanguage
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "lightbulb.fill").foregroundStyle(Theme.gold)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(tier1, bundle: .l10n)
+                if hint.tier >= 2 {
+                    Text(verbatim: L10n.format("Look at your %@ on %@.", locale: locale, PieceNames.name(hint.piece, language), hint.from.name))
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+                if hint.tier >= 3 {
+                    Text(verbatim: L10n.format("Play %@.", locale: locale, SANLocalizer.display(hint.san, in: language))).fontWeight(.semibold)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.gold.opacity(0.14)))
+        .animation(.spring(duration: 0.3), value: hint.tier)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("hint-card")
+        .accessibilityValue(hint.tier >= 3 ? hint.uci : "")
+    }
+
+    private var tier1: LocalizedStringKey {
+        switch hint.kind {
+        case .mate: "There is a checkmate in a few moves!"
+        case .winMaterial: "You can win material here."
+        case .check: "A check would be strong here."
+        case .defend: "Careful: you need to defend something."
+        case .goodMove: "There is one move that improves your position."
+        }
+    }
+}
+
+/// White and black clocks for Practice games; paused clocks offer "Continue".
+struct ClockRow: View {
+    let controller: LocalGameController
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.1)) { context in
+            HStack(spacing: 10) {
+                clock(.white, at: context.date)
+                clock(.black, at: context.date)
+                if controller.clockPaused && !controller.isOver {
+                    Button { controller.resumeClock() } label: { Label { Text("Continue", bundle: .l10n) } icon: { Image(systemName: "play.fill") } }
+                        .accessibilityIdentifier("clock-continue")
+                }
+            }
+        }
+    }
+
+    private func clock(_ side: PieceColor, at date: Date) -> some View {
+        let c = controller.record.clock!
+        let running = c.running == side
+        return HStack(spacing: 6) {
+            Circle().fill(side == .white ? Theme.ivory : Theme.charcoal).frame(width: 10, height: 10)
+                .overlay(Circle().stroke(.secondary, lineWidth: 0.5))
+            Text(c.remaining(side, at: date).clockText).font(.system(.title3, design: .rounded).monospacedDigit().weight(running ? .semibold : .regular))
+        }
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(RoundedRectangle(cornerRadius: 8).fill(running ? Theme.gold.opacity(0.25) : Color.secondary.opacity(0.1)))
+    }
 }

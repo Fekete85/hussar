@@ -5,9 +5,10 @@ A calm native macOS app for learning and playing chess. It plays like a human at
 with a local LLM (LM Studio). Everything runs offline, except online play on Lichess.
 Licence: **AGPL-3.0** (see [LICENSE](LICENSE); Maia-3 weights are AGPL-3.0, Stockfish GPL-3.0).
 
-**Status:** milestone 1 of 6 – app shell, animated 2D board (click and drag moves, legal-move
-dots, promotion picker, flip, coordinates, check glow, Reduce Motion), English/Hungarian UI and
-notation, autosave and resume. The opponent, coach, puzzles and Lichess follow
+**Status:** milestone 2 of 6 – animated 2D board, English/Hungarian UI and notation, autosave and
+resume; play Maia-3 (600–2600 or adaptive) in Learn mode (no clock, three-tier hints from
+Stockfish, takeback, notes) or Practice mode (optional clock, no help). The review coach,
+puzzles and Lichess follow
 ([work plan](docs/plans/work-plan.md), [scope](docs/GOAL.md)).
 
 ## Requirements
@@ -15,6 +16,7 @@ notation, autosave and resume. The opponent, coach, puzzles and Lichess follow
 
 ## Build and run
 ```sh
+scripts/fetch-models.sh                 # builds Stockfish 19 and converts Maia-3 into Models/ (once)
 xcodegen generate                       # writes Hussar.xcodeproj from project.yml
 xcodebuild -project Hussar.xcodeproj -scheme Hussar -derivedDataPath build/dd build
 open build/dd/Build/Products/Debug/Hussar.app
@@ -28,6 +30,9 @@ scripts/test.sh --unit   # without the UI tests (they take over the mouse)
 Prints one `RESULT:` line with the test counts.
 
 ## Other scripts
+- `scripts/fetch-models.sh [--force]` – Stockfish 19 (pinned tag, universal) and Maia-3 79M
+  (pinned commit, converted with `tools/maia/convert.py`, parity printed) into `Models/`
+- `scripts/screenshots.sh` – window-only screenshots of the main screens, EN and HU
 - `scripts/shot.sh <name> <en|hu> [-- app args]` – window screenshot into `build/shots/`
 - `scripts/make-icons.sh` – app icon from the Higgsfield source (see [ASSETS.md](ASSETS.md))
 - `scripts/tools/split_pieces.py` – splits the piece sheet SVG into 12 board-ready SVGs

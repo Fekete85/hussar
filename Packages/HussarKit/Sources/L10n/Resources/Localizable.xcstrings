@@ -17,6 +17,38 @@
         }
       }
     },
+    "%lld minutes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutes"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld perc"
+          }
+        }
+      }
+    },
+    "+%lld seconds per move": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld seconds per move"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld másodperc lépésenként"
+          }
+        }
+      }
+    },
     "A calm place to learn chess. No clock unless you want one.": {
       "localizations": {
         "en": {
@@ -29,6 +61,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nyugodt hely a sakk tanulásához. Óra csak akkor van, ha szeretnéd."
+          }
+        }
+      }
+    },
+    "A check would be strong here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A check would be strong here."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itt egy sakk erős lenne."
+          }
+        }
+      }
+    },
+    "A real game: no help until it ends, then a full review. A clock if you want one.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A real game: no help until it ends, then a full review. A clock if you want one."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igazi játszma: a végéig nincs segítség, utána teljes elemzés. Óra, ha szeretnéd."
+          }
+        }
+      }
+    },
+    "Adaptive opponent (Maia ≈ %lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptive opponent (Maia ≈ %lld)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hozzád igazodó ellenfél (Maia ≈ %lld)"
+          }
+        }
+      }
+    },
+    "Black": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sötét"
           }
         }
       }
@@ -65,6 +161,38 @@
         }
       }
     },
+    "Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mégse"
+          }
+        }
+      }
+    },
+    "Careful: you need to defend something.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Careful: you need to defend something."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigyázz: valamit meg kell védened."
+          }
+        }
+      }
+    },
     "Checkmate – Black wins": {
       "localizations": {
         "en": {
@@ -97,6 +225,38 @@
         }
       }
     },
+    "Classical 30 + 20": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classical 30 + 20"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasszikus 30 + 20"
+          }
+        }
+      }
+    },
+    "Clock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clock"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Óra"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "en": {
@@ -109,6 +269,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bezárás"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folytatás"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egyéni"
           }
         }
       }
@@ -289,6 +481,22 @@
         }
       }
     },
+    "Hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp"
+          }
+        }
+      }
+    },
     "History": {
       "localizations": {
         "en": {
@@ -353,6 +561,70 @@
         }
       }
     },
+    "Look at your %@ on %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at your %@ on %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nézd meg ezt a bábudat: %1$@ (%2$@)."
+          }
+        }
+      }
+    },
+    "Maia %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maia %lld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maia %lld"
+          }
+        }
+      }
+    },
+    "Maia's rating": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maia's rating"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maia értékszáma"
+          }
+        }
+      }
+    },
+    "Move both sides yourself, for trying ideas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move both sides yourself, for trying ideas."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindkét oldallal te lépsz – ötletek kipróbálásához."
+          }
+        }
+      }
+    },
     "Moves": {
       "localizations": {
         "en": {
@@ -397,6 +669,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Új játszma"
+          }
+        }
+      }
+    },
+    "No clock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clock"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Óra nélkül"
+          }
+        }
+      }
+    },
+    "No clock. Ask for hints, take moves back and talk to the coach.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clock. Ask for hints, take moves back and talk to the coach."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Óra nélkül. Kérhetsz tippet, visszaléphetsz, és beszélgethetsz az edzővel."
           }
         }
       }
@@ -449,6 +753,22 @@
         }
       }
     },
+    "Play %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lépd ezt: %@."
+          }
+        }
+      }
+    },
     "Practice": {
       "localizations": {
         "en": {
@@ -461,6 +781,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gyakorlás"
+          }
+        }
+      }
+    },
+    "Random": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Random"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Véletlen"
+          }
+        }
+      }
+    },
+    "Rapid 15 + 10": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapid 15 + 10"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapid 15 + 10"
+          }
+        }
+      }
+    },
+    "Resign": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resign"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feladás"
           }
         }
       }
@@ -481,6 +849,22 @@
         }
       }
     },
+    "Start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kezdés"
+          }
+        }
+      }
+    },
     "Take back": {
       "localizations": {
         "en": {
@@ -493,6 +877,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Visszalépés"
+          }
+        }
+      }
+    },
+    "There is a checkmate in a few moves!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is a checkmate in a few moves!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Néhány lépésben matt adható!"
+          }
+        }
+      }
+    },
+    "There is one move that improves your position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is one move that improves your position."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Van egy lépés, amivel javíthatsz az állásodon."
           }
         }
       }
@@ -545,6 +961,22 @@
         }
       }
     },
+    "White": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Világos"
+          }
+        }
+      }
+    },
     "White resigned – Black wins": {
       "localizations": {
         "en": {
@@ -593,6 +1025,38 @@
         }
       }
     },
+    "You can win material here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can win material here."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itt anyagot nyerhetsz."
+          }
+        }
+      }
+    },
+    "You play": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You play"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te játszol"
+          }
+        }
+      }
+    },
     "You won!": {
       "localizations": {
         "en": {
@@ -605,6 +1069,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nyertél!"
+          }
+        }
+      }
+    },
+    "thinking…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "thinking…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gondolkodik…"
           }
         }
       }

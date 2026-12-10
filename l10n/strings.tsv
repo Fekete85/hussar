@@ -37,3 +37,33 @@ No games yet	Még nincs játszma
 Follow the system	A rendszer szerint
 Language	Nyelv
 Show coordinates	Koordináták mutatása
+%lld minutes	%lld perc
++%lld seconds per move	+%lld másodperc lépésenként
+A check would be strong here.	Itt egy sakk erős lenne.
+A real game: no help until it ends, then a full review. A clock if you want one.	Igazi játszma: a végéig nincs segítség, utána teljes elemzés. Óra, ha szeretnéd.
+Adaptive opponent (Maia ≈ %lld)	Hozzád igazodó ellenfél (Maia ≈ %lld)
+Black	Sötét
+Cancel	Mégse
+Careful: you need to defend something.	Vigyázz: valamit meg kell védened.
+Classical 30 + 20	Klasszikus 30 + 20
+Clock	Óra
+Continue	Folytatás
+Custom	Egyéni
+Hint	Tipp
+Look at your %@ on %@.	Nézd meg ezt a bábudat: %1$@ (%2$@).
+Maia %lld	Maia %lld
+Maia's rating	Maia értékszáma
+Move both sides yourself, for trying ideas.	Mindkét oldallal te lépsz – ötletek kipróbálásához.
+No clock	Óra nélkül
+No clock. Ask for hints, take moves back and talk to the coach.	Óra nélkül. Kérhetsz tippet, visszaléphetsz, és beszélgethetsz az edzővel.
+Play %@.	Lépd ezt: %@.
+Random	Véletlen
+Rapid 15 + 10	Rapid 15 + 10
+Resign	Feladás
+Start	Kezdés
+There is a checkmate in a few moves!	Néhány lépésben matt adható!
+There is one move that improves your position.	Van egy lépés, amivel javíthatsz az állásodon.
+White	Világos
+You can win material here.	Itt anyagot nyerhetsz.
+You play	Te játszol
+thinking…	gondolkodik…

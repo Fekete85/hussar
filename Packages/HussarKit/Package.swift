@@ -29,5 +29,8 @@ let package = Package(
         .testTarget(name: "ChessCoreTests", dependencies: ["ChessCore"]),
         .testTarget(name: "PersistenceTests", dependencies: ["Persistence", "ChessCore"]),
         .testTarget(name: "L10nTests", dependencies: ["L10n"]),
+        .testTarget(name: "LocalUITests", dependencies: ["LocalUI", "ChessCore", "Engine"]),
+        .testTarget(name: "EngineTests", dependencies: ["Engine", "ChessCore"]),
+        .testTarget(name: "MaiaTests", dependencies: ["Maia", "ChessCore"], resources: [.copy("Fixtures")]),
     ]
 )

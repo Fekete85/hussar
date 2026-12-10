@@ -26,6 +26,15 @@ targets:
     platform: macOS
     sources:
       - path: Hussar
+      # third-party engines, built by scripts/fetch-models.sh (git-ignored)
+      - path: Models/Maia3.mlmodelc
+        type: folder
+        buildPhase: resources
+      - path: Models/stockfish
+        buildPhase:
+          copyFiles:
+            destination: executables
+        attributes: [CodeSignOnCopy]
     dependencies:
       - package: HussarKit
         product: AppUI

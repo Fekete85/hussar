@@ -13,6 +13,11 @@ public enum L10n {
         return b.localizedString(forKey: key, value: key, table: nil)
     }
 
+    /// A format string with text arguments (%@), looked up in the language of `locale`.
+    public static func format(_ key: String, locale: Locale, _ args: CVarArg...) -> String {
+        String(format: string(key, locale: locale), locale: locale, arguments: args)
+    }
+
     /// The UI language chosen in Settings ("system", "en", "hu").
     public static let overrideKey = "HussarLanguage"
 

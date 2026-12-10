@@ -34,7 +34,7 @@ def used_keys():
         # Text("…", bundle: .l10n) / prompt: Text("…", bundle: .l10n) / L10n.string("…"
         for m in re.finditer(r'"((?:[^"\\]|\\.)*)",\s*bundle:\s*\.l10n', src):
             keys.add(m.group(1))
-        for m in re.finditer(r'L10n\.string\("((?:[^"\\]|\\.)*)"', src):
+        for m in re.finditer(r'L10n\.(?:string|format)\("((?:[^"\\]|\\.)*)"', src):
             keys.add(m.group(1))
         # string literals returned where a LocalizedStringKey is expected (marked with // l10n)
         for block in re.finditer(r"->\s*LocalizedStringKey\s*\{(.*?)\n    \}", src, re.S):
@@ -42,7 +42,9 @@ def used_keys():
         for block in re.finditer(r"var \w+: LocalizedStringKey\s*\{(.*?)\n    \}", src, re.S):
             keys |= set(re.findall(r'"((?:[^"\\]|\\.)*)"', block.group(1)))
     # interpolation in LocalizedStringKey becomes a format specifier
-    return {re.sub(r"\\\([^)]*\)", "%lld", k) for k in keys}
+    # interpolation in a LocalizedStringKey becomes a format specifier; only numbers are
+    # interpolated in Text keys (text arguments go through L10n.format with an explicit %@)
+    return {re.sub(r"\\\((?:[^()]|\([^()]*\))*\)", "%lld", k) for k in keys}
 
 
 def build():

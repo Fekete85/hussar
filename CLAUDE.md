@@ -6,6 +6,8 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
 `20_Projects/sakk/sakk.md`, not here.
 
 ## Commands
+- Models (once, git-ignored): `scripts/fetch-models.sh` → `Models/stockfish`, `Models/Maia3.mlmodelc`
+  (bundled by project.yml into Contents/MacOS and Resources; package tests find them in `Models/`)
 - Project: `xcodegen generate` (project.yml → Hussar.xcodeproj, not committed)
 - Build: `xcodebuild -project Hussar.xcodeproj -scheme Hussar -derivedDataPath build/dd build`
 - Tests: `scripts/test.sh` (all, prints `RESULT:`) · `scripts/test.sh --unit` · package only:
@@ -26,9 +28,16 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
     `apply` moves exactly the pieces of a move), `BoardView` (Canvas squares, pieces, drag,
     arrows, promotion picker, check glow, VoiceOver squares `square-e4`), piece SVGs.
   - `L10n` – the single String Catalog (generated) + `L10n.string(_:locale:)`.
-  - `LocalUI` – `LocalGameController` (game + board + autosave + notes), `GameScreen`.
+  - `Engine` – `StockfishEngine` actor (UCI subprocess, lazy start, `shutdown()` when inactive;
+    scores are Stockfish-normalised: 100 cp ≈ 50 % win chance).
+  - `Maia` – `MaiaEngine` actor (Core ML; encoding mirrors upstream `maia3/dataset.py`: 8-ply
+    history, black-to-move boards mirrored; policy 4096 + 256 promotions; sampling T=1, top-p 0.97).
+  - `LocalUI` – `LocalGameController` (game, board, Maia opponent with a thinking pause, Learn
+    hints via `Hint.make`, Practice clock, autosave, notes), `GameScreen`, `NewGameSheet`,
+    `Engines` (service container, `-fastOpponent`), `PlayerRating` (adaptive Elo; UI tests use a
+    separate defaults domain).
   - `AppUI` – `AppModel`, `RootView`, `SettingsView`.
-  - `Engine`, `Maia`, `Coach`, `Training`, `Online`, `OnlineUI` – later milestones.
+  - `Coach`, `Training`, `Online`, `OnlineUI` – later milestones.
 - `HussarUITests/` – XCUITest (real mouse events; use `click(forDuration:thenDragTo:)` for drags).
 - `spike/` – M0 evidence (Python/Swift); third-party sources and models there are git-ignored.
 

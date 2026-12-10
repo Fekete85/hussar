@@ -32,7 +32,7 @@ public struct RootView: View {
                 if let game = app.game {
                     GameScreen(controller: game).id(game.record.id)
                 } else {
-                    WelcomeView { app.newFreeGame() }
+                    WelcomeView { app.showNewGame = true }
                 }
             case .history:
                 HistoryView(app: app)
@@ -40,7 +40,7 @@ public struct RootView: View {
         }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button { app.newFreeGame() } label: {
+                Button { app.showNewGame = true } label: {
                     Label { Text("New game", bundle: .l10n) } icon: { Image(systemName: "plus") }
                 }
                 .keyboardShortcut("n", modifiers: .command)
@@ -48,6 +48,9 @@ public struct RootView: View {
             }
         }
         .frame(minWidth: 900, minHeight: 620)
+        .sheet(isPresented: $app.showNewGame) {
+            NewGameSheet(start: { app.newGame($0) }, cancel: { app.showNewGame = false })
+        }
     }
 }
 

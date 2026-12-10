@@ -19,6 +19,14 @@ final class BoardUITests: XCTestCase {
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 20), "no window")
     }
 
+    func startFreePlay() {
+        app.buttons["new-game"].firstMatch.click()
+        let mode = app.descendants(matching: .any)["newgame-mode"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 5))
+        mode.radioButtons["Free play"].click()
+        app.buttons["newgame-start"].click()
+    }
+
     func square(_ name: String) -> XCUIElement { app.descendants(matching: .any)["square-\(name)"] }
 
     func moveList() -> XCUIElement { app.descendants(matching: .any)["move-list"] }
@@ -35,7 +43,7 @@ final class BoardUITests: XCTestCase {
 
     func testClickAndDragMovesTakebackAndFlip() {
         launch()
-        app.buttons["new-game"].firstMatch.click()
+        startFreePlay()
         XCTAssertTrue(square("e2").waitForExistence(timeout: 5))
         click("e2", "e4")
         waitForMove("e4")
@@ -70,7 +78,7 @@ final class BoardUITests: XCTestCase {
         let dir = FileManager.default.temporaryDirectory.appending(path: "hussar-resume-\(UUID().uuidString)")
         app.launchArguments = ["-uitestStore", dir.path, "-AppleLanguages", "(en)", "-HussarLanguage", "en", "-ApplePersistenceIgnoreState", "YES"]
         launch()
-        app.buttons["new-game"].firstMatch.click()
+        startFreePlay()
         click("d2", "d4"); waitForMove("d4")
         click("d7", "d5"); waitForMove("d5")
         app.radioButtons["Notes"].firstMatch.click()
