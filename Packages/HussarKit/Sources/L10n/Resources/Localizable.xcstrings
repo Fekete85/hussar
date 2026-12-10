@@ -209,18 +209,18 @@
         }
       }
     },
-    "Ask “Why?” after a move, or ask about the position.": {
+    "Ask why a move was played, or ask about the position.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask “Why?” after a move, or ask about the position."
+            "value": "Ask why a move was played, or ask about the position."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Egy lépés után kérdezd meg: „Miért?”, vagy kérdezz az állásról."
+            "value": "Kérdezd meg, miért történt egy lépés, vagy kérdezz az állásról."
           }
         }
       }
@@ -1729,6 +1729,22 @@
         }
       }
     },
+    "Only one good move here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one good move here."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itt csak egy jó lépés van."
+          }
+        }
+      }
+    },
     "Open Hussar": {
       "localizations": {
         "en": {
@@ -1757,6 +1773,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indítás bejelentkezéskor"
+          }
+        }
+      }
+    },
+    "Plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terv"
           }
         }
       }
@@ -2561,18 +2593,34 @@
         }
       }
     },
-    "Why?": {
+    "Why my move?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Why?"
+            "value": "Why my move?"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miért?"
+            "value": "Miért a lépésem?"
+          }
+        }
+      }
+    },
+    "Why that move?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why that move?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miért ez a lépés?"
           }
         }
       }
@@ -2753,6 +2801,38 @@
         }
       }
     },
+    "also good": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "also good"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ez is jó"
+          }
+        }
+      }
+    },
+    "best": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "best"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "legjobb"
+          }
+        }
+      }
+    },
     "drill.kp-k-key-square": {
       "localizations": {
         "en": {
@@ -2829,6 +2909,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Király és bástya a király ellen"
+          }
+        }
+      }
+    },
+    "playable but slower": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "playable but slower"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "játszható, de lassabb"
           }
         }
       }

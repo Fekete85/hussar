@@ -33,7 +33,7 @@ final class CoachUITests: XCTestCase {
         app.radioButtons["Notes"].firstMatch.click()
         app.textFields["note-field"].click(); app.textFields["note-field"].typeText("Plan: develop the knights\r")
         app.radioButtons["Coach"].firstMatch.click()
-        app.buttons["coach-why"].click()
+        app.buttons["coach-why-mine"].click()
         let answer = app.descendants(matching: .any)["coach-answer"].firstMatch
         if !answer.waitForExistence(timeout: 30) {
             XCTFail("no coach answer")

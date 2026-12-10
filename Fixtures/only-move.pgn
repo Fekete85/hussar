@@ -1,0 +1,4 @@
+[Event "Only one good move"]
+[Result "*"]
+
+1. d4 e5 2. dxe5 d5 3. exd6 Qxd6 4. Nf3 Qxd1+ *

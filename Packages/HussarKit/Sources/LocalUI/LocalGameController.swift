@@ -30,6 +30,17 @@ public final class LocalGameController {
     public private(set) var coachBusy = false
     /// "Where was I?" text shown after a break (local games).
     public private(set) var recap: String?
+    /// The likely plan (hint tier 3 and the Plan button; Learn games).
+    public private(set) var plan: PlanInfo?
+    /// The Plan button's card is open (plan without the candidates).
+    public private(set) var showPlanCard = false
+
+    public struct PlanInfo: Equatable, Sendable {
+        public var text: String
+        /// The LLM is still wording it (the template is shown meanwhile).
+        public var refining: Bool
+        public var source: Explanation.Source
+    }
 
     private let store: GameStore?
     private let engines: Engines?
@@ -90,8 +101,7 @@ public final class LocalGameController {
 
     private func afterMove(by mover: PieceColor) {
         board.animateLastMove(of: game)
-        hint = nil
-        board.arrows = []
+        clearHelp()
         if var c = record.clock {
             if c.running == nil && !c.isPaused { c.start(mover.opposite, at: .now) } else { c.moveMade(by: mover, at: .now) }
             record.clock = c
@@ -106,7 +116,7 @@ public final class LocalGameController {
         let plies = record.mode == .analysis ? 1 : (game.sideToMove == record.playerColor ? 2 : 1)
         try? game.takeBack(min(plies, game.moves.count))
         board.show(game)
-        hint = nil; board.arrows = []
+        clearHelp()
         recordChanged()
         scheduleOpponentIfNeeded()
     }
@@ -166,11 +176,13 @@ public final class LocalGameController {
         requestedHintTier = 1
         let snapshot = game, version = positionVersion
         Task { [weak self] in
-            let analysis = try? await sf.analyse(snapshot, depth: 14)
+            let analysis = try? await sf.analyse(snapshot, depth: 14, multipv: 3)
             guard let self, version == self.positionVersion else { return }
             self.hintLoading = false
             if let analysis, var h = Hint.make(game: snapshot, analysis: analysis) {
                 h.tier = max(1, self.requestedHintTier)
+                h.candidates = Candidate.select(in: snapshot, analysis: analysis)
+                h.bestLine = analysis.best?.pv ?? []
                 self.hint = h
                 self.showHintMarks()
             } else {
@@ -181,7 +193,50 @@ public final class LocalGameController {
 
     private func showHintMarks() {
         guard let h = hint else { board.arrows = []; return }
-        board.arrows = h.tier >= 3 ? [BoardArrow(from: h.from, to: h.to, style: .hint)] : []
+        guard h.tier >= 3 else { board.arrows = []; return }
+        let styles: [BoardArrow.Style] = [.best, .alternative, .alternative2]
+        let cands = h.candidates.isEmpty ? [] : h.candidates
+        board.arrows = cands.isEmpty ? [BoardArrow(from: h.from, to: h.to, style: .best, number: 1)]
+            : cands.enumerated().map { i, c in BoardArrow(from: c.move.from, to: c.move.to, style: styles[min(i, 2)], number: i + 1) }
+        if plan == nil, !h.bestLine.isEmpty { makePlan(line: h.bestLine, language: language) }
+    }
+
+    /// The language of coach texts (set by the screen from the environment locale).
+    public var language: NotationLanguage = .english
+
+    private func clearHelp() {
+        hint = nil; board.arrows = []; plan = nil; showPlanCard = false
+    }
+
+    /// The Plan button (Learn): the likely plan without the candidates or arrows.
+    public func requestPlan() {
+        guard hintsAllowed, isOwnersTurn, !opponentThinking else { return }
+        showPlanCard = true
+        if plan != nil { return }
+        if let h = hint, !h.bestLine.isEmpty { makePlan(line: h.bestLine, language: language); return }
+        guard let sf = engines?.stockfish else { engineProblem = true; return }
+        let snapshot = game, version = positionVersion, lang = language
+        plan = PlanInfo(text: "", refining: true, source: .template)
+        Task { [weak self] in
+            let line = (try? await sf.analyse(snapshot, depth: 14))?.best?.pv ?? []
+            guard let self, version == self.positionVersion else { return }
+            self.makePlan(line: line, language: lang)
+        }
+    }
+
+    public func closePlanCard() { showPlanCard = false }
+
+    /// Template plan at once; the grounded LLM wording replaces it when it arrives.
+    private func makePlan(line: [String], language lang: NotationLanguage) {
+        guard let facts = PlanFacts.build(game: game, pv: line) else { plan = nil; return }
+        plan = PlanInfo(text: PurposeTemplates.plan(facts, lang), refining: engines?.coach.transport != nil, source: .template)
+        guard let coach = engines?.coach, coach.transport != nil else { return }
+        let version = positionVersion
+        Task { [weak self] in
+            let e = await coach.plan(facts, language: lang)
+            guard let self, version == self.positionVersion else { return }
+            self.plan = PlanInfo(text: e.text, refining: false, source: e.source)
+        }
     }
 
     // MARK: Clock (Practice)
@@ -219,44 +274,73 @@ public final class LocalGameController {
 
     public var coachAllowed: Bool { record.mode == .learn || record.mode == .analysis || game.isOver }
 
-    /// "Why?": explains the owner's last move (a mistake, or fine).
-    public func askWhy(language: NotationLanguage) {
-        guard coachAllowed, !coachBusy, let sf = engines?.stockfish, let coach = engines?.coach else { return }
-        let ownerPlies = game.moves.indices.filter { hasOpponent ? game.moves[$0].piece.color == record.playerColor : true }
-        guard let ply = ownerPlies.last else { return }
-        let question = language == .english ? "Why? (\(game.moves[ply].san))" : "Miért? (\(SANLocalizer.display(game.moves[ply].san, in: .hungarian)))"
-        addCoach(.owner, question, language: language, source: "owner")
+    /// Who the owner is in this game (free play: the side that just moved).
+    private var ownerColor: PieceColor { hasOpponent ? record.playerColor : (game.lastMove?.piece.color ?? .white) }
+
+    /// The owner's last move (index), and the opponent's last move.
+    public var lastOwnPly: Int? { game.moves.indices.last { game.moves[$0].piece.color == ownerColor } }
+    public var lastTheirPly: Int? { game.moves.indices.last { game.moves[$0].piece.color != ownerColor } }
+
+    /// "Why my move?": the purpose of the owner's last move; if weaker, the refutation and the
+    /// better move; if good, why the natural (Maia) alternative is worse.
+    public func askWhyMine(language: NotationLanguage) {
+        guard coachAllowed, !coachBusy, let sf = engines?.stockfish, let coach = engines?.coach, let ply = lastOwnPly else { return }
+        let san = game.moves[ply].san
+        addCoach(.owner, language == .english ? "Why my move? (\(san))" : "Miért a lépésem? (\(SANLocalizer.display(san, in: .hungarian)))",
+                 language: language, source: "owner")
         coachBusy = true
-        let snapshot = game
+        let snapshot = game, maia = engines?.maia, rating = PlayerRating.current
         Task { [weak self] in
-            let text = await Self.whyText(game: snapshot, ply: ply, engine: sf, coach: coach, language: language)
+            let e = await Self.whyMine(game: snapshot, ply: ply, engine: sf, maia: maia, rating: rating, coach: coach, language: language)
             guard let self else { return }
             self.coachBusy = false
-            self.addCoach(.coach, text.text, language: language, source: text.source.rawValue)
+            self.addCoach(.coach, e.text, language: language, source: e.source.rawValue)
         }
     }
 
-    nonisolated static func whyText(game: GameState, ply: Int, engine: StockfishEngine, coach: CoachService, language: NotationLanguage) async -> Explanation {
-        guard let before = try? GameState(fen: game.startFEN, uciMoves: Array(game.uciMoves.prefix(ply))),
-              var after = Optional(before), let played = try? after.play(uci: game.uciMoves[ply]),
+    /// "Why that move?": what the opponent's last move does, from the owner's side.
+    public func askWhyTheirs(language: NotationLanguage) {
+        guard coachAllowed, !coachBusy, let coach = engines?.coach, let ply = lastTheirPly else { return }
+        let san = game.moves[ply].san, owner = ownerColor
+        addCoach(.owner, language == .english ? "Why that move? (\(san))" : "Miért ez a lépés? (\(SANLocalizer.display(san, in: .hungarian)))",
+                 language: language, source: "owner")
+        coachBusy = true
+        let snapshot = game
+        Task { [weak self] in
+            var e = Explanation(text: language == .english ? "I could not analyse this move." : "Ezt a lépést nem tudtam elemezni.", source: .template, rejected: [])
+            if let before = try? GameState(fen: snapshot.startFEN, uciMoves: Array(snapshot.uciMoves.prefix(ply))),
+               let facts = WhyFacts.theirs(before: before, played: snapshot.uciMoves[ply], player: owner) {
+                e = await coach.why(facts, language: language)
+            }
+            guard let self else { return }
+            self.coachBusy = false
+            self.addCoach(.coach, e.text, language: language, source: e.source.rawValue)
+        }
+    }
+
+    nonisolated static func whyMine(game: GameState, ply: Int, engine: StockfishEngine, maia: MaiaEngine?, rating: Int,
+                                    coach: CoachService, language: NotationLanguage) async -> Explanation {
+        let fail = Explanation(text: language == .english ? "I could not analyse this move." : "Ezt a lépést nem tudtam elemezni.", source: .template, rejected: [])
+        guard let before = try? GameState(fen: game.startFEN, uciMoves: Array(game.uciMoves.prefix(ply))) else { return fail }
+        let played = game.uciMoves[ply]
+        var after = before
+        guard (try? after.play(uci: played)) != nil,
               let a = try? await engine.analyse(before, depth: 13), let b = try? await engine.analyse(after, depth: 13),
-              let best = a.best?.pv.first else {
-            return Explanation(text: language == .english ? "I could not analyse this move." : "Ezt a lépést nem tudtam elemezni.", source: .template, rejected: [])
-        }
+              let bestLine = a.best?.pv else { return fail }
         let drop = (a.best?.expectedScore ?? 0.5) - (1 - (b.best?.expectedScore ?? 0.5))
-        if let sev = Severity.from(drop: drop), best != played.uci,
-           let facts = FactSet.build(before: before, played: played.uci, best: best, reply: b.best?.pv.first, severity: sev) {
-            return await coach.explain(facts, language: language)
+        // the natural alternative: what a player of the owner's strength would most likely play
+        var natural: String?, naturalDrop: Double?, naturalReply: [String] = []
+        if Severity.from(drop: drop) == nil, let maia,
+           let policy = try? await maia.policy(for: before, rating: rating),
+           let n = policy.map(\.uci).first(where: { $0 != played }), n != bestLine.first {
+            var na = before
+            if (try? na.play(uci: n)) != nil, let c = try? await engine.analyse(na, depth: 13) {
+                natural = n; naturalDrop = (a.best?.expectedScore ?? 0.5) - (1 - (c.best?.expectedScore ?? 0.5)); naturalReply = c.best?.pv ?? []
+            }
         }
-        var c = before
-        let bestSAN = (try? c.play(uci: best))?.san ?? best
-        let san = played.san
-        if language == .english {
-            return Explanation(text: best == played.uci ? "\(san) was the best move here. Well played!" : "\(san) was a fine move. \(bestSAN) was also good.", source: .template, rejected: [])
-        }
-        let hs = SANLocalizer.display(san, in: .hungarian), hb = SANLocalizer.display(bestSAN, in: .hungarian)
-        return Explanation(text: best == played.uci ? "\(Templates.cap(Templates.art(hs))) \(hs) volt itt a legjobb lépés. Szép volt!"
-                           : "\(Templates.cap(Templates.art(hs))) \(hs) jó lépés volt. \(Templates.cap(Templates.art(hb))) \(hb) is jó lett volna.", source: .template, rejected: [])
+        guard let facts = WhyFacts.mine(before: before, played: played, bestLine: bestLine, replyLine: b.best?.pv ?? [], drop: drop,
+                                        natural: natural, naturalDrop: naturalDrop, naturalReplyLine: naturalReply) else { return fail }
+        return await coach.why(facts, language: language)
     }
 
     /// A free question about the current position (Learn games).

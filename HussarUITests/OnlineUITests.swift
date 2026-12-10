@@ -22,7 +22,7 @@ final class OnlineUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["online-turn"].text, "Your move")
 
         // fair play: none of the assistance controls exist in an online game
-        for id in ["hint", "coach-why", "coach-field", "takeback", "hint-card", "review-screen", "endcard-review"] {
+        for id in ["hint", "plan", "plan-card", "coach-why-mine", "coach-why-theirs", "coach-field", "takeback", "hint-card", "arrow-1", "candidate-1", "review-screen", "endcard-review"] {
             XCTAssertFalse(app.descendants(matching: .any)[id].exists, "\(id) must not exist in an online game")
         }
         XCTAssertFalse(app.radioButtons["Coach"].exists, "no coach tab")
@@ -35,7 +35,7 @@ final class OnlineUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: replied, object: moves)], timeout: 10), .completed)
         app.textFields["online-note"].click(); app.textFields["online-note"].typeText("Plan: castle soon\r")
         XCTAssertTrue(app.staticTexts["Plan: castle soon"].waitForExistence(timeout: 5))
-        for id in ["hint", "coach-why", "takeback"] { XCTAssertFalse(app.descendants(matching: .any)[id].exists) }
+        for id in ["hint", "plan", "coach-why-mine", "coach-why-theirs", "arrow-1", "takeback"] { XCTAssertFalse(app.descendants(matching: .any)[id].exists) }
         print("D9 ONLINE UI: online game shown, move played (Nf3 → Nc6), no hint/coach/takeback/analysis control present")
     }
 }

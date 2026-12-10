@@ -71,7 +71,7 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
   read texts with `.text` – macOS reports them as value or label). Launch arguments: `-uitest`
   (in-memory store, no onboarding), `-uitestStore <dir>`, `-fastOpponent`, `-noLLM`,
   `-uitestHooks` (hidden solution elements for tests only), `-cardsDueNow`, `-recapNow`,
-  `-demoPGN <file>`, `-reviewPGN <file>`, `-showOnboarding`, `-lichessStub`, `-offline`. Needs Automation Mode enabled
+  `-demoPGN <file>` (+ `-demoLearn`: as a Learn game), `-reviewPGN <file>`, `-showOnboarding`, `-lichessStub`, `-offline`. Needs Automation Mode enabled
   without authentication on the Mac (done once by the owner).
 - `spike/` – M0 evidence (Python/Swift); third-party sources and models there are git-ignored.
 

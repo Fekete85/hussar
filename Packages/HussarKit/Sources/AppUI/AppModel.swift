@@ -65,7 +65,10 @@ public final class AppModel {
            let text = try? String(contentsOfFile: arguments[i + 1], encoding: .utf8),
            let doc = try? PGN.parse(text) {
             // screenshots and UI tests: start from a known game
-            let rec = GameRecord(mode: .analysis, startFEN: doc.game.startFEN, uciMoves: doc.game.uciMoves)
+            // `-demoLearn`: a Learn game vs Maia 600, the owner playing the side to move
+            let learn = arguments.contains("-demoLearn")
+            let rec = GameRecord(mode: learn ? .learn : .analysis, startFEN: doc.game.startFEN, uciMoves: doc.game.uciMoves,
+                                 playerColor: learn ? doc.game.sideToMove : .white, opponentRating: learn ? 600 : nil)
             game = try? LocalGameController(record: rec, store: store, engines: engines)
         } else if let rec = try? store?.openGame() {
             game = try? LocalGameController(record: rec, store: store, engines: engines)

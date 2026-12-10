@@ -91,6 +91,7 @@ public struct BoardView: View {
                 }
                 ArrowLayer(arrows: model.arrows, square: s, center: { center($0, s) }, reduceMotion: reduceMotion)
                     .allowsHitTesting(false)
+                    .zIndex(4) // above the pieces, so the number badges are visible
                 if let promo = model.pendingPromotion {
                     PromotionPicker(color: promo.color, square: s) { model.choosePromotion($0) }
                         .position(promotionAnchor(promo.to, color: promo.color, s))
@@ -363,12 +364,24 @@ struct ArrowLayer: View {
             ForEach(arrows) { a in
                 ArrowShapeView(from: center(a.from), to: center(a.to), width: square * 0.16, color: color(a.style), reduceMotion: reduceMotion)
                     .transition(.opacity)
+                if let n = a.number {
+                    Text(verbatim: "\(n)")
+                        .font(.system(size: square * 0.2, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .frame(width: square * 0.34, height: square * 0.34)
+                        .background(Circle().fill(a.style.color))
+                        // on the shaft, a little way from the start square (not on top of the piece)
+                        .position(x: center(a.from).x + (center(a.to).x - center(a.from).x) * 0.38,
+                                  y: center(a.from).y + (center(a.to).y - center(a.from).y) * 0.38)
+                        .accessibilityElement()
+                        .accessibilityIdentifier("arrow-\(n)")
+                        .accessibilityLabel(Text(verbatim: "\(n): \(a.from.name)–\(a.to.name)"))
+                        .transition(.opacity)
+                }
             }
         }
     }
-    private func color(_ s: BoardArrow.Style) -> Color {
-        switch s { case .hint: Theme.forest.opacity(0.8); case .best: Theme.gold.opacity(0.9); case .threat: Theme.brick.opacity(0.85) }
-    }
+    private func color(_ s: BoardArrow.Style) -> Color { s.color.opacity(s == .best ? 0.9 : 0.85) }
 }
 
 struct ArrowShapeView: View {
@@ -398,3 +411,16 @@ struct ArrowShapeView: View {
     }
 }
 
+
+extension BoardArrow.Style {
+    /// Arrow colours: best gold, alternatives blue and slate (the hint card's badges use the same).
+    public var color: Color {
+        switch self {
+        case .hint: Theme.forest
+        case .best: Theme.gold
+        case .threat: Theme.brick
+        case .alternative: Color(hex: 0x3E7CB1)
+        case .alternative2: Color(hex: 0x6B7A8F)
+        }
+    }
+}

@@ -2,6 +2,7 @@ import SwiftUI
 import ChessCore
 import BoardUI
 import L10n
+import Coach
 
 /// The local game screen: board on the left, moves and notes on the right.
 public struct GameScreen: View {
@@ -30,7 +31,12 @@ public struct GameScreen: View {
                 header
                 if controller.hasOpponent { opponentRow }
                 if controller.record.clock != nil { ClockRow(controller: controller) }
-                if controller.hintsAllowed, let h = controller.hint { HintCard(hint: h, language: NotationLanguage(locale)) }
+                if controller.hintsAllowed, let h = controller.hint {
+                    HintCard(hint: h, plan: controller.plan, note: controller.notes.last?.text, player: controller.record.playerColor,
+                             language: NotationLanguage(locale))
+                } else if controller.hintsAllowed, controller.showPlanCard {
+                    PlanCard(plan: controller.plan, note: controller.notes.last?.text) { controller.closePlanCard() }
+                }
                 Picker("", selection: $tab) {
                     Text("Moves", bundle: .l10n).tag(Tab.moves)
                     if controller.coachAllowed { Text("Coach", bundle: .l10n).tag(Tab.coach) }
@@ -67,6 +73,8 @@ public struct GameScreen: View {
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
             }
         }
+        .onAppear { controller.language = NotationLanguage(locale) }
+        .onChange(of: locale) { _, new in controller.language = NotationLanguage(new) }
         .onChange(of: controller.outcome) { _, new in
             if new != nil { Sounds.play(.gameend) }
             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.3).delay(0.35)) {
@@ -115,6 +123,15 @@ public struct GameScreen: View {
     }
 
     private var controls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if controller.hintsAllowed { helpButtons }
+            HStack(spacing: 8) { gameButtons }
+        }
+        .labelStyle(.iconOnly)
+        .controlSize(.large)
+    }
+
+    @ViewBuilder private var helpButtons: some View {
         HStack(spacing: 8) {
             if controller.hintsAllowed {
                 Button { controller.requestHint() } label: {
@@ -124,7 +141,17 @@ public struct GameScreen: View {
                 .disabled(!controller.isOwnersTurn || controller.opponentThinking || (controller.hint?.tier ?? 0) >= 3)
                 .keyboardShortcut("h", modifiers: .command)
                 .accessibilityIdentifier("hint")
+                Button { controller.requestPlan() } label: {
+                    Label { Text("Plan", bundle: .l10n) } icon: { Image(systemName: "map") }
+                }
+                .labelStyle(.titleAndIcon)
+                .disabled(!controller.isOwnersTurn || controller.opponentThinking || controller.showPlanCard || (controller.hint?.tier ?? 0) >= 3)
+                .accessibilityIdentifier("plan")
             }
+        }
+    }
+
+    @ViewBuilder private var gameButtons: some View {
             Button { controller.takeBack() } label: { Label { Text("Take back", bundle: .l10n) } icon: { Image(systemName: "arrow.uturn.backward") } }
                 .disabled(!controller.canTakeBack)
                 .keyboardShortcut("z", modifiers: .command)
@@ -137,9 +164,6 @@ public struct GameScreen: View {
                 Button(role: .destructive) { controller.resign() } label: { Label { Text("Resign", bundle: .l10n) } icon: { Image(systemName: "flag") } }
                     .accessibilityIdentifier("resign")
             }
-        }
-        .labelStyle(.iconOnly)
-        .controlSize(.large)
     }
 }
 
@@ -291,34 +315,74 @@ extension NotationLanguage {
     init(_ locale: Locale) { self = L10n.code(for: locale) == "hu" ? .hungarian : .english }
 }
 
-/// The three hint tiers. Tier 3 names the move; its UCI is the accessibility value (UI tests).
+/// The three hint tiers. Tier 3: the best move and up to two good alternatives, each with what it
+/// does, and the likely plan. Each candidate's UCI is its accessibility value (`candidate-N`, UI tests).
 struct HintCard: View {
     let hint: Hint
+    let plan: LocalGameController.PlanInfo?
+    let note: String?
+    let player: PieceColor
     let language: NotationLanguage
     @Environment(\.locale) private var locale
+
+    static let styles: [BoardArrow.Style] = [.best, .alternative, .alternative2]
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "lightbulb.fill").foregroundStyle(Theme.gold)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(tier1, bundle: .l10n)
                 if hint.tier >= 2 {
                     Text(verbatim: L10n.format("Look at your %@ on %@.", locale: locale, PieceNames.name(hint.piece, language), hint.from.name))
                         .transition(.opacity.combined(with: .move(edge: .top)))
                 }
                 if hint.tier >= 3 {
-                    Text(verbatim: L10n.format("Play %@.", locale: locale, SANLocalizer.display(hint.san, in: language))).fontWeight(.semibold)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                    if hint.candidates.isEmpty {
+                        Text(verbatim: L10n.format("Play %@.", locale: locale, SANLocalizer.display(hint.san, in: language))).fontWeight(.semibold)
+                            .accessibilityIdentifier("candidate-1").accessibilityValue(hint.uci)
+                    }
+                    ForEach(Array(hint.candidates.enumerated()), id: \.offset) { i, c in candidateRow(i, c) }
+                    if hint.candidates.count == 1 {
+                        Text("Only one good move here.", bundle: .l10n).font(.callout).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("only-one-move")
+                    }
+                    if let plan { PlanSection(plan: plan, note: note) }
                 }
             }
+            .transition(.opacity.combined(with: .move(edge: .top)))
             Spacer(minLength: 0)
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 10).fill(Theme.gold.opacity(0.14)))
         .animation(.spring(duration: 0.3), value: hint.tier)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hint-card")
-        .accessibilityValue(hint.tier >= 3 ? hint.uci : "")
+    }
+
+    private func candidateRow(_ i: Int, _ c: Candidate) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text(verbatim: "\(i + 1)").font(.caption.weight(.bold)).foregroundStyle(.white)
+                .frame(width: 20, height: 20).background(Circle().fill(Self.styles[min(i, 2)].color))
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(verbatim: SANLocalizer.display(c.move.san, in: language)).fontWeight(.semibold)
+                        .accessibilityIdentifier("candidate-\(i + 1)")
+                        .accessibilityValue(c.move.uci)
+                    Text(rankWord(c.rank), bundle: .l10n).font(.caption)
+                        .padding(.horizontal, 6).padding(.vertical, 1)
+                        .background(Capsule().fill(Color.primary.opacity(0.07)))
+                        .accessibilityIdentifier("candidate-rank-\(i + 1)")
+                }
+                Text(verbatim: PurposeTemplates.candidateLine(c, player: player, language))
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("candidate-why-\(i + 1)")
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private func rankWord(_ r: Candidate.Rank) -> LocalizedStringKey {
+        switch r { case .best: "best"; case .alsoGood: "also good"; case .playable: "playable but slower" }
     }
 
     private var tier1: LocalizedStringKey {
@@ -329,6 +393,52 @@ struct HintCard: View {
         case .defend: "Careful: you need to defend something."
         case .goodMove: "There is one move that improves your position."
         }
+    }
+}
+
+/// The likely plan (template first, then the grounded LLM wording) and the owner's own plan.
+struct PlanSection: View {
+    let plan: LocalGameController.PlanInfo
+    let note: String?
+    @Environment(\.locale) private var locale
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Divider()
+            HStack(spacing: 6) {
+                Text("Plan", bundle: .l10n).font(.subheadline.weight(.semibold))
+                if plan.refining { ProgressView().controlSize(.mini) }
+            }
+            if !plan.text.isEmpty {
+                Text(verbatim: plan.text).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("plan-text")
+                    .animation(.easeInOut(duration: 0.2), value: plan.text)
+            }
+            if let note {
+                Text(verbatim: L10n.format("Your plan: “%@”", locale: locale, note)).italic().foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// The Plan button's card: the plan alone, to compare with the owner's note.
+struct PlanCard: View {
+    let plan: LocalGameController.PlanInfo?
+    let note: String?
+    let close: () -> Void
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "map.fill").foregroundStyle(Theme.forest)
+            VStack(alignment: .leading, spacing: 4) {
+                if let plan { PlanSection(plan: plan, note: note) } else { ProgressView().controlSize(.small) }
+            }
+            Spacer(minLength: 0)
+            Button(action: close) { Image(systemName: "xmark") }.buttonStyle(.borderless).accessibilityIdentifier("plan-close")
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.forest.opacity(0.10)))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("plan-card")
     }
 }
 
@@ -401,7 +511,7 @@ struct CoachPanel: View {
                             HStack(alignment: .top, spacing: 10) {
                                 Art.image("coach").resizable().scaledToFit().frame(width: 56, height: 56)
                                     .accessibilityHidden(true)
-                                Text("Ask “Why?” after a move, or ask about the position.", bundle: .l10n)
+                                Text("Ask why a move was played, or ask about the position.", bundle: .l10n)
                                     .foregroundStyle(.secondary)
                             }
                             .padding(8)
@@ -426,14 +536,17 @@ struct CoachPanel: View {
             }
             .frame(maxHeight: .infinity)
             HStack {
-                Button { controller.askWhy(language: NotationLanguage(locale)) } label: { Text("Why?", bundle: .l10n) }
-                    .disabled(controller.coachBusy || controller.game.moves.isEmpty)
-                    .accessibilityIdentifier("coach-why")
-                TextField(text: $draft, prompt: Text("Ask the coach…", bundle: .l10n)) { EmptyView() }
-                    .textFieldStyle(.roundedBorder)
-                    .onSubmit(send)
-                    .accessibilityIdentifier("coach-field")
+                Button { controller.askWhyMine(language: NotationLanguage(locale)) } label: { Text("Why my move?", bundle: .l10n) }
+                    .disabled(controller.coachBusy || controller.lastOwnPly == nil)
+                    .accessibilityIdentifier("coach-why-mine")
+                Button { controller.askWhyTheirs(language: NotationLanguage(locale)) } label: { Text("Why that move?", bundle: .l10n) }
+                    .disabled(controller.coachBusy || controller.lastTheirPly == nil)
+                    .accessibilityIdentifier("coach-why-theirs")
             }
+            TextField(text: $draft, prompt: Text("Ask the coach…", bundle: .l10n)) { EmptyView() }
+                .textFieldStyle(.roundedBorder)
+                .onSubmit(send)
+                .accessibilityIdentifier("coach-field")
         }
     }
 

@@ -35,7 +35,7 @@ final class ScreenshotTests: XCTestCase {
         let enabled = NSPredicate(format: "isEnabled == true")
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: enabled, object: hint)], timeout: 20)
         for _ in 0..<3 { hint.click() }
-        let card = app.descendants(matching: .any)["hint-card"]
+        let card = app.descendants(matching: .any)["candidate-1"]
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES '^[a-h][1-8].*'"), object: card)], timeout: 20)
         sleep(1) // arrow draw-in animation
         try save("learn-hint", lang)
@@ -49,12 +49,17 @@ final class ScreenshotTests: XCTestCase {
         app.terminate()
         launch(lang)
         app.buttons["new-game"].firstMatch.click()
+        if !app.buttons["newgame-start"].waitForExistence(timeout: 5) { app.buttons["new-game"].firstMatch.click() }
+        XCTAssertTrue(app.buttons["newgame-start"].waitForExistence(timeout: 10))
         app.buttons["newgame-start"].click()
         square("e2").click(); square("e4").click()
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: app.buttons["hint"])], timeout: 20)
         app.radioButtons.element(boundBy: 1).click()           // Coach tab
-        app.buttons["coach-why"].click()
-        _ = app.descendants(matching: .any)["coach-answer"].firstMatch.waitForExistence(timeout: 30)
+        app.buttons["coach-why-mine"].click()
+        _ = app.descendants(matching: .any)["coach-answer"].firstMatch.waitForExistence(timeout: 60)
+        _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: app.buttons["coach-why-theirs"])], timeout: 60)
+        app.buttons["coach-why-theirs"].click()
+        _ = app.descendants(matching: .any).matching(identifier: "coach-answer").element(boundBy: 1).waitForExistence(timeout: 60)
         try save("coach", lang)
         app.descendants(matching: .any)["sidebar-puzzles"].click()
         _ = app.descendants(matching: .any)["puzzle-source"].waitForExistence(timeout: 10)

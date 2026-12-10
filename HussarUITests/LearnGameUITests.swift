@@ -33,7 +33,7 @@ final class LearnGameUITests: XCTestCase {
         app.sliders["newgame-rating"].adjust(toNormalizedSliderPosition: 0)   // Maia 600
         app.buttons["newgame-start"].click()
 
-        let hint = app.buttons["hint"], card = app.descendants(matching: .any)["hint-card"]
+        let hint = app.buttons["hint"], card = app.descendants(matching: .any)["candidate-1"]
         let endCard = app.descendants(matching: .any)["game-end-card"]
         var ownerMoves = 0, hintsUsed = 0, tookBack = false
         while !endCard.exists && ownerMoves < 120 {

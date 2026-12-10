@@ -29,11 +29,11 @@ final class OfflineUITests: XCTestCase {
         let hint = app.buttons["hint"]
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: hint)], timeout: 20)
         for _ in 0..<3 { hint.click() }
-        let card = app.descendants(matching: .any)["hint-card"]
+        let card = app.descendants(matching: .any)["candidate-1"]
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES '^[a-h][1-8].*'"), object: card)], timeout: 30), .completed)
         report.append("hint \(card.value as? String ?? "")")
         app.radioButtons["Coach"].firstMatch.click()
-        app.buttons["coach-why"].click()
+        app.buttons["coach-why-mine"].click()
         let answer = app.descendants(matching: .any)["coach-answer"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 60)); report.append("coach: \(answer.text.prefix(50))")
         // puzzles

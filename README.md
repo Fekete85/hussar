@@ -5,7 +5,14 @@ A calm native macOS app for learning and playing chess. It plays like a human at
 with a local LLM (LM Studio). Everything runs offline, except online play on Lichess.
 Licence: **AGPL-3.0** (see [LICENSE](LICENSE); Maia-3 weights are AGPL-3.0, Stockfish GPL-3.0).
 
-**Status:** v1.0 release candidate (milestone 6 of 6) – animated 2D board, English/Hungarian UI and notation, autosave and
+**Version 1.1 (in progress, [brief](docs/GOAL-1.1.md), [design](docs/design/v1.1-coach-and-board.md)):** hints show the
+best move and up to two genuinely good alternatives (numbered arrows, "best / also good / playable but
+slower", what each move does) and the likely plan, also on its own **Plan** button next to your own
+note; the coach answers **"Why my move?"** (its purpose; if weaker, the refutation and the better
+move; if good, why the natural alternative is worse) and **"Why that move?"** about the opponent's
+last move. All facts come from code; the LLM only words them and every text is validated.
+
+**Version 1.0:** animated 2D board, English/Hungarian UI and notation, autosave and
 resume; play Maia-3 (600–2600 or adaptive) in Learn mode (no clock, three-tier hints, takeback,
 coach chat, notes) or Practice mode (optional clock, no help); post-game review that explains the
 biggest mistakes with grounded LLM text or built-in templates; "Where was I?" after a break;

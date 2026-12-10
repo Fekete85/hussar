@@ -68,7 +68,6 @@ You can win material here.	Itt anyagot nyerhetsz.
 You play	Te játszol
 thinking…	gondolkodik…
 Ask the coach…	Kérdezd az edzőt…
-Ask “Why?” after a move, or ask about the position.	Egy lépés után kérdezd meg: „Miért?”, vagy kérdezz az állásról.
 Blunder	Durva hiba
 Check LM Studio	LM Studio ellenőrzése
 Coach	Edző
@@ -90,7 +89,6 @@ Start LM Studio's server and load the model. Without it the coach still explains
 Stockfish is looking at every move…	A Stockfish minden lépést megnéz…
 The analysis engine is not available.	Az elemzőmotor nem érhető el.
 Where was I?	Hol tartottam?
-Why?	Miért?
 Your plan: “%@”	A terved: „%@”
 theme.fork	Villa	Fork
 theme.pin	Kötés	Pin
@@ -199,3 +197,11 @@ speed.unlimited	korlátlan	unlimited
 Sounds	Hangok
 Type a move	Lépés beírása
 Type a move (e.g. Nf3)	Írj be egy lépést (pl. Hf3)
+Plan	Terv
+best	legjobb
+also good	ez is jó
+playable but slower	játszható, de lassabb
+Only one good move here.	Itt csak egy jó lépés van.
+Why my move?	Miért a lépésem?
+Why that move?	Miért ez a lépés?
+Ask why a move was played, or ask about the position.	Kérdezd meg, miért történt egy lépés, vagy kérdezz az állásról.

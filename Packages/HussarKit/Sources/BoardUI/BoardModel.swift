@@ -4,12 +4,14 @@ import ChessCore
 
 /// An arrow drawn on the board (hints, analysis, coach).
 public struct BoardArrow: Hashable, Identifiable, Sendable {
-    public enum Style: Sendable { case hint, best, threat }
+    public enum Style: Sendable { case hint, best, threat, alternative, alternative2 }
     public let from: Sq
     public let to: Sq
     public let style: Style
+    /// A number badge at the arrow's start (hint candidates ①②③), so colour is not the only cue.
+    public let number: Int?
     public var id: String { "\(from)\(to)\(style)" }
-    public init(from: Sq, to: Sq, style: Style) { self.from = from; self.to = to; self.style = style }
+    public init(from: Sq, to: Sq, style: Style, number: Int? = nil) { self.from = from; self.to = to; self.style = style; self.number = number }
 }
 
 /// View state of a board. The owner of the game (a controller) decides what is legal and calls
