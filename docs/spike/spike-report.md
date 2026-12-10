@@ -75,3 +75,14 @@ Code: `spike/` (sources and fixtures committed; third-party sources, models and 
 | Maia-3 licence | AGPL-3.0 → decision at Stop 1 (ADR-0006) |
 | LLM EN/HU from facts, validator, latency | PASS 15/15 + 15/15, 0.9 s median; HU quality → owner rating |
 | Lichess PKCE + Keychain + event stream | PASS |
+
+## Addendum (after Stop 1): Hungarian model comparison
+Same 15 positions, same improved prompt (HU style example, "you = your colour" rule).
+
+| Model | EN pass | HU pass | Latency median / max | HU observations |
+|---|---|---|---|---|
+| qwen/qwen3.6-35b-a3b | 15/15 | 15/15 | 0.9 / 25.3 s (one cold start) | fluent, but invented words ("bábukeltetés", "királyrokkadás", "átvilágítás") |
+| qwen/qwen3.8-27b | 15/15 | 15/15 | 3.3 / 4.8 s | shorter, cleaner; twice swaps ownership ("a bástyádat elcsaptad", "b4-es gyalogod"), once an invented mate threat |
+
+Neither is clearly better; the owner chooses at Stop 2. Follow-up in the build: an ownership
+check in the validator (claims "your X" must be the player's piece on that square).

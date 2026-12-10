@@ -260,5 +260,16 @@ Run in auto mode, from the vault root (`~/Claude`):
 The evaluator reads only the conversation, never files: always print the evidence. The goal
 resumes with `claude --continue`; the turn count then starts again.
 
+## Stop 1 decisions (owner, 2026-12-10)
+| Decision | Answer |
+|---|---|
+| App name | **Huszár** (HU) / **Hussar** (EN); full name "Huszár: Learn Chess"; bundle id `hu.fekete.hussar` (project folder and repo stay `sakk`) |
+| Minimum macOS | **27** |
+| LLM model | Hungarian rated weak with Qwen3.6-35B → compare Qwen3.8-27B; final choice at Stop 2 |
+| Licence / distribution | **Open source, AGPL-3.0**, GitHub + download page / update feed on blackit (deployer, separate approval) |
+| GitHub remote | yes (public, after the owner approves the repo name) |
+| Puzzle subset | rating ≤ 2000, popularity ≥ 80, ≥ 500 plays, all themes |
+
 ## Change log
 - 2026-12-10 – First version, from the owner's decisions in the planning conversation.
+- 2026-12-10 – Stop 1 decisions recorded (table above); no fixed decision changed.

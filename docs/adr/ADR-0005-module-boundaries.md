@@ -1,6 +1,6 @@
 # ADR-0005 – SPM module boundaries enforce fair play
 
-Status: proposed (Stop 1) · 2026-12-10
+Status: accepted (Stop 1) · 2026-12-10
 
 ## Decision
 One Xcode app target plus a local Swift package `SakkKit` with separate targets:

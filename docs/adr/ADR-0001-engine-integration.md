@@ -1,6 +1,6 @@
 # ADR-0001 – Stockfish 19 as a bundled UCI subprocess
 
-Status: proposed (Stop 1) · 2026-12-10
+Status: accepted (Stop 1) · 2026-12-10
 
 ## Context
 The app needs a strong analysis engine for review, hints (Learn mode only), endgame drills and

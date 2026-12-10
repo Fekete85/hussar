@@ -1,6 +1,6 @@
-# PRD – sakk v1.0 (macOS chess trainer and player)
+# PRD – Huszár / Hussar v1.0 (macOS chess trainer and player)
 
-Status: draft for Stop 1 · 2026-12-10 · source of truth for scope: [GOAL.md](../GOAL.md)
+Status: approved at Stop 1 (decisions in GOAL.md) · 2026-12-10 · source of truth for scope: [GOAL.md](../GOAL.md)
 
 ## 1. Problem and user
 One user: the owner, an adult **beginner who knows the rules**. They want to get better at chess
@@ -47,8 +47,8 @@ seeks, engine assistance in any Lichess game, cloud sync, multi-user profiles.
 See GOAL.md §3–§5 (modes, features, look and feel); they are adopted in full and not repeated here.
 
 ## 6. Non-functional requirements
-- Apple silicon, macOS ≥ 26 (proposed); 120 Hz animations; engine/model work off the main thread.
-- Fully offline except Lichess; no telemetry; User-Agent `sakk/<version>` only.
+- Apple silicon, macOS ≥ 27; 120 Hz animations; engine/model work off the main thread.
+- Fully offline except Lichess; no telemetry; User-Agent `Hussar/<version>` only.
 - Lichess token only in the Keychain; one Lichess request at a time; 60 s back-off on 429.
 - When inactive: Stockfish stopped, Maia idle, no LLM calls; LLM requests carry LM Studio `ttl`.
 - Bundle size target: < 600 MB (Stockfish ~105 MB universal, Maia-3 79M FP16 ~160 MB, puzzles DB).
@@ -59,5 +59,5 @@ See GOAL.md §3–§5 (modes, features, look and feel); they are adopted in full
 | Maia Core ML parity | **Retired**: 99.67 % on 600 checks, 3 sizes |
 | Stockfish 19 build/UCI | **Retired**: universal binary, Swift UCI driver |
 | Hungarian LLM quality | **Open**: understandable, occasional errors → owner rating at Stop 1; template fallback + validator mitigate |
-| Licences (GPL-3 Stockfish + AGPL-3 Maia-3) | **Decision at Stop 1** |
+| Licences (GPL-3 Stockfish + AGPL-3 Maia-3) | **Decided**: open source AGPL-3.0 (ADR-0006) |
 | Lichess Board API limits | Known: seeks rapid/classical/correspondence; direct challenges also blitz and unlimited |

@@ -1,6 +1,6 @@
 # ADR-0003 – The LLM only verbalises code-computed facts
 
-Status: proposed (Stop 1) · 2026-12-10
+Status: accepted (Stop 1) · 2026-12-10
 
 ## Context
 LLMs lose track of the board. The coach must never state a false move, square or piece.

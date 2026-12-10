@@ -1,6 +1,6 @@
 # ADR-0004 – Persistence: SwiftData for app state, read-only SQLite for bundled datasets
 
-Status: proposed (Stop 1) · 2026-12-10
+Status: accepted (Stop 1) · 2026-12-10
 
 ## Decision
 - **SwiftData** store in Application Support for games (PGN + per-ply metadata), notes, coach

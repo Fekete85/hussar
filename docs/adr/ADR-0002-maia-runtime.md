@@ -1,6 +1,6 @@
 # ADR-0002 – Maia-3 runs in-process with Core ML
 
-Status: proposed (Stop 1) · 2026-12-10
+Status: accepted (Stop 1) · 2026-12-10
 
 ## Context
 Maia-3 (PyTorch, AGPL-3 code and weights) must run offline in a Swift app. Options: Core ML,
