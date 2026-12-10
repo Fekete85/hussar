@@ -15,7 +15,7 @@ final class ScreenshotTests: XCTestCase {
 
     func launch(_ lang: String, extra: [String] = []) {
         app = XCUIApplication()
-        app.launchArguments = ["-uitest", "-fastOpponent", "-AppleLanguages", "(\(lang))", "-HussarLanguage", lang,
+        app.launchArguments = ["-uitest", "-fastOpponent", "-noLLM", "-AppleLanguages", "(\(lang))", "-HussarLanguage", lang,
                                "-ApplePersistenceIgnoreState", "YES"] + extra
         app.launch()
         app.activate()
@@ -39,6 +39,30 @@ final class ScreenshotTests: XCTestCase {
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES '^[a-h][1-8].*'"), object: card)], timeout: 20)
         sleep(1) // arrow draw-in animation
         try save("learn-hint", lang)
+        app.radioButtons.element(boundBy: 1).click()           // Coach tab
+        app.buttons["coach-why"].click()
+        _ = app.descendants(matching: .any)["coach-answer"].firstMatch.waitForExistence(timeout: 30)
+        try save("coach", lang)
+        app.descendants(matching: .any)["sidebar-puzzles"].click()
+        _ = app.descendants(matching: .any)["puzzle-source"].waitForExistence(timeout: 10)
+        sleep(1)
+        try save("puzzles", lang)
+        app.descendants(matching: .any)["sidebar-endgames"].click()
+        app.buttons["drill-kr-k"].click()
+        sleep(1)
+        try save("endgames", lang)
+        app.terminate()
+
+        let pgn = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../Fixtures/blackburne-shilling.pgn").standardized
+        launch(lang, extra: ["-noLLM", "-reviewPGN", pgn.path])
+        _ = app.descendants(matching: .any)["review-explanation"].firstMatch.waitForExistence(timeout: 60)
+        sleep(1)
+        try save("review", lang)
+        app.terminate()
+
+        launch(lang, extra: ["-showOnboarding"])
+        _ = app.descendants(matching: .any)["onboarding"].waitForExistence(timeout: 10)
+        try save("onboarding", lang)
         app.terminate()
     }
 

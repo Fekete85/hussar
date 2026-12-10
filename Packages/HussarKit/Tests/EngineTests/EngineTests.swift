@@ -14,7 +14,7 @@ struct UCIParsingTests {
         let out = [
             "info depth 10 seldepth 12 multipv 1 score cp 35 nodes 1 pv e2e4 e7e5",
             "info depth 10 seldepth 12 multipv 2 score cp 20 nodes 1 pv d2d4",
-            "info depth 11 seldepth 13 multipv 1 score mate 3 nodes 1 pv d1h5 g7g6 h5f7",
+            "info depth 11 seldepth 13 multipv 1 score mate 3 wdl 1000 0 0 nodes 1 pv d1h5 g7g6 h5f7",
             "info depth 11 multipv 2 score cp 10 upperbound nodes 1 pv c2c4",
             "bestmove d1h5 ponder g7g6",
         ]
@@ -23,6 +23,7 @@ struct UCIParsingTests {
         #expect(a.lines.count == 2)
         #expect(a.lines[0].score == .mate(3))
         #expect(a.lines[1].score == .cp(20))
+        #expect(a.lines[0].expectedScore == 1)
         #expect(EngineLine.Score.mate(-2).centipawns < EngineLine.Score.cp(-900).centipawns)
         #expect(abs(EngineLine.Score.cp(0).winProbability - 0.5) < 1e-9)
     }

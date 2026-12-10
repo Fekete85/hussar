@@ -10,6 +10,9 @@ public struct CoachMessage: Equatable, Sendable, Identifiable {
     public let language: String
     public let source: String
     public let date: Date
+    public init(id: UUID, role: Role, text: String, language: String, source: String, date: Date) {
+        self.id = id; self.role = role; self.text = text; self.language = language; self.source = source; self.date = date
+    }
 }
 
 public struct Note: Equatable, Sendable, Identifiable {
@@ -107,4 +110,27 @@ public final class GameStore {
                          language: $0.language, source: $0.source, date: $0.date)
         }
     }
+
+    // MARK: Training cards
+
+    /// Adds a card unless one with the same id exists. Returns whether it was added.
+    @discardableResult
+    public func addCard(id: String, kind: String, fen: String, solution: [String], themes: [String] = [], rating: Int = 0, due: Date = .now) throws -> Bool {
+        if try context.fetch(FetchDescriptor<StoredCard>(predicate: #Predicate { $0.id == id })).first != nil { return false }
+        context.insert(StoredCard(id: id, kind: kind, fen: fen, solution: solution, themes: themes, rating: rating, due: due))
+        try context.save()
+        return true
+    }
+
+    public func hasCard(id: String) -> Bool {
+        ((try? context.fetchCount(FetchDescriptor<StoredCard>(predicate: #Predicate { $0.id == id }))) ?? 0) > 0
+    }
+
+    public func cards(dueBy date: Date = .now) throws -> [StoredCard] {
+        try context.fetch(FetchDescriptor<StoredCard>(predicate: #Predicate { $0.due <= date }, sortBy: [SortDescriptor(\.due)]))
+    }
+
+    public func allCards() throws -> [StoredCard] { try context.fetch(FetchDescriptor<StoredCard>(sortBy: [SortDescriptor(\.due)])) }
+
+    public func saveCards() throws { try context.save() }
 }

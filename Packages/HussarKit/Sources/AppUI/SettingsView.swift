@@ -1,9 +1,15 @@
 import SwiftUI
 import L10n
+import LocalUI
+import Coach
 
 public struct SettingsView: View {
     @AppStorage(L10n.overrideKey) private var language = "system"
     @AppStorage("showCoordinates") private var showCoordinates = true
+    @AppStorage(LLMPreferences.enabledKey) private var llmEnabled = true
+    @AppStorage(LLMPreferences.endpointKey) private var llmEndpoint = LLMSettings().endpoint.absoluteString
+    @AppStorage(LLMPreferences.modelKey) private var llmModel = LLMSettings().model
+    @State private var llmStatus: Bool?
 
     public init() {}
 
@@ -21,9 +27,26 @@ public struct SettingsView: View {
             }
             .accessibilityIdentifier("settings-language")
             Toggle(isOn: $showCoordinates) { Text("Show coordinates", bundle: .l10n) }
+            Section {
+                Toggle(isOn: $llmEnabled) { Text("Friendly explanations with a local LLM (LM Studio)", bundle: .l10n) }
+                TextField(text: $llmEndpoint) { Text("Server", bundle: .l10n) }
+                TextField(text: $llmModel) { Text("Model", bundle: .l10n) }
+                HStack {
+                    Button { Task { llmStatus = await LMStudioTransport(settings: LLMPreferences.load()).check() } } label: {
+                        Text("Check LM Studio", bundle: .l10n)
+                    }
+                    if let ok = llmStatus {
+                        Label { Text(ok ? "Ready" : "Not reachable – the coach uses built-in explanations", bundle: .l10n) }
+                            icon: { Image(systemName: ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill") }
+                            .foregroundStyle(ok ? .green : .orange)
+                    }
+                }
+            } header: { Text("Coach", bundle: .l10n) } footer: {
+                Text("Start LM Studio's server and load the model. Without it the coach still explains every mistake with built-in sentences.", bundle: .l10n)
+            }
         }
         .formStyle(.grouped)
-        .frame(width: 420)
+        .frame(width: 520)
         .modifier(LocaleOverride(setting: language))
     }
 }

@@ -113,6 +113,70 @@
         }
       }
     },
+    "Again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Again"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Újra"
+          }
+        }
+      }
+    },
+    "All themes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All themes"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden téma"
+          }
+        }
+      }
+    },
+    "Ask the coach…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask the coach…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kérdezd az edzőt…"
+          }
+        }
+      }
+    },
+    "Ask “Why?” after a move, or ask about the position.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask “Why?” after a move, or ask about the position."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egy lépés után kérdezd meg: „Miért?”, vagy kérdezz az állásról."
+          }
+        }
+      }
+    },
     "Black": {
       "localizations": {
         "en": {
@@ -161,6 +225,22 @@
         }
       }
     },
+    "Blunder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blunder"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durva hiba"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "en": {
@@ -193,6 +273,38 @@
         }
       }
     },
+    "Check LM Studio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check LM Studio"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LM Studio ellenőrzése"
+          }
+        }
+      }
+    },
+    "Check again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ellenőrzés újra"
+          }
+        }
+      }
+    },
     "Checkmate – Black wins": {
       "localizations": {
         "en": {
@@ -221,6 +333,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Matt – világos nyert"
+          }
+        }
+      }
+    },
+    "Choose your language. You can change it later in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose your language. You can change it later in Settings."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válassz nyelvet. Később a Beállításokban módosíthatod."
           }
         }
       }
@@ -273,6 +401,22 @@
         }
       }
     },
+    "Coach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coach"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edző"
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "en": {
@@ -289,6 +433,38 @@
         }
       }
     },
+    "Correct – keep going!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct – keep going!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helyes – folytasd!"
+          }
+        }
+      }
+    },
+    "Correct!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helyes!"
+          }
+        }
+      }
+    },
     "Custom": {
       "localizations": {
         "en": {
@@ -301,6 +477,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Egyéni"
+          }
+        }
+      }
+    },
+    "Difficulty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difficulty"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nehézség"
+          }
+        }
+      }
+    },
+    "Done! Well played.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done! Well played."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kész! Szép volt."
           }
         }
       }
@@ -385,6 +593,38 @@
         }
       }
     },
+    "Easier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easier"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Könnyebb"
+          }
+        }
+      }
+    },
+    "Endgames": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgames"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Végjátékok"
+          }
+        }
+      }
+    },
     "Every game teaches something. Review it when you are ready.": {
       "localizations": {
         "en": {
@@ -397,6 +637,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minden játszmából lehet tanulni. Nézd át, amikor készen állsz."
+          }
+        }
+      }
+    },
+    "Find the best move for Black": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the best move for Black"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keresd meg sötét legjobb lépését"
+          }
+        }
+      }
+    },
+    "Find the best move for White": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the best move for White"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keresd meg világos legjobb lépését"
           }
         }
       }
@@ -433,6 +705,22 @@
         }
       }
     },
+    "For friendlier explanations: install LM Studio, download the model qwen/qwen3.8-27b, and start the server (Developer → Start Server). Hussar finds it at localhost:1234.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For friendlier explanations: install LM Studio, download the model qwen/qwen3.8-27b, and start the server (Developer → Start Server). Hussar finds it at localhost:1234."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barátságosabb magyarázatokhoz: telepítsd az LM Studiót, töltsd le a qwen/qwen3.8-27b modellt, és indítsd el a szervert (Developer → Start Server). A Huszár a localhost:1234 címen találja meg."
+          }
+        }
+      }
+    },
     "Free play": {
       "localizations": {
         "en": {
@@ -445,6 +733,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Szabad játék"
+          }
+        }
+      }
+    },
+    "Friendly explanations with a local LLM (LM Studio)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friendly explanations with a local LLM (LM Studio)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barátságos magyarázatok helyi nyelvi modellel (LM Studio)"
           }
         }
       }
@@ -465,6 +769,38 @@
         }
       }
     },
+    "Goal: checkmate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal: checkmate"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cél: matt"
+          }
+        }
+      }
+    },
+    "Goal: promote the pawn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal: promote the pawn"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cél: a gyalog átváltoztatása"
+          }
+        }
+      }
+    },
     "Good game – you lost this one.": {
       "localizations": {
         "en": {
@@ -477,6 +813,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Szép játszma volt – ezt most elvesztetted."
+          }
+        }
+      }
+    },
+    "Harder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harder"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nehezebb"
           }
         }
       }
@@ -509,6 +861,150 @@
           "stringUnit": {
             "state": "translated",
             "value": "Előzmények"
+          }
+        }
+      }
+    },
+    "How much chess have you played?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much chess have you played?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mennyit sakkoztál eddig?"
+          }
+        }
+      }
+    },
+    "I know the rules, but I have hardly played": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I know the rules, but I have hardly played"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ismerem a szabályokat, de alig játszottam"
+          }
+        }
+      }
+    },
+    "I play now and then": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I play now and then"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Néha játszom"
+          }
+        }
+      }
+    },
+    "I play regularly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I play regularly"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendszeresen játszom"
+          }
+        }
+      }
+    },
+    "In your training queue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In your training queue"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekerült a gyakorlásaid közé"
+          }
+        }
+      }
+    },
+    "Inaccuracy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaccuracy"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontatlanság"
+          }
+        }
+      }
+    },
+    "It will come back in your review queue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will come back in your review queue."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Később visszajön az ismétlendők között."
+          }
+        }
+      }
+    },
+    "LM Studio is not running. The coach still works with built-in explanations.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LM Studio is not running. The coach still works with built-in explanations."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az LM Studio nem fut. Az edző így is működik, beépített magyarázatokkal."
+          }
+        }
+      }
+    },
+    "LM Studio is ready: the coach will write friendly explanations.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LM Studio is ready: the coach will write friendly explanations."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az LM Studio kész: az edző barátságos magyarázatokat ír."
           }
         }
       }
@@ -609,6 +1105,38 @@
         }
       }
     },
+    "Mistake": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistake"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiba"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modell"
+          }
+        }
+      }
+    },
     "Move both sides yourself, for trying ideas.": {
       "localizations": {
         "en": {
@@ -641,6 +1169,38 @@
         }
       }
     },
+    "Moves left: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves left: %lld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hátralévő lépések: %lld"
+          }
+        }
+      }
+    },
+    "My level": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My level"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az én szintem"
+          }
+        }
+      }
+    },
     "My plan: …": {
       "localizations": {
         "en": {
@@ -669,6 +1229,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Új játszma"
+          }
+        }
+      }
+    },
+    "Next puzzle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next puzzle"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Következő feladvány"
+          }
+        }
+      }
+    },
+    "Next, five short puzzles help me find your level. No pressure – skip any you like.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next, five short puzzles help me find your level. No pressure – skip any you like."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most öt rövid feladvány segít megtalálni a szintedet. Semmi stressz – bármelyiket kihagyhatod."
           }
         }
       }
@@ -721,6 +1313,102 @@
         }
       }
     },
+    "No puzzle matches this filter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puzzle matches this filter."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehhez a szűréshez nincs feladvány."
+          }
+        }
+      }
+    },
+    "No real mistakes in this game. Well played!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No real mistakes in this game. Well played!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ebben a játszmában nem volt igazi hiba. Szép volt!"
+          }
+        }
+      }
+    },
+    "Not quite – next one.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not quite – next one."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem egészen – jöjjön a következő."
+          }
+        }
+      }
+    },
+    "Not reachable – the coach uses built-in explanations": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not reachable – the coach uses built-in explanations"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem érhető el – az edző a beépített magyarázatokat használja"
+          }
+        }
+      }
+    },
+    "Not this time – try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not this time – try again."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most nem sikerült – próbáld újra."
+          }
+        }
+      }
+    },
+    "Not this time. The arrow shows the solution.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not this time. The arrow shows the solution."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most nem sikerült. A nyíl mutatja a megoldást."
+          }
+        }
+      }
+    },
     "Notes": {
       "localizations": {
         "en": {
@@ -733,6 +1421,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jegyzetek"
+          }
+        }
+      }
+    },
+    "Nothing to review today. Well done!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to review today. Well done!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma nincs mit ismételni. Szép munka!"
           }
         }
       }
@@ -785,6 +1489,38 @@
         }
       }
     },
+    "Puzzle %lld of 5": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle %lld of 5"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. feladvány az 5-ből"
+          }
+        }
+      }
+    },
+    "Puzzles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzles"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feladványok"
+          }
+        }
+      }
+    },
     "Random": {
       "localizations": {
         "en": {
@@ -817,6 +1553,22 @@
         }
       }
     },
+    "Ready": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kész"
+          }
+        }
+      }
+    },
     "Resign": {
       "localizations": {
         "en": {
@@ -829,6 +1581,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feladás"
+          }
+        }
+      }
+    },
+    "Retry this mistake": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry this mistake"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próbáld újra ezt a hibát"
+          }
+        }
+      }
+    },
+    "Review": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elemzés"
+          }
+        }
+      }
+    },
+    "Review queue (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review queue (%lld)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ismétlendők (%lld)"
+          }
+        }
+      }
+    },
+    "Review the game": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the game"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A játszma elemzése"
+          }
+        }
+      }
+    },
+    "Server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szerver"
+          }
+        }
+      }
+    },
+    "Show %lld more": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %lld more"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Még %lld mutatása"
           }
         }
       }
@@ -849,6 +1697,54 @@
         }
       }
     },
+    "Show on board": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show on board"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mutasd a táblán"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kihagyás"
+          }
+        }
+      }
+    },
+    "Solved!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megoldva!"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "en": {
@@ -865,6 +1761,54 @@
         }
       }
     },
+    "Start LM Studio's server and load the model. Without it the coach still explains every mistake with built-in sentences.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start LM Studio's server and load the model. Without it the coach still explains every mistake with built-in sentences."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indítsd el az LM Studio szerverét, és töltsd be a modellt. Nélküle is elmagyarázza az edző a hibákat, beépített mondatokkal."
+          }
+        }
+      }
+    },
+    "Start playing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start playing"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kezdjünk játszani"
+          }
+        }
+      }
+    },
+    "Stockfish is looking at every move…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockfish is looking at every move…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Stockfish minden lépést megnéz…"
+          }
+        }
+      }
+    },
     "Take back": {
       "localizations": {
         "en": {
@@ -877,6 +1821,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Visszalépés"
+          }
+        }
+      }
+    },
+    "The analysis engine is not available.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The analysis engine is not available."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az elemzőmotor nem érhető el."
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téma"
           }
         }
       }
@@ -961,6 +1937,22 @@
         }
       }
     },
+    "Where was I?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where was I?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hol tartottam?"
+          }
+        }
+      }
+    },
     "White": {
       "localizations": {
         "en": {
@@ -1005,6 +1997,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Világos lép"
+          }
+        }
+      }
+    },
+    "Why?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miért?"
           }
         }
       }
@@ -1069,6 +2077,390 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nyertél!"
+          }
+        }
+      }
+    },
+    "Your coach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your coach"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az edződ"
+          }
+        }
+      }
+    },
+    "Your plan: “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan: “%@”"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A terved: „%@”"
+          }
+        }
+      }
+    },
+    "Your starting level: %lld. Maia will play a little above it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your starting level: %lld. Maia will play a little above it."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kezdő szinted: %lld. A Maia egy kicsit erősebben játszik majd."
+          }
+        }
+      }
+    },
+    "drill.kp-k-key-square": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and pawn: key square"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyalogvégjáték: kulcsmező"
+          }
+        }
+      }
+    },
+    "drill.kp-k-sixth-rank": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and pawn: king on the sixth rank"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyalogvégjáték: király a hatodik soron"
+          }
+        }
+      }
+    },
+    "drill.kp-k-tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and pawn: the waiting move"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyalogvégjáték: a várakozó lépés"
+          }
+        }
+      }
+    },
+    "drill.kq-k": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and queen vs king"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Király és vezér a király ellen"
+          }
+        }
+      }
+    },
+    "drill.kr-k": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King and rook vs king"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Király és bástya a király ellen"
+          }
+        }
+      }
+    },
+    "theme.attraction": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attraction"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odacsalás"
+          }
+        }
+      }
+    },
+    "theme.backRankMate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-rank mate"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alapsori matt"
+          }
+        }
+      }
+    },
+    "theme.deflection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deflection"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elterelés"
+          }
+        }
+      }
+    },
+    "theme.discoveredAttack": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discovered attack"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felfedett támadás"
+          }
+        }
+      }
+    },
+    "theme.endgame": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgame"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Végjáték"
+          }
+        }
+      }
+    },
+    "theme.fork": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fork"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Villa"
+          }
+        }
+      }
+    },
+    "theme.hangingPiece": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanging piece"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lógó bábu"
+          }
+        }
+      }
+    },
+    "theme.mateIn1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mate in one"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matt egy lépésben"
+          }
+        }
+      }
+    },
+    "theme.mateIn2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mate in two"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matt két lépésben"
+          }
+        }
+      }
+    },
+    "theme.middlegame": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middlegame"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Középjáték"
+          }
+        }
+      }
+    },
+    "theme.opening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megnyitás"
+          }
+        }
+      }
+    },
+    "theme.pin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kötés"
+          }
+        }
+      }
+    },
+    "theme.promotion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promotion"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gyalogátváltozás"
+          }
+        }
+      }
+    },
+    "theme.sacrifice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacrifice"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áldozat"
+          }
+        }
+      }
+    },
+    "theme.skewer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skewer"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyárs"
+          }
+        }
+      }
+    },
+    "theme.trappedPiece": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trapped piece"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csapdába esett bábu"
           }
         }
       }

@@ -13,7 +13,7 @@ echo "== unit (swift test)"
 (cd Packages/HussarKit && swift test 2>&1) > build/test-logs/unit.log
 unit_rc=$?
 unit_count=$(grep -oE "Test run with [0-9]+ tests" build/test-logs/unit.log | awk '{s+=$4} END {print s+0}')
-unit_failed=$(grep -cE "✘ Test .* failed" build/test-logs/unit.log)
+unit_failed=$(grep -cE "✘ Test [A-Za-z0-9_]+\(.*\) failed after" build/test-logs/unit.log)
 echo "unit: $unit_count tests, $unit_failed failed (exit $unit_rc)"
 [ $unit_rc -eq 0 ] || fail=1
 ui_count=0; ui_failed=0

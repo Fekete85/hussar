@@ -5,6 +5,7 @@ import BoardUI
 import Persistence
 import Maia
 import Engine
+import Coach
 
 /// Owns one local game: rules state, board view state, the Maia opponent, Learn hints,
 /// the Practice clock, autosave and notes.
@@ -24,6 +25,11 @@ public final class LocalGameController {
     /// Tier asked for while the analysis was still running.
     private var requestedHintTier = 0
     public private(set) var engineProblem = false
+    /// The coach conversation of this game (persisted).
+    public private(set) var coachMessages: [CoachMessage] = []
+    public private(set) var coachBusy = false
+    /// "Where was I?" text shown after a break (local games).
+    public private(set) var recap: String?
 
     private let store: GameStore?
     private let engines: Engines?
@@ -41,6 +47,7 @@ public final class LocalGameController {
         board.onMoveRequest = { [weak self] from, to, promo in self?.userMoved(from: from, to: to, promotion: promo) }
         board.show(game)
         notes = (try? store?.notes(gameID: record.id)) ?? []
+        coachMessages = (try? store?.coachMessages(gameID: record.id)) ?? []
         updateMovable()
         // a restored Practice clock stays paused until the owner continues
         startClockTicker()
@@ -206,6 +213,86 @@ public final class LocalGameController {
                 }
             }
         }
+    }
+
+    // MARK: Coach (Learn games; any finished local game)
+
+    public var coachAllowed: Bool { record.mode == .learn || record.mode == .analysis || game.isOver }
+
+    /// "Why?": explains the owner's last move (a mistake, or fine).
+    public func askWhy(language: NotationLanguage) {
+        guard coachAllowed, !coachBusy, let sf = engines?.stockfish, let coach = engines?.coach else { return }
+        let ownerPlies = game.moves.indices.filter { hasOpponent ? game.moves[$0].piece.color == record.playerColor : true }
+        guard let ply = ownerPlies.last else { return }
+        let question = language == .english ? "Why? (\(game.moves[ply].san))" : "Miért? (\(SANLocalizer.display(game.moves[ply].san, in: .hungarian)))"
+        addCoach(.owner, question, language: language, source: "owner")
+        coachBusy = true
+        let snapshot = game
+        Task { [weak self] in
+            let text = await Self.whyText(game: snapshot, ply: ply, engine: sf, coach: coach, language: language)
+            guard let self else { return }
+            self.coachBusy = false
+            self.addCoach(.coach, text.text, language: language, source: text.source.rawValue)
+        }
+    }
+
+    nonisolated static func whyText(game: GameState, ply: Int, engine: StockfishEngine, coach: CoachService, language: NotationLanguage) async -> Explanation {
+        guard let before = try? GameState(fen: game.startFEN, uciMoves: Array(game.uciMoves.prefix(ply))),
+              var after = Optional(before), let played = try? after.play(uci: game.uciMoves[ply]),
+              let a = try? await engine.analyse(before, depth: 13), let b = try? await engine.analyse(after, depth: 13),
+              let best = a.best?.pv.first else {
+            return Explanation(text: language == .english ? "I could not analyse this move." : "Ezt a lépést nem tudtam elemezni.", source: .template, rejected: [])
+        }
+        let drop = (a.best?.expectedScore ?? 0.5) - (1 - (b.best?.expectedScore ?? 0.5))
+        if let sev = Severity.from(drop: drop), best != played.uci,
+           let facts = FactSet.build(before: before, played: played.uci, best: best, reply: b.best?.pv.first, severity: sev) {
+            return await coach.explain(facts, language: language)
+        }
+        var c = before
+        let bestSAN = (try? c.play(uci: best))?.san ?? best
+        let san = played.san
+        if language == .english {
+            return Explanation(text: best == played.uci ? "\(san) was the best move here. Well played!" : "\(san) was a fine move. \(bestSAN) was also good.", source: .template, rejected: [])
+        }
+        let hs = SANLocalizer.display(san, in: .hungarian), hb = SANLocalizer.display(bestSAN, in: .hungarian)
+        return Explanation(text: best == played.uci ? "\(Templates.cap(Templates.art(hs))) \(hs) volt itt a legjobb lépés. Szép volt!"
+                           : "\(Templates.cap(Templates.art(hs))) \(hs) jó lépés volt. \(Templates.cap(Templates.art(hb))) \(hb) is jó lett volna.", source: .template, rejected: [])
+    }
+
+    /// A free question about the current position (Learn games).
+    public func ask(_ question: String, language: NotationLanguage) {
+        let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard coachAllowed, !q.isEmpty, !coachBusy, let sf = engines?.stockfish, let coach = engines?.coach else { return }
+        addCoach(.owner, q, language: language, source: "owner")
+        coachBusy = true
+        let snapshot = game, player = hasOpponent ? record.playerColor : game.sideToMove
+        Task { [weak self] in
+            let best = try? await sf.analyse(snapshot, depth: 12).best?.pv.first
+            let facts = PositionFacts.build(game: snapshot, player: player, bestMove: best, note: nil)
+            let e = await coach.answer(q, facts: facts, language: language)
+            guard let self else { return }
+            self.coachBusy = false
+            self.addCoach(.coach, e.text, language: language, source: e.source.rawValue)
+        }
+    }
+
+    /// "Where was I?" after a break: a short recap of the position (the note is shown verbatim).
+    public func makeRecap(language: NotationLanguage) {
+        guard !game.isOver, let coach = engines?.coach else { return }
+        let snapshot = game, player = hasOpponent ? record.playerColor : game.sideToMove
+        let facts = PositionFacts.build(game: snapshot, player: player, bestMove: nil, note: notes.last?.text)
+        Task { [weak self] in
+            let e = await coach.recap(facts, language: language)
+            self?.recap = e.text
+        }
+    }
+
+    public func dismissRecap() { recap = nil }
+
+    private func addCoach(_ role: CoachMessage.Role, _ text: String, language: NotationLanguage, source: String) {
+        try? store?.appendCoach(role, text: text, gameID: record.id, language: language.rawValue, source: source)
+        coachMessages = (try? store?.coachMessages(gameID: record.id))
+            ?? coachMessages + [CoachMessage(id: UUID(), role: role, text: text, language: language.rawValue, source: source, date: .now)]
     }
 
     // MARK: Notes

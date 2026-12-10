@@ -24,8 +24,19 @@ public struct EngineLine: Sendable, Equatable {
     public let depth: Int
     public let score: Score
     public let pv: [String]   // UCI
-    public init(multipv: Int, depth: Int, score: Score, pv: [String]) {
-        self.multipv = multipv; self.depth = depth; self.score = score; self.pv = pv
+    /// Win/draw/loss per mille for the side to move (UCI_ShowWDL), when reported.
+    public let wdl: (win: Int, draw: Int, loss: Int)?
+    public init(multipv: Int, depth: Int, score: Score, pv: [String], wdl: (win: Int, draw: Int, loss: Int)? = nil) {
+        self.multipv = multipv; self.depth = depth; self.score = score; self.pv = pv; self.wdl = wdl
+    }
+    /// Expected score (0…1) for the side to move: from WDL when present, else from the score.
+    public var expectedScore: Double {
+        if let w = wdl { return (Double(w.win) + Double(w.draw) / 2) / 1000 }
+        return score.winProbability
+    }
+    public static func == (a: EngineLine, b: EngineLine) -> Bool {
+        a.multipv == b.multipv && a.depth == b.depth && a.score == b.score && a.pv == b.pv
+            && a.wdl?.win == b.wdl?.win && a.wdl?.draw == b.wdl?.draw && a.wdl?.loss == b.wdl?.loss
     }
 }
 
@@ -79,6 +90,7 @@ public actor StockfishEngine {
         send("uci"); _ = try await read(until: "uciok")
         send("setoption name Threads value \(threads)")
         send("setoption name Hash value \(hashMB)")
+        send("setoption name UCI_ShowWDL value true")
         send("isready"); _ = try await read(until: "readyok")
     }
 
@@ -154,7 +166,11 @@ public actor StockfishEngine {
             let depth = t.firstIndex(of: "depth").flatMap { Int(t[$0 + 1]) } ?? 0
             guard let v = Int(t[si + 2]) else { continue }
             let score: EngineLine.Score = t[si + 1] == "mate" ? .mate(v) : .cp(v)
-            let l = EngineLine(multipv: mpv, depth: depth, score: score, pv: Array(t[(pvi + 1)...]))
+            var wdl: (Int, Int, Int)?
+            if let wi = t.firstIndex(of: "wdl"), wi + 3 < t.count, let w = Int(t[wi + 1]), let d = Int(t[wi + 2]), let l = Int(t[wi + 3]) {
+                wdl = (w, d, l)
+            }
+            let l = EngineLine(multipv: mpv, depth: depth, score: score, pv: Array(t[(pvi + 1)...]), wdl: wdl)
             if (best[mpv]?.depth ?? -1) <= depth { best[mpv] = l }
         }
         return EngineAnalysis(bestMove: bestMove, lines: (1...max(1, multipv)).compactMap { best[$0] })

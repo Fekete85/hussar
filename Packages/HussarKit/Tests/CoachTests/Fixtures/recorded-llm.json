@@ -1,0 +1,22 @@
+[
+  {
+    "lang" : "en",
+    "ply" : "8",
+    "text" : "Your knight on e5 captured the pawn on f7, but this blunder leaves your pawn on g2 hanging. Your opponent can simply play their queen from g5 to capture that pawn on g2. A better move would have been to use your bishop from c4 to capture the pawn on f7, which gives check and avoids losing material."
+  },
+  {
+    "lang" : "hu",
+    "ply" : "8",
+    "text" : "A Hxf7 után a g2-es gyalogod védtelen maradt, és az ellenfél vezére ingyen leüthette. Jobb lett volna a Fxf7+, amivel a futód a királyt ütné, és a gyalogod biztonságban maradna."
+  },
+  {
+    "lang" : "en",
+    "ply" : "6",
+    "text" : "Your move Nxe5 was a mistake because it allows your opponent to play Qg5, which puts your queen under pressure. The better move was Nxd4, where your knight captures the knight on d4, securing a material advantage for you."
+  },
+  {
+    "lang" : "hu",
+    "ply" : "6",
+    "text" : "A Hxe5 után az ellenfél vezére a Vg5 lépéssel megcélozta a d4-es mezőt. Jobb lett volna a Hxd4, amivel elvittedtél volna a huszárját."
+  }
+]

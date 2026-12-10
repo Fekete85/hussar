@@ -6,7 +6,8 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
 `20_Projects/sakk/sakk.md`, not here.
 
 ## Commands
-- Models (once, git-ignored): `scripts/fetch-models.sh` → `Models/stockfish`, `Models/Maia3.mlmodelc`
+- Models (once, git-ignored): `scripts/fetch-models.sh` → `Models/stockfish`, `Models/Maia3.mlmodelc`;
+  `scripts/build-puzzles.sh` → `Models/puzzles.sqlite`
   (bundled by project.yml into Contents/MacOS and Resources; package tests find them in `Models/`)
 - Project: `xcodegen generate` (project.yml → Hussar.xcodeproj, not committed)
 - Build: `xcodebuild -project Hussar.xcodeproj -scheme Hussar -derivedDataPath build/dd build`
@@ -32,13 +33,28 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
     scores are Stockfish-normalised: 100 cp ≈ 50 % win chance).
   - `Maia` – `MaiaEngine` actor (Core ML; encoding mirrors upstream `maia3/dataset.py`: 8-ply
     history, black-to-move boards mirrored; policy 4096 + 256 promotions; sampling T=1, top-p 0.97).
+  - `Coach` – `Geometry` + `MotifDetector` (hanging, fork, pin, skewer, discovered attack, mate
+    threat, back rank, material; 42-position fixture), `Review` (WDL expected-score drop:
+    0.10/0.20/0.30), `FactSet` / `PositionFacts` (all facts from code), `GroundingValidator`
+    (squares, SAN, piece-on-square, ownership from the real boards, numbers, HU terms),
+    `CoachService` (LM Studio, `reasoning_effort: none`, ttl, one retry, then `Templates` EN/HU),
+    recap and chat answers. Never imported by online modules.
+  - `Training` – `PuzzleStore` (read-only SQLite, `Models/puzzles.sqlite`), `PuzzleSession`,
+    `SpacedRepetition` (SM-2 variant, 20/day), `EndgameDrill` (positions checked with Stockfish),
+    `OpeningBook`, `Calibration`.
   - `LocalUI` – `LocalGameController` (game, board, Maia opponent with a thinking pause, Learn
-    hints via `Hint.make`, Practice clock, autosave, notes), `GameScreen`, `NewGameSheet`,
-    `Engines` (service container, `-fastOpponent`), `PlayerRating` (adaptive Elo; UI tests use a
-    separate defaults domain).
+    hints via `Hint.make`, Practice clock, autosave, notes, coach chat, recap), `GameScreen`,
+    `NewGameSheet`, `ReviewController`/`ReviewScreen`, `PuzzleController`/`PuzzlesScreen`,
+    `EndgameScreen`, `Onboarding`, `Engines` (services, `-fastOpponent`, `-noLLM`),
+    `PlayerRating` (adaptive Elo; UI tests use a separate defaults domain).
   - `AppUI` – `AppModel`, `RootView`, `SettingsView`.
-  - `Coach`, `Training`, `Online`, `OnlineUI` – later milestones.
-- `HussarUITests/` – XCUITest (real mouse events; use `click(forDuration:thenDragTo:)` for drags).
+  - `Online`, `OnlineUI` – milestone 5.
+- `HussarUITests/` – XCUITest (real mouse events; use `click(forDuration:thenDragTo:)` for drags;
+  read texts with `.text` – macOS reports them as value or label). Launch arguments: `-uitest`
+  (in-memory store, no onboarding), `-uitestStore <dir>`, `-fastOpponent`, `-noLLM`,
+  `-uitestHooks` (hidden solution elements for tests only), `-cardsDueNow`, `-recapNow`,
+  `-demoPGN <file>`, `-reviewPGN <file>`, `-showOnboarding`. Needs Automation Mode enabled
+  without authentication on the Mac (done once by the owner).
 - `spike/` – M0 evidence (Python/Swift); third-party sources and models there are git-ignored.
 
 ## Conventions

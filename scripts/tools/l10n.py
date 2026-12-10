@@ -19,11 +19,12 @@ def load():
         if not line.strip() or line.startswith("#"):
             continue
         parts = line.split("\t")
-        if len(parts) != 2 or not parts[1].strip():
-            sys.exit(f"strings.tsv:{n}: expected 'key<TAB>hungarian': {line!r}")
+        if len(parts) not in (2, 3) or not parts[1].strip():
+            sys.exit(f"strings.tsv:{n}: expected 'key<TAB>hungarian[<TAB>english]': {line!r}")
         if parts[0] in rows:
             sys.exit(f"strings.tsv:{n}: duplicate key {parts[0]!r}")
-        rows[parts[0]] = parts[1]
+        # identifier keys (theme.fork, drill.kq-k) carry their English text in a third column
+        rows[parts[0]] = (parts[1], parts[2] if len(parts) == 3 else parts[0])
     return rows
 
 
@@ -34,6 +35,9 @@ def used_keys():
         # Text("…", bundle: .l10n) / prompt: Text("…", bundle: .l10n) / L10n.string("…"
         for m in re.finditer(r'"((?:[^"\\]|\\.)*)",\s*bundle:\s*\.l10n', src):
             keys.add(m.group(1))
+        # both branches of a ternary inside Text(cond ? "A" : "B", bundle: .l10n)
+        for m in re.finditer(r'\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)",\s*bundle:\s*\.l10n', src):
+            keys.add(m.group(1)); keys.add(m.group(2))
         for m in re.finditer(r'L10n\.(?:string|format)\("((?:[^"\\]|\\.)*)"', src):
             keys.add(m.group(1))
         # string literals returned where a LocalizedStringKey is expected (marked with // l10n)
@@ -49,16 +53,24 @@ def used_keys():
 
 def build():
     rows = load()
-    strings = {k: {"localizations": {"en": {"stringUnit": {"state": "translated", "value": k}},
-                                       "hu": {"stringUnit": {"state": "translated", "value": v}}}}
-               for k, v in sorted(rows.items())}
+    strings = {k: {"localizations": {"en": {"stringUnit": {"state": "translated", "value": en}},
+                                       "hu": {"stringUnit": {"state": "translated", "value": hu}}}}
+               for k, (hu, en) in sorted(rows.items())}
     OUT.write_text(json.dumps({"sourceLanguage": "en", "strings": strings, "version": "1.0"}, ensure_ascii=False, indent=2) + "\n")
     print(f"wrote {len(rows)} strings to {OUT.relative_to(ROOT)}")
 
 
+DYNAMIC = {"theme.": "PuzzleThemes.all", "drill.": "EndgameDrill.all"}
+
+
 def check():
     rows = load()
-    missing = sorted(used_keys() - rows.keys())
+    # keys built at run time from a list must all be present
+    src = "\n".join(f.read_text() for f in SOURCES.rglob("*.swift"))
+    themes = re.search(r"static let all = \[(.*?)\]", src[src.index("enum PuzzleThemes"):], re.S).group(1)
+    dynamic = {"theme." + t for t in re.findall(r'"(\w+)"', themes)}
+    dynamic |= {"drill." + d for d in re.findall(r'EndgameDrill\(id: "([\w-]+)"', src)}
+    missing = sorted((used_keys() | dynamic) - rows.keys())
     if missing:
         print("missing from l10n/strings.tsv:")
         for k in missing:

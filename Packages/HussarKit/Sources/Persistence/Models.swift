@@ -45,6 +45,27 @@ public final class StoredCoachMessage {
     }
 }
 
+/// A training card: a missed puzzle or one of the owner's own mistakes, scheduled by spaced repetition.
+@Model
+public final class StoredCard {
+    @Attribute(.unique) public var id: String     // "mistake-<game>-<ply>" or "puzzle-<lichess id>"
+    public var kind: String                         // "mistake" | "puzzle"
+    public var fen: String
+    public var solution: [String]                   // UCI, the owner's moves and the replies
+    public var themes: [String]
+    public var rating: Int
+    public var due: Date
+    public var intervalDays: Double
+    public var ease: Double
+    public var reps: Int
+    public var lapses: Int
+    public var createdAt: Date
+    init(id: String, kind: String, fen: String, solution: [String], themes: [String], rating: Int, due: Date) {
+        self.id = id; self.kind = kind; self.fen = fen; self.solution = solution; self.themes = themes; self.rating = rating
+        self.due = due; intervalDays = 0; ease = 2.5; reps = 0; lapses = 0; createdAt = .now
+    }
+}
+
 public enum HussarSchema {
-    public static let models: [any PersistentModel.Type] = [StoredGame.self, StoredNote.self, StoredCoachMessage.self]
+    public static let models: [any PersistentModel.Type] = [StoredGame.self, StoredNote.self, StoredCoachMessage.self, StoredCard.self]
 }

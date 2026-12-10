@@ -67,3 +67,90 @@ White	Világos
 You can win material here.	Itt anyagot nyerhetsz.
 You play	Te játszol
 thinking…	gondolkodik…
+Ask the coach…	Kérdezd az edzőt…
+Ask “Why?” after a move, or ask about the position.	Egy lépés után kérdezd meg: „Miért?”, vagy kérdezz az állásról.
+Blunder	Durva hiba
+Check LM Studio	LM Studio ellenőrzése
+Coach	Edző
+Friendly explanations with a local LLM (LM Studio)	Barátságos magyarázatok helyi nyelvi modellel (LM Studio)
+In your training queue	Bekerült a gyakorlásaid közé
+Inaccuracy	Pontatlanság
+Mistake	Hiba
+Model	Modell
+No real mistakes in this game. Well played!	Ebben a játszmában nem volt igazi hiba. Szép volt!
+Not reachable – the coach uses built-in explanations	Nem érhető el – az edző a beépített magyarázatokat használja
+Ready	Kész
+Retry this mistake	Próbáld újra ezt a hibát
+Review	Elemzés
+Review the game	A játszma elemzése
+Server	Szerver
+Show %lld more	Még %lld mutatása
+Show on board	Mutasd a táblán
+Start LM Studio's server and load the model. Without it the coach still explains every mistake with built-in sentences.	Indítsd el az LM Studio szerverét, és töltsd be a modellt. Nélküle is elmagyarázza az edző a hibákat, beépített mondatokkal.
+Stockfish is looking at every move…	A Stockfish minden lépést megnéz…
+The analysis engine is not available.	Az elemzőmotor nem érhető el.
+Where was I?	Hol tartottam?
+Why?	Miért?
+Your plan: “%@”	A terved: „%@”
+theme.fork	Villa	Fork
+theme.pin	Kötés	Pin
+theme.skewer	Nyárs	Skewer
+theme.discoveredAttack	Felfedett támadás	Discovered attack
+theme.hangingPiece	Lógó bábu	Hanging piece
+theme.mateIn1	Matt egy lépésben	Mate in one
+theme.mateIn2	Matt két lépésben	Mate in two
+theme.backRankMate	Alapsori matt	Back-rank mate
+theme.sacrifice	Áldozat	Sacrifice
+theme.deflection	Elterelés	Deflection
+theme.attraction	Odacsalás	Attraction
+theme.trappedPiece	Csapdába esett bábu	Trapped piece
+theme.promotion	Gyalogátváltozás	Promotion
+theme.endgame	Végjáték	Endgame
+theme.opening	Megnyitás	Opening
+theme.middlegame	Középjáték	Middlegame
+drill.kq-k	Király és vezér a király ellen	King and queen vs king
+drill.kr-k	Király és bástya a király ellen	King and rook vs king
+drill.kp-k-tempo	Gyalogvégjáték: a várakozó lépés	King and pawn: the waiting move
+drill.kp-k-key-square	Gyalogvégjáték: kulcsmező	King and pawn: key square
+drill.kp-k-sixth-rank	Gyalogvégjáték: király a hatodik soron	King and pawn: king on the sixth rank
+Again	Újra
+All themes	Minden téma
+Check again	Ellenőrzés újra
+Choose your language. You can change it later in Settings.	Válassz nyelvet. Később a Beállításokban módosíthatod.
+Correct – keep going!	Helyes – folytasd!
+Correct!	Helyes!
+Difficulty	Nehézség
+Done! Well played.	Kész! Szép volt.
+Easier	Könnyebb
+Endgames	Végjátékok
+Find the best move for Black	Keresd meg sötét legjobb lépését
+Find the best move for White	Keresd meg világos legjobb lépését
+For friendlier explanations: install LM Studio, download the model qwen/qwen3.8-27b, and start the server (Developer → Start Server). Hussar finds it at localhost:1234.	Barátságosabb magyarázatokhoz: telepítsd az LM Studiót, töltsd le a qwen/qwen3.8-27b modellt, és indítsd el a szervert (Developer → Start Server). A Huszár a localhost:1234 címen találja meg.
+Goal: checkmate	Cél: matt
+Goal: promote the pawn	Cél: a gyalog átváltoztatása
+Harder	Nehezebb
+How much chess have you played?	Mennyit sakkoztál eddig?
+I know the rules, but I have hardly played	Ismerem a szabályokat, de alig játszottam
+I play now and then	Néha játszom
+I play regularly	Rendszeresen játszom
+It will come back in your review queue.	Később visszajön az ismétlendők között.
+LM Studio is not running. The coach still works with built-in explanations.	Az LM Studio nem fut. Az edző így is működik, beépített magyarázatokkal.
+LM Studio is ready: the coach will write friendly explanations.	Az LM Studio kész: az edző barátságos magyarázatokat ír.
+Moves left: %lld	Hátralévő lépések: %lld
+My level	Az én szintem
+Next puzzle	Következő feladvány
+Next, five short puzzles help me find your level. No pressure – skip any you like.	Most öt rövid feladvány segít megtalálni a szintedet. Semmi stressz – bármelyiket kihagyhatod.
+No puzzle matches this filter.	Ehhez a szűréshez nincs feladvány.
+Not quite – next one.	Nem egészen – jöjjön a következő.
+Not this time – try again.	Most nem sikerült – próbáld újra.
+Not this time. The arrow shows the solution.	Most nem sikerült. A nyíl mutatja a megoldást.
+Nothing to review today. Well done!	Ma nincs mit ismételni. Szép munka!
+Puzzle %lld of 5	%lld. feladvány az 5-ből
+Puzzles	Feladványok
+Review queue (%lld)	Ismétlendők (%lld)
+Skip	Kihagyás
+Solved!	Megoldva!
+Start playing	Kezdjünk játszani
+Theme	Téma
+Your coach	Az edződ
+Your starting level: %lld. Maia will play a little above it.	A kezdő szinted: %lld. A Maia egy kicsit erősebben játszik majd.

@@ -10,9 +10,17 @@ public struct RootView: View {
 
     public init(app: AppModel) { self.app = app }
 
+    @Environment(\.locale) private var systemLocale
+
     public var body: some View {
         content
             .modifier(LocaleOverride(setting: language))
+            .onAppear { app.coachLanguage = coachLanguage }
+            .onChange(of: language) { _, _ in app.coachLanguage = coachLanguage }
+    }
+
+    private var coachLanguage: NotationLanguage {
+        L10n.code(for: L10n.overrideLocale(language) ?? systemLocale) == "hu" ? .hungarian : .english
     }
 
     private var content: some View {
@@ -21,6 +29,12 @@ public struct RootView: View {
                 Label { Text("Play", bundle: .l10n) } icon: { Image(systemName: "checkerboard.rectangle") }
                     .tag(AppModel.Section.play)
                     .accessibilityIdentifier("sidebar-play")
+                Label { Text("Puzzles", bundle: .l10n) } icon: { Image(systemName: "puzzlepiece.extension") }
+                    .tag(AppModel.Section.puzzles)
+                    .accessibilityIdentifier("sidebar-puzzles")
+                Label { Text("Endgames", bundle: .l10n) } icon: { Image(systemName: "flag.checkered") }
+                    .tag(AppModel.Section.endgames)
+                    .accessibilityIdentifier("sidebar-endgames")
                 Label { Text("History", bundle: .l10n) } icon: { Image(systemName: "clock.arrow.circlepath") }
                     .tag(AppModel.Section.history)
                     .accessibilityIdentifier("sidebar-history")
@@ -29,11 +43,17 @@ public struct RootView: View {
         } detail: {
             switch app.section ?? .play {
             case .play:
-                if let game = app.game {
-                    GameScreen(controller: game).id(game.record.id)
+                if let review = app.review {
+                    ReviewScreen(controller: review) { app.closeReview() }.id(review.record.id)
+                } else if let game = app.game {
+                    GameScreen(controller: game) { app.showReview($0) }.id(game.record.id)
                 } else {
                     WelcomeView { app.showNewGame = true }
                 }
+            case .puzzles:
+                PuzzlesScreen(controller: app.puzzles)
+            case .endgames:
+                EndgameScreen(controller: app.endgames)
             case .history:
                 HistoryView(app: app)
             }
@@ -48,6 +68,10 @@ public struct RootView: View {
             }
         }
         .frame(minWidth: 900, minHeight: 620)
+        .sheet(isPresented: $app.showOnboarding) {
+            OnboardingView(model: app.onboarding) { app.finishOnboarding() }
+                .interactiveDismissDisabled()
+        }
         .sheet(isPresented: $app.showNewGame) {
             NewGameSheet(start: { app.newGame($0) }, cancel: { app.showNewGame = false })
         }
@@ -98,7 +122,7 @@ struct HistoryView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(games) { rec in
-                    Button { app.open(rec) } label: {
+                    Button { rec.outcome == nil ? app.open(rec) : app.showReview(rec) } label: {
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(rec.updatedAt.formatted(.dateTime.locale(locale)))

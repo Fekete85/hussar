@@ -30,6 +30,8 @@ targets:
       - path: Models/Maia3.mlmodelc
         type: folder
         buildPhase: resources
+      - path: Models/puzzles.sqlite
+        buildPhase: resources
       - path: Models/stockfish
         buildPhase:
           copyFiles:

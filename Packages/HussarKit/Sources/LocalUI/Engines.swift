@@ -1,23 +1,38 @@
 import Foundation
 import Maia
 import Engine
+import Coach
+import Training
 
 /// The local AI services. Never handed to online code (ADR-0005).
 @MainActor
 public final class Engines {
     public let maia: MaiaEngine?
     public let stockfish: StockfishEngine?
+    /// The bundled puzzle and opening database.
+    public let puzzles: PuzzleStore?
+    public private(set) lazy var openings: OpeningBook? = puzzles.map(OpeningBook.init)
     /// UI tests: no "thinking" pause.
     public let fastOpponent: Bool
+    /// `-noLLM`: templates only (UI tests, offline checks).
+    public let llmDisabledByLaunch: Bool
 
-    public init(maia: MaiaEngine?, stockfish: StockfishEngine?, fastOpponent: Bool = false) {
-        self.maia = maia; self.stockfish = stockfish; self.fastOpponent = fastOpponent
+    public init(maia: MaiaEngine?, stockfish: StockfishEngine?, puzzles: PuzzleStore? = nil, fastOpponent: Bool = false, llmDisabledByLaunch: Bool = false) {
+        self.maia = maia; self.stockfish = stockfish; self.puzzles = puzzles
+        self.fastOpponent = fastOpponent; self.llmDisabledByLaunch = llmDisabledByLaunch
+    }
+
+    /// The coach with the current LLM settings (Settings → Coach).
+    public var coach: CoachService {
+        let s = LLMPreferences.load()
+        return CoachService(transport: s.enabled && !llmDisabledByLaunch ? LMStudioTransport(settings: s) : nil)
     }
 
     /// The models bundled in the app (Resources/Maia3.mlmodelc, MacOS/stockfish).
     public static func bundled(arguments: [String] = ProcessInfo.processInfo.arguments) -> Engines {
         let maia = Bundle.main.url(forResource: "Maia3", withExtension: "mlmodelc").flatMap { try? MaiaEngine(modelURL: $0) }
-        return Engines(maia: maia, stockfish: StockfishEngine.bundled(), fastOpponent: arguments.contains("-fastOpponent"))
+        return Engines(maia: maia, stockfish: StockfishEngine.bundled(), puzzles: PuzzleStore.bundled(), fastOpponent: arguments.contains("-fastOpponent"),
+                       llmDisabledByLaunch: arguments.contains("-noLLM"))
     }
 
     /// App went to the background: stop Stockfish (it restarts on the next request).
@@ -52,5 +67,18 @@ public enum PlayerRating {
     public static func updated(_ rating: Int, opponent: Int, score: Double, k: Double = 32) -> Int {
         let expected = 1 / (1 + pow(10, Double(opponent - rating) / 400))
         return Int((Double(rating) + k * (score - expected)).rounded())
+    }
+}
+
+/// LLM settings in UserDefaults (edited in Settings).
+public enum LLMPreferences {
+    public static let enabledKey = "llmEnabled", endpointKey = "llmEndpoint", modelKey = "llmModel"
+    public static func load() -> LLMSettings {
+        var s = LLMSettings()
+        let d = UserDefaults.standard
+        if d.object(forKey: enabledKey) != nil { s.enabled = d.bool(forKey: enabledKey) }
+        if let e = d.string(forKey: endpointKey), let u = URL(string: e) { s.endpoint = u }
+        if let m = d.string(forKey: modelKey), !m.isEmpty { s.model = m }
+        return s
     }
 }

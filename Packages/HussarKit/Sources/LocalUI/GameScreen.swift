@@ -6,14 +6,17 @@ import L10n
 /// The local game screen: board on the left, moves and notes on the right.
 public struct GameScreen: View {
     @Bindable var controller: LocalGameController
+    let review: (GameRecord) -> Void
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var tab: Tab = .moves
     @State private var showEndCard = false
 
-    enum Tab: Hashable { case moves, notes }
+    enum Tab: Hashable { case moves, coach, notes }
 
-    public init(controller: LocalGameController) { self.controller = controller }
+    public init(controller: LocalGameController, review: @escaping (GameRecord) -> Void = { _ in }) {
+        self.controller = controller; self.review = review
+    }
 
     public var body: some View {
         HStack(alignment: .top, spacing: 20) {
@@ -30,6 +33,7 @@ public struct GameScreen: View {
                 if controller.hintsAllowed, let h = controller.hint { HintCard(hint: h, language: NotationLanguage(locale)) }
                 Picker("", selection: $tab) {
                     Text("Moves", bundle: .l10n).tag(Tab.moves)
+                    if controller.coachAllowed { Text("Coach", bundle: .l10n).tag(Tab.coach) }
                     Text("Notes", bundle: .l10n).tag(Tab.notes)
                 }
                 .pickerStyle(.segmented)
@@ -37,6 +41,7 @@ public struct GameScreen: View {
                 .accessibilityIdentifier("panel-tabs")
                 switch tab {
                 case .moves: MoveList(game: controller.game, language: NotationLanguage(locale))
+                case .coach: CoachPanel(controller: controller)
                 case .notes: NotesPanel(controller: controller)
                 }
                 controls
@@ -44,9 +49,18 @@ public struct GameScreen: View {
             .frame(width: 280)
         }
         .padding(24)
+        .overlay(alignment: .top) {
+            if let text = controller.recap {
+                RecapCard(text: text, note: controller.notes.last?.text) { withAnimation { controller.dismissRecap() } }
+                    .padding(.top, 30)
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: controller.recap)
         .overlay {
             if showEndCard, let outcome = controller.outcome {
-                GameEndCard(outcome: outcome, playerColor: controller.hasOpponent ? controller.record.playerColor : nil) {
+                GameEndCard(outcome: outcome, playerColor: controller.hasOpponent ? controller.record.playerColor : nil,
+                            review: { showEndCard = false; review(controller.record) }) {
                     withAnimation { showEndCard = false }
                 }
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
@@ -224,6 +238,7 @@ struct NotesPanel: View {
 struct GameEndCard: View {
     let outcome: GameOutcome
     let playerColor: PieceColor?
+    var review: (() -> Void)?
     let dismiss: () -> Void
 
     static func headline(_ o: GameOutcome, playerColor: PieceColor?) -> LocalizedStringKey {
@@ -249,10 +264,16 @@ struct GameEndCard: View {
                 .font(.title2.weight(.semibold)).multilineTextAlignment(.center)
             Text("Every game teaches something. Review it when you are ready.", bundle: .l10n)
                 .foregroundStyle(.secondary).multilineTextAlignment(.center)
-            Button(action: dismiss) { Text("Close", bundle: .l10n).frame(minWidth: 100) }
-                .buttonStyle(.borderedProminent).tint(Theme.forest)
-                .keyboardShortcut(.defaultAction)
-                .accessibilityIdentifier("endcard-close")
+            HStack {
+                Button(action: dismiss) { Text("Close", bundle: .l10n).frame(minWidth: 80) }
+                    .accessibilityIdentifier("endcard-close")
+                if let review {
+                    Button(action: review) { Text("Review the game", bundle: .l10n).frame(minWidth: 120) }
+                        .buttonStyle(.borderedProminent).tint(Theme.forest)
+                        .keyboardShortcut(.defaultAction)
+                        .accessibilityIdentifier("endcard-review")
+                }
+            }
         }
         .padding(28)
         .frame(maxWidth: 360)
@@ -334,5 +355,81 @@ struct ClockRow: View {
         }
         .padding(.horizontal, 10).padding(.vertical, 5)
         .background(RoundedRectangle(cornerRadius: 8).fill(running ? Theme.gold.opacity(0.25) : Color.secondary.opacity(0.1)))
+    }
+}
+
+/// The coach conversation: "Why?" about the last move, and free questions (grounded, ADR-0003).
+struct CoachPanel: View {
+    let controller: LocalGameController
+    @Environment(\.locale) private var locale
+    @State private var draft = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if controller.coachMessages.isEmpty {
+                            Text("Ask “Why?” after a move, or ask about the position.", bundle: .l10n)
+                                .foregroundStyle(.secondary).padding(8)
+                        }
+                        ForEach(controller.coachMessages) { m in
+                            HStack {
+                                if m.role == .owner { Spacer(minLength: 30) }
+                                Text(m.text)
+                                    .padding(8)
+                                    .background(RoundedRectangle(cornerRadius: 10).fill(m.role == .owner ? Theme.forest.opacity(0.2) : Theme.gold.opacity(0.15)))
+                                    .accessibilityIdentifier(m.role == .owner ? "coach-question" : "coach-answer")
+                                if m.role == .coach { Spacer(minLength: 30) }
+                            }
+                            .id(m.id)
+                        }
+                        if controller.coachBusy { ProgressView().controlSize(.small).padding(.leading, 8) }
+                    }
+                }
+                .onChange(of: controller.coachMessages.count) { _, _ in
+                    if let last = controller.coachMessages.last { withAnimation { proxy.scrollTo(last.id, anchor: .bottom) } }
+                }
+            }
+            .frame(maxHeight: .infinity)
+            HStack {
+                Button { controller.askWhy(language: NotationLanguage(locale)) } label: { Text("Why?", bundle: .l10n) }
+                    .disabled(controller.coachBusy || controller.game.moves.isEmpty)
+                    .accessibilityIdentifier("coach-why")
+                TextField(text: $draft, prompt: Text("Ask the coach…", bundle: .l10n)) { EmptyView() }
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(send)
+                    .accessibilityIdentifier("coach-field")
+            }
+        }
+    }
+
+    private func send() { controller.ask(draft, language: NotationLanguage(locale)); draft = "" }
+}
+
+/// "Where was I?" after a break: the recap and the owner's own plan, verbatim.
+struct RecapCard: View {
+    @Environment(\.locale) private var locale
+    let text: String
+    let note: String?
+    let dismiss: () -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(Theme.gold)
+                Text("Where was I?", bundle: .l10n).font(.headline)
+                Spacer()
+                Button(action: dismiss) { Image(systemName: "xmark") }.buttonStyle(.borderless).accessibilityIdentifier("recap-close")
+            }
+            Text(text).fixedSize(horizontal: false, vertical: true)
+            if let note {
+                Text(verbatim: L10n.format("Your plan: “%@”", locale: locale, note)).italic().foregroundStyle(.secondary)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: 460)
+        .background(RoundedRectangle(cornerRadius: 14).fill(.regularMaterial).shadow(radius: 12, y: 4))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("recap-card")
     }
 }
