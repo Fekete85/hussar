@@ -29,8 +29,10 @@ public struct NewGameChoice: Sendable {
             case .custom: chess = ChessClock(initial: .seconds(customMinutes * 60), increment: .seconds(customIncrement))
             }
         }
-        return GameRecord(mode: mode, playerColor: mode == .analysis ? .white : color,
-                          opponentName: mode == .analysis ? "" : "Maia", opponentRating: opponent, clock: chess)
+        var r = GameRecord(mode: mode, playerColor: mode == .analysis ? .white : color,
+                           opponentName: mode == .analysis ? "" : "Maia", opponentRating: opponent, clock: chess)
+        r.adaptiveOpponent = mode == .analysis ? nil : adaptive
+        return r
     }
 }
 

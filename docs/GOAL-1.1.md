@@ -87,3 +87,8 @@ message; then the closing LOG entry and the status card set to `kesz`.
 - 2026-12-10 – [Stop] (owner): design note `docs/design/v1.1-coach-and-board.md` approved (batch
   approval for the phases); natural alternative = Maia's likely move; alternative margins < 0.05 /
   < 0.10; trays in puzzles but not in endgame drills.
+- 2026-12-10 – Phase 3 (owner): the trays add ~1 % frame hitches in the 450 ms-per-move performance
+  demo (baseline 0.8–1.6 %, now 2.2–2.6 %; p99 and max unchanged); the PerformanceUITests hitch limit
+  goes from 2 % to 3 %. E9's 120 Hz and p99 ≤ 17 ms stay.
+- 2026-12-10 – Not needed after all: the cost was a GeometryReader around the board; with a plain
+  VStack the demo is back at 0.8–1.2 % hitches, so the limit stays 2 %.

@@ -241,6 +241,22 @@
         }
       }
     },
+    "Back to lobby": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to lobby"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vissza a lobbiba"
+          }
+        }
+      }
+    },
     "Black": {
       "localizations": {
         "en": {
@@ -317,6 +333,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mégse"
+          }
+        }
+      }
+    },
+    "Captured by Black: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captured by Black: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sötét által leütve: %@"
+          }
+        }
+      }
+    },
+    "Captured by White: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captured by White: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Világos által leütve: %@"
           }
         }
       }
@@ -653,6 +701,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kész! Szép volt."
+          }
+        }
+      }
+    },
+    "Draw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döntetlen"
           }
         }
       }
@@ -1469,6 +1533,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Új játszma"
+          }
+        }
+      }
+    },
+    "New game, same time control": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New game, same time control"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új játszma, azonos időbeosztással"
           }
         }
       }
@@ -2301,6 +2381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A Stockfish minden lépést megnéz…"
+          }
+        }
+      }
+    },
+    "Swap colours": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap colours"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Színcsere"
           }
         }
       }

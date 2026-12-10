@@ -8,6 +8,7 @@ import Coach
 public struct GameScreen: View {
     @Bindable var controller: LocalGameController
     let review: (GameRecord) -> Void
+    let rematch: (GameRecord, Bool) -> Void
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var tab: Tab = .moves
@@ -15,16 +16,14 @@ public struct GameScreen: View {
 
     enum Tab: Hashable { case moves, coach, notes }
 
-    public init(controller: LocalGameController, review: @escaping (GameRecord) -> Void = { _ in }) {
-        self.controller = controller; self.review = review
+    public init(controller: LocalGameController, review: @escaping (GameRecord) -> Void = { _ in },
+                rematch: @escaping (GameRecord, Bool) -> Void = { _, _ in }) {
+        self.controller = controller; self.review = review; self.rematch = rematch
     }
 
     public var body: some View {
         HStack(alignment: .top, spacing: 20) {
-            BoardView(model: controller.board)
-                .padding(4)
-                .background(RoundedRectangle(cornerRadius: 6).fill(Theme.forest))
-                .shadow(color: .black.opacity(0.15), radius: 12, y: 6)
+            BoardWithTrays(model: controller.board)
                 .frame(minWidth: 360, maxWidth: .infinity, maxHeight: .infinity)
                 .layoutPriority(1)
             VStack(alignment: .leading, spacing: 12) {
@@ -67,7 +66,9 @@ public struct GameScreen: View {
         .overlay {
             if showEndCard, let outcome = controller.outcome {
                 GameEndCard(outcome: outcome, playerColor: controller.hasOpponent ? controller.record.playerColor : nil,
-                            review: { showEndCard = false; review(controller.record) }) {
+                            review: { showEndCard = false; review(controller.record) },
+                            newGame: controller.hasOpponent ? { showEndCard = false; rematch(controller.record, false) } : nil,
+                            swapColours: controller.hasOpponent ? { showEndCard = false; rematch(controller.record, true) } : nil) {
                     withAnimation { showEndCard = false }
                 }
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
@@ -267,6 +268,8 @@ struct GameEndCard: View {
     let outcome: GameOutcome
     let playerColor: PieceColor?
     var review: (() -> Void)?
+    var newGame: (() -> Void)?
+    var swapColours: (() -> Void)?
     let dismiss: () -> Void
 
     static func headline(_ o: GameOutcome, playerColor: PieceColor?) -> LocalizedStringKey {
@@ -292,15 +295,26 @@ struct GameEndCard: View {
                 .font(.title2.weight(.semibold)).multilineTextAlignment(.center)
             Text("Every game teaches something. Review it when you are ready.", bundle: .l10n)
                 .foregroundStyle(.secondary).multilineTextAlignment(.center)
-            HStack {
-                Button(action: dismiss) { Text("Close", bundle: .l10n).frame(minWidth: 80) }
-                    .accessibilityIdentifier("endcard-close")
-                if let review {
-                    Button(action: review) { Text("Review the game", bundle: .l10n).frame(minWidth: 120) }
+            if let newGame {
+                HStack {
+                    Button(action: newGame) { Text("New game", bundle: .l10n).frame(minWidth: 100) }
                         .buttonStyle(.borderedProminent).tint(Theme.forest)
                         .keyboardShortcut(.defaultAction)
+                        .accessibilityIdentifier("endcard-new")
+                    if let swapColours {
+                        Button(action: swapColours) { Text("Swap colours", bundle: .l10n).frame(minWidth: 100) }
+                            .accessibilityIdentifier("endcard-swap")
+                    }
+                }
+            }
+            HStack {
+                if let review {
+                    Button(action: review) { Text("Review the game", bundle: .l10n).frame(minWidth: 120) }
+                        .modifier(ProminentIf(newGame == nil))
                         .accessibilityIdentifier("endcard-review")
                 }
+                Button(action: dismiss) { Text("Close", bundle: .l10n).frame(minWidth: 80) }
+                    .accessibilityIdentifier("endcard-close")
             }
         }
         .padding(28)
@@ -308,6 +322,15 @@ struct GameEndCard: View {
         .background(RoundedRectangle(cornerRadius: 18).fill(.regularMaterial).shadow(radius: 20, y: 8))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("game-end-card")
+    }
+}
+
+/// The review button is the default action only when there is no "New game".
+struct ProminentIf: ViewModifier {
+    let on: Bool
+    init(_ on: Bool) { self.on = on }
+    func body(content: Content) -> some View {
+        if on { content.buttonStyle(.borderedProminent).tint(Theme.forest).keyboardShortcut(.defaultAction) } else { content }
     }
 }
 

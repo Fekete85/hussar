@@ -14,7 +14,8 @@ public struct LichessScreen: View {
     public var body: some View {
         Group {
             if let g = controller.current {
-                OnlineGameScreen(game: g) { controller.close() }
+                OnlineGameScreen(game: g, close: { controller.close() },
+                                 seek: { s in controller.close(); controller.seek(s) })
             } else {
                 switch controller.status {
                 case .offline: offline
@@ -145,14 +146,15 @@ public struct LichessScreen: View {
 struct OnlineGameScreen: View {
     @Bindable var game: OnlineGameController
     let close: () -> Void
+    var seek: (LichessClient.Seek) -> Void = { _ in }
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var draft = ""
+    @State private var showEndCard = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 20) {
-            BoardView(model: game.board)
-                .padding(4)
-                .background(RoundedRectangle(cornerRadius: 6).fill(Theme.forest))
+            BoardWithTrays(model: game.board, shadow: false)
                 .frame(minWidth: 360, maxWidth: .infinity, maxHeight: .infinity)
                 .layoutPriority(1)
             VStack(alignment: .leading, spacing: 12) {
@@ -215,6 +217,16 @@ struct OnlineGameScreen: View {
             .frame(width: 280)
         }
         .padding(24)
+        .overlay {
+            if showEndCard, let st = game.state, st.isOver {
+                OnlineEndCard(state: st, newGame: st.sameTimeControlSeek.map { s in { showEndCard = false; seek(s) } },
+                              lobby: close) { withAnimation { showEndCard = false } }
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
+            }
+        }
+        .onChange(of: game.state?.isOver ?? false) { _, over in
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.3).delay(0.35)) { showEndCard = over }
+        }
     }
 
     private var moveText: String {
@@ -225,5 +237,47 @@ struct OnlineGameScreen: View {
             out.append((i % 2 == 0 ? "\(i / 2 + 1). " : "") + SANLocalizer.display(san, in: lang))
         }
         return out.joined(separator: " ")
+    }
+}
+
+/// The end of a Lichess game: a new seek with the same time control, or back to the lobby.
+/// (Online modules show no analysis here: the review is in History.)
+struct OnlineEndCard: View {
+    let state: OnlineGameState
+    let newGame: (() -> Void)?
+    let lobby: () -> Void
+    let dismiss: () -> Void
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: state.winner == nil ? "hands.clap.fill" : (state.winner == state.myColor ? "crown.fill" : "flag.fill"))
+                .font(.system(size: 40)).foregroundStyle(Theme.gold)
+            Text(headline, bundle: .l10n).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
+            Text("Game over – the review is in your history", bundle: .l10n).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            if let newGame {
+                Button(action: newGame) { Text("New game, same time control", bundle: .l10n).frame(minWidth: 200) }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+                    .keyboardShortcut(.defaultAction)
+                    .accessibilityIdentifier("online-endcard-new")
+            }
+            HStack {
+                Button(action: lobby) { Text("Back to lobby", bundle: .l10n).frame(minWidth: 100) }
+                    .accessibilityIdentifier("online-endcard-lobby")
+                Button(action: dismiss) { Text("Close", bundle: .l10n).frame(minWidth: 80) }
+                    .accessibilityIdentifier("online-endcard-close")
+            }
+        }
+        .padding(28)
+        .frame(maxWidth: 380)
+        .background(RoundedRectangle(cornerRadius: 18).fill(.regularMaterial).shadow(radius: 20, y: 8))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("online-end-card")
+    }
+
+    private var isAborted: Bool { state.status == "aborted" }
+
+    private var headline: LocalizedStringKey {
+        guard let w = state.winner else { return isAborted ? "Game aborted" : "Draw" }
+        return w == state.myColor ? "You won!" : "Good game – you lost this one."
     }
 }

@@ -98,6 +98,14 @@ final class ScreenshotTests: XCTestCase {
         _ = app.descendants(matching: .any)["onboarding"].waitForExistence(timeout: 10)
         try save("onboarding", lang)
         app.terminate()
+        app.terminate()
+        // 1.1: the end card with "New game" / "Swap colours", and the trays
+        let mate = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../Fixtures/mate-in-one.pgn").standardized
+        launch(lang, extra: ["-demoPGN", mate.path, "-demoLearn"])
+        square("h5").click(); square("f7").click()
+        _ = app.descendants(matching: .any)["game-end-card"].waitForExistence(timeout: 10)
+        sleep(1)
+        try save("endcard", lang)
     }
 
     func testScreenshotsEnglish() throws { try shoot("en") }

@@ -61,7 +61,7 @@ public struct RootView: View {
                 if let review = app.review {
                     ReviewScreen(controller: review) { app.closeReview() }.id(review.record.id)
                 } else if let game = app.game {
-                    GameScreen(controller: game) { app.showReview($0) }.id(game.record.id)
+                    GameScreen(controller: game, review: { app.showReview($0) }, rematch: { app.rematch($0, swapColours: $1) }).id(game.record.id)
                 } else {
                     WelcomeView { app.showNewGame = true }
                 }

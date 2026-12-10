@@ -118,3 +118,23 @@ struct LichessClientTests {
         #expect(url.contains("code_challenge_method=S256") && url.contains("board:play"))
     }
 }
+
+@Suite("New game, same time control")
+struct SameTimeControlTests {
+    func state(initial: Int?, inc: Int, days: Int?) -> OnlineGameState {
+        var s = OnlineGameState(id: "x", white: "a", black: "b", myColor: .white, initialFEN: GameState.standardFEN, moves: [], status: "mate",
+                                winner: .white, clock: initial.map { _ in OnlineClock(white: .zero, black: .zero, increment: .seconds(inc)) },
+                                daysPerTurn: days, speed: "", drawOffer: nil)
+        s.initialSeconds = initial
+        return s
+    }
+
+    @Test func seeksTheSameTimeControlWhenTheBoardAPIAllowsIt() {
+        #expect(state(initial: 600, inc: 5, days: nil).sameTimeControlSeek == .realTime(minutes: 10, increment: 5))
+        #expect(state(initial: 1800, inc: 20, days: nil).sameTimeControlSeek == .realTime(minutes: 30, increment: 20))
+        #expect(state(initial: nil, inc: 0, days: 3).sameTimeControlSeek == .correspondence(days: 3))
+        // blitz and unlimited cannot be sought through the Board API
+        #expect(state(initial: 180, inc: 2, days: nil).sameTimeControlSeek == nil)
+        #expect(state(initial: nil, inc: 0, days: nil).sameTimeControlSeek == nil)
+    }
+}

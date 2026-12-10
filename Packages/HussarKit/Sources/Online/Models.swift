@@ -34,6 +34,18 @@ public struct OnlineGameState: Sendable, Equatable {
     public var daysPerTurn: Int?
     public var speed: String
     public var drawOffer: PieceColor?
+    /// Initial clock time of a real-time game (for "New game, same time control").
+    public var initialSeconds: Int? = nil
+
+    /// The seek for a new game with the same time control, if the Board API allows seeking it
+    /// (rapid/classical: estimated duration ≥ 8 minutes; correspondence: Lichess's day values).
+    public var sameTimeControlSeek: LichessClient.Seek? {
+        if let d = daysPerTurn { return [1, 2, 3, 5, 7, 10, 14].contains(d) ? .correspondence(days: d) : nil }
+        guard let initial = initialSeconds, let c = clock else { return nil }
+        let inc = Int(c.increment.components.seconds)
+        guard initial + 40 * inc >= 8 * 60 else { return nil }
+        return .realTime(minutes: initial / 60, increment: inc)
+    }
 
     public var isOver: Bool { !["created", "started"].contains(status) }
     public var sideToMove: PieceColor { moves.count % 2 == 0 ? whiteFirst : whiteFirst.opposite }
@@ -95,6 +107,7 @@ public enum LichessParse {
                                     daysPerTurn: o["daysPerTurn"] as? Int, speed: o["speed"] as? String ?? "", drawOffer: nil)
             if let st = o["state"] as? [String: Any] { apply(st, to: &s) }
             if let c = clock, let inc = c["increment"] as? Int, s.clock != nil { s.clock?.increment = .milliseconds(inc) }
+            if let c = clock, let initial = c["initial"] as? Int { s.initialSeconds = initial / 1000 }
             state = s
         case "gameState":
             if var s = state { apply(o, to: &s); state = s }

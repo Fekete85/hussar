@@ -16,6 +16,8 @@ public struct GameRecord: Codable, Sendable, Equatable, Identifiable {
     public var playerColor: PieceColor
     public var opponentName: String
     public var opponentRating: Int?
+    /// Maia's rating follows the owner's (adaptive); nil in records before 1.1.
+    public var adaptiveOpponent: Bool?
     public var clock: ChessClock?
     public var outcome: GameOutcome?
     public var createdAt: Date
@@ -27,6 +29,15 @@ public struct GameRecord: Codable, Sendable, Equatable, Identifiable {
         self.id = id; self.mode = mode; self.startFEN = startFEN; self.uciMoves = uciMoves
         self.playerColor = playerColor; self.opponentName = opponentName; self.opponentRating = opponentRating
         self.clock = clock; self.outcome = outcome; self.createdAt = createdAt; self.updatedAt = updatedAt
+    }
+
+    /// "New game" / "Swap colours" on the end card: the same settings, a fresh game.
+    public func rematch(swapColours: Bool, adaptiveRating: Int) -> GameRecord {
+        var r = GameRecord(mode: mode, startFEN: GameState.standardFEN, playerColor: swapColours ? playerColor.opposite : playerColor,
+                           opponentName: opponentName, opponentRating: adaptiveOpponent == true ? adaptiveRating : opponentRating,
+                           clock: clock.map { ChessClock(initial: $0.initial, increment: $0.increment) })
+        r.adaptiveOpponent = adaptiveOpponent
+        return r
     }
 
     public func state() throws -> GameState {

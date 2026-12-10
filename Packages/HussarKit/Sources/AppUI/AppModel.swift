@@ -166,6 +166,11 @@ public final class AppModel {
         showNewGame = false
     }
 
+    /// The end card's "New game" (same settings) and "Swap colours".
+    public func rematch(_ record: GameRecord, swapColours: Bool) {
+        open(record.rematch(swapColours: swapColours, adaptiveRating: PlayerRating.adaptiveOpponent))
+    }
+
     public func open(_ record: GameRecord) {
         review = nil
         game?.save()

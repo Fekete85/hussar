@@ -30,7 +30,9 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
     `GameStore` (main actor). `-uitest` = in-memory, `-uitestStore <dir>` = folder.
   - `BoardUI` – `BoardModel` (stable piece identities → animations; `sync` matches pieces,
     `apply` moves exactly the pieces of a move), `BoardView` (Canvas squares, pieces, drag,
-    arrows, promotion picker, check glow, capture burst, VoiceOver squares `square-e4`), piece SVGs,
+    arrows with number badges, promotion picker, check glow, capture burst, VoiceOver squares `square-e4`),
+    `BoardWithTrays` (1.1: captured-pieces trays above/below from `ChessCore.CapturedPieces`, capture
+    flight into the tray; `tray-white`/`tray-black` labels, `balance-<colour>`), piece SVGs,
     `Art` (illustrations), `Sounds` (per-piece effects, played off the main thread – on it they cost
     12–20 ms a move), `FrameStats`/`Motion`.
   - `L10n` – the single String Catalog (generated) + `L10n.string(_:locale:)`.

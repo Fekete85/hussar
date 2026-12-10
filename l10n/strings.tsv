@@ -205,3 +205,9 @@ Only one good move here.	Itt csak egy jó lépés van.
 Why my move?	Miért a lépésem?
 Why that move?	Miért ez a lépés?
 Ask why a move was played, or ask about the position.	Kérdezd meg, miért történt egy lépés, vagy kérdezz az állásról.
+Captured by White: %@	Világos által leütve: %@
+Captured by Black: %@	Sötét által leütve: %@
+Swap colours	Színcsere
+New game, same time control	Új játszma, azonos időbeosztással
+Back to lobby	Vissza a lobbiba
+Draw	Döntetlen

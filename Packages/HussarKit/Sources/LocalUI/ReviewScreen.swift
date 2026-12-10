@@ -13,9 +13,7 @@ public struct ReviewScreen: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: 20) {
-            BoardView(model: controller.board)
-                .padding(4)
-                .background(RoundedRectangle(cornerRadius: 6).fill(Theme.forest))
+            BoardWithTrays(model: controller.board, shadow: false)
                 .frame(minWidth: 360, maxWidth: .infinity, maxHeight: .infinity)
                 .layoutPriority(1)
             VStack(alignment: .leading, spacing: 12) {

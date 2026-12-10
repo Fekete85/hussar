@@ -83,7 +83,8 @@ public struct BoardView: View {
                         .accessibilityHidden(true)
                 }
                 ForEach(model.captures) { fx in
-                    CaptureBurst(piece: fx.piece, size: s, away: direction(from: fx.fromSquare, to: fx.square, s), reduceMotion: reduceMotion)
+                    CaptureBurst(piece: fx.piece, size: s, away: direction(from: fx.fromSquare, to: fx.square, s), reduceMotion: reduceMotion,
+                                 showPiece: !model.showsTrays) // with trays the piece flies into its tray instead
                         .position(center(fx.square, s))
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
@@ -268,6 +269,7 @@ struct CaptureBurst: View {
     let size: CGFloat
     let away: CGVector
     let reduceMotion: Bool
+    var showPiece = true
     @State private var t: CGFloat = 0
 
     var body: some View {
@@ -283,12 +285,14 @@ struct CaptureBurst: View {
                         .offset(x: cos(a) * size * 0.55 * t, y: sin(a) * size * 0.55 * t)
                 }
             }
+            if showPiece {
             PieceView(piece: piece)
                 .frame(width: size * 0.9, height: size * 0.9)
                 .rotationEffect(.degrees(reduceMotion ? 0 : Double(away.dx >= 0 ? 35 : -35) * t))
                 .scaleEffect(reduceMotion ? 1 : 1 - 0.35 * t)
                 .offset(x: reduceMotion ? 0 : away.dx * size * 0.6 * t, y: reduceMotion ? 0 : away.dy * size * 0.6 * t - size * 0.15 * sin(.pi * t))
                 .opacity(1 - t)
+            }
         }
         .onAppear {
             withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .easeOut(duration: 0.55)) { t = 1 }

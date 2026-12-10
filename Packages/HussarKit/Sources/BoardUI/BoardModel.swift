@@ -37,6 +37,12 @@ public final class BoardModel {
     public private(set) var checkSquare: Sq?
     public private(set) var captures: [CaptureEffect] = []
     public var arrows: [BoardArrow] = []
+    /// The captured-pieces trays are shown (BoardWithTrays): captures fly into them.
+    public var showsTrays = false
+    /// What the trays show; a newly captured piece fades in there when its flight lands.
+    public private(set) var trays = CapturedPieces()
+    /// Duration of the capture flight into the tray.
+    public static let flightSeconds = 0.45
     /// A promotion waiting for the piece choice.
     public private(set) var pendingPromotion: (from: Sq, to: Sq, color: PieceColor)?
     /// Bumped on an illegal drop, so the view can give gentle feedback.
@@ -190,6 +196,10 @@ public final class BoardModel {
         }
     }
 
+    /// One update per move (written only on change: @Observable notifies on every write, and a
+    /// second layout pass when a flight lands would cost frames).
+    func setTrays(_ t: CapturedPieces) { if trays != t { trays = t } }
+
     private func newID() -> Int { nextID += 1; return nextID }
 
     private static func distance(_ a: Sq, _ b: Sq) -> Int { max(abs(a.file - b.file), abs(a.rank - b.rank)) }
@@ -198,6 +208,7 @@ public final class BoardModel {
 public extension BoardModel {
     /// Convenience: show a `GameState` (used after load, takeback or a non-animated change).
     func show(_ game: GameState) {
+        setTrays(CapturedPieces.of(game))
         legalTargets = { [game] in game.legalTargets(from: $0) }
         isPromotion = { [game] in game.isPromotion(from: $0, to: $1) }
         sync(game.pieces, lastMove: game.lastMove.map { ($0.from, $0.to) }, check: Self.checkSquare(in: game))
@@ -208,6 +219,7 @@ public extension BoardModel {
         legalTargets = { [game] in game.legalTargets(from: $0) }
         isPromotion = { [game] in game.isPromotion(from: $0, to: $1) }
         guard let m = game.lastMove else { return show(game) }
+        setTrays(CapturedPieces.of(game))
         apply(m, checkSquare: Self.checkSquare(in: game))
         // safety net: if anything diverged (should not happen), resync without losing identities
         let shown = Dictionary(uniqueKeysWithValues: items.map { ($0.square, $0.piece) })
