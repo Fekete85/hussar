@@ -1,0 +1,39 @@
+# key (English, as used in code)	Hungarian
+Moves	Lépések
+Notes	Jegyzetek
+Free play	Szabad játék
+Learn	Tanulás
+Practice	Gyakorlás
+Lichess	Lichess
+White to move	Világos lép
+Black to move	Sötét lép
+Take back	Visszalépés
+Flip board	Tábla megfordítása
+Write your plan here. It stays with this game.	Írd ide a terved. Ehhez a játszmához mentjük.
+My plan: …	A tervem: …
+You won!	Nyertél!
+Good game – you lost this one.	Szép játszma volt – ezt most elvesztetted.
+Checkmate – White wins	Matt – világos nyert
+Checkmate – Black wins	Matt – sötét nyert
+Black resigned – White wins	Sötét feladta – világos nyert
+White resigned – Black wins	Világos feladta – sötét nyert
+Time out – White wins	Lejárt az idő – világos nyert
+Time out – Black wins	Lejárt az idő – sötét nyert
+Draw by stalemate	Döntetlen – patt
+Draw – not enough material to mate	Döntetlen – nincs elég anyag a mattoláshoz
+Draw by the fifty-move rule	Döntetlen az ötvenlépéses szabály miatt
+Draw by repetition	Döntetlen – háromszori ismétlés
+Draw agreed	Megegyezéses döntetlen
+Game aborted	A játszma félbeszakadt
+Every game teaches something. Review it when you are ready.	Minden játszmából lehet tanulni. Nézd át, amikor készen állsz.
+Close	Bezárás
+Play	Játék
+History	Előzmények
+New game	Új játszma
+Welcome to Hussar	Üdv a Huszárban!
+A calm place to learn chess. No clock unless you want one.	Nyugodt hely a sakk tanulásához. Óra csak akkor van, ha szeretnéd.
+No games yet	Még nincs játszma
+%lld half-moves	%lld féllépés
+Follow the system	A rendszer szerint
+Language	Nyelv
+Show coordinates	Koordináták mutatása

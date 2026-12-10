@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-182.0 -4.5 364.0 364.0"><g stroke-linejoin="round" stroke-linecap="round"><g stroke="#1E2B24" stroke-width="10">
+<path d="M-51 108Q-26 128 0 79 26 128 51 108L30 165H-30Z" fill="#1E2B24" />
+<path d="M-45 111Q-19 127-5 91C-10 124-17 140-36 121ZM45 111Q19 127 5 91C10 124 17 140 36 121Z" fill="#1E2B24" />
+<path d="M-30 166H30" stroke="#1E2B24" stroke-width="22.0" />
+<path d="M-28 187C-19 221-25 257-45 280L-40 291H40L45 280C25 257 19 221 28 187Z" fill="#1E2B24" />
+<path d="M10 192H28C19 223 25 258 45 280H23C6 259 5 223 10 192Z" fill="#1E2B24" />
+<rect x="-48" y="173" width="96" height="16" rx="8" fill="#1E2B24" />
+<path d="M-45 281Q0 288 45 281" fill="none" stroke="#1E2B24" stroke-width="27.0" />
+<path d="M-48 280Q0 287 48 280" fill="none" stroke="#1E2B24" stroke-width="20.0" />
+<path d="M-46 299C-61 302-69 312-69 325V332H69V325C69 312 61 302 46 299Z" fill="#1E2B24" />
+<path d="M42 300Q65 305 57 328H69Q71 307 46 299Z" fill="#1E2B24" />
+<path d="M-69 323Q0 331 69 323V332Q69 340 0 340T-69 332Z" fill="#1E2B24" />
+<circle cy="79" r="12" fill="#1E2B24" />
+<circle cx="-51" cy="108" r="10" fill="#1E2B24" />
+<circle cx="51" cy="108" r="10" fill="#1E2B24" />
+<circle cx="-3" cy="75" r="5" fill="#1E2B24" />
+<circle cx="-54" cy="105" r="4" fill="#1E2B24" />
+<circle cx="48" cy="105" r="4" fill="#1E2B24" />
+</g>
+<path d="M-51 108Q-26 128 0 79 26 128 51 108L30 165H-30Z" fill="#2F4A3A" />
+<path d="M-45 111Q-19 127-5 91C-10 124-17 140-36 121ZM45 111Q19 127 5 91C10 124 17 140 36 121Z" fill="#F4EEE1" />
+<path d="M-30 166H30" stroke="#F4EEE1" stroke-width="12" />
+<path d="M-28 187C-19 221-25 257-45 280L-40 291H40L45 280C25 257 19 221 28 187Z" fill="#2F4A3A" />
+<path d="M10 192H28C19 223 25 258 45 280H23C6 259 5 223 10 192Z" fill="#263E30" />
+<rect x="-48" y="173" width="96" height="16" rx="8" fill="#2F4A3A" />
+<path d="M-45 281Q0 288 45 281" fill="none" stroke="#DDCBAF" stroke-width="17" />
+<path d="M-48 280Q0 287 48 280" fill="none" stroke="#F4EEE1" stroke-width="10" />
+<path d="M-46 299C-61 302-69 312-69 325V332H69V325C69 312 61 302 46 299Z" fill="#2F4A3A" />
+<path d="M42 300Q65 305 57 328H69Q71 307 46 299Z" fill="#263E30" />
+<path d="M-69 323Q0 331 69 323V332Q69 340 0 340T-69 332Z" fill="#F4EEE1" />
+<circle cy="79" r="12" fill="#C9A24A" />
+<circle cx="-51" cy="108" r="10" fill="#C9A24A" />
+<circle cx="51" cy="108" r="10" fill="#C9A24A" />
+<circle cx="-3" cy="75" r="5" fill="#DDBD70" />
+<circle cx="-54" cy="105" r="4" fill="#DDBD70" />
+<circle cx="48" cy="105" r="4" fill="#DDBD70" />
+</g></svg>

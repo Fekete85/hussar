@@ -5,6 +5,16 @@ starts with the **STYLE (v1)** paragraph of [docs/design/style-guide.md](docs/de
 word for word, followed by a `SUBJECT:` paragraph (quoted below). Sources are kept unmodified in
 `Assets/Source/`. No third-party piece set, chess-site or app branding is copied or imitated.
 
+## In use (Stop 2 choice: pieces A, board A, icon B)
+
+| Asset | Source | Used as | Post-processing |
+|---|---|---|---|
+| Pieces | `Assets/Source/candidates/pieces-a.svg` | `Packages/HussarKit/Sources/BoardUI/Resources/Pieces/*.svg` | `scripts/tools/split_pieces.py`: 12 groups → one square viewBox each (shared scale and baseline), plus an outline layer (same shapes, one dark colour, thick stroke) so ivory pieces read on ivory squares |
+| Board colours | `Assets/Source/candidates/board-a.png` | `Theme.lightSquare` #F4E8D8, `Theme.darkSquare` #94AA8F | colours sampled from the image (average of square centres) |
+| App icon | `Assets/Source/candidates/icon-b.png` | `Hussar/Assets.xcassets/AppIcon.appiconset`, `Assets/Source/AppIcon.icns` | `scripts/make-icons.sh` (squircle mask tool copied from MacCommander), `sips` sizes, `iconutil` |
+
+Final art for M6 may replace these; every replacement is recorded here.
+
 ## Visual direction candidates (Stop 2, 2026-12-10)
 Source files: `Assets/Source/candidates/`. Prompts: STYLE (v1) + the SUBJECT below.
 

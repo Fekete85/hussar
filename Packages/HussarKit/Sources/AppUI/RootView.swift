@@ -1,0 +1,115 @@
+import SwiftUI
+import ChessCore
+import BoardUI
+import LocalUI
+import L10n
+
+public struct RootView: View {
+    @Bindable var app: AppModel
+    @AppStorage(L10n.overrideKey) private var language = "system"
+
+    public init(app: AppModel) { self.app = app }
+
+    public var body: some View {
+        content
+            .modifier(LocaleOverride(setting: language))
+    }
+
+    private var content: some View {
+        NavigationSplitView {
+            List(selection: $app.section) {
+                Label { Text("Play", bundle: .l10n) } icon: { Image(systemName: "checkerboard.rectangle") }
+                    .tag(AppModel.Section.play)
+                    .accessibilityIdentifier("sidebar-play")
+                Label { Text("History", bundle: .l10n) } icon: { Image(systemName: "clock.arrow.circlepath") }
+                    .tag(AppModel.Section.history)
+                    .accessibilityIdentifier("sidebar-history")
+            }
+            .navigationSplitViewColumnWidth(min: 170, ideal: 190)
+        } detail: {
+            switch app.section ?? .play {
+            case .play:
+                if let game = app.game {
+                    GameScreen(controller: game).id(game.record.id)
+                } else {
+                    WelcomeView { app.newFreeGame() }
+                }
+            case .history:
+                HistoryView(app: app)
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { app.newFreeGame() } label: {
+                    Label { Text("New game", bundle: .l10n) } icon: { Image(systemName: "plus") }
+                }
+                .keyboardShortcut("n", modifiers: .command)
+                .accessibilityIdentifier("new-game")
+            }
+        }
+        .frame(minWidth: 900, minHeight: 620)
+    }
+}
+
+/// Applies the language chosen in Settings immediately (SwiftUI looks strings up by `\.locale`).
+struct LocaleOverride: ViewModifier {
+    let setting: String
+    func body(content: Content) -> some View {
+        if let locale = L10n.overrideLocale(setting) {
+            content.environment(\.locale, locale)
+        } else {
+            content
+        }
+    }
+}
+
+struct WelcomeView: View {
+    let start: () -> Void
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "checkerboard.rectangle").font(.system(size: 56)).foregroundStyle(Theme.forest)
+            Text("Welcome to Hussar", bundle: .l10n).font(.largeTitle.weight(.semibold))
+            Text("A calm place to learn chess. No clock unless you want one.", bundle: .l10n)
+                .foregroundStyle(.secondary)
+            Button(action: start) { Text("New game", bundle: .l10n).frame(minWidth: 140) }
+                .buttonStyle(.borderedProminent).tint(Theme.forest).controlSize(.large)
+                .accessibilityIdentifier("welcome-new-game")
+        }
+        .padding(40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+struct HistoryView: View {
+    let app: AppModel
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let games = app.recentGames()
+        Group {
+            if games.isEmpty {
+                VStack(spacing: 10) {
+                    Image(systemName: "tray").font(.system(size: 40)).foregroundStyle(.secondary)
+                    Text("No games yet", bundle: .l10n).font(.title3)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                List(games) { rec in
+                    Button { app.open(rec) } label: {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(rec.updatedAt.formatted(.dateTime.locale(locale)))
+                                Text("\(rec.uciMoves.count) half-moves", bundle: .l10n).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(rec.outcome?.pgnResult ?? "…").monospacedDigit()
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .navigationTitle(Text("History", bundle: .l10n))
+    }
+}

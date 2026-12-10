@@ -1,0 +1,68 @@
+# XcodeGen spec: `xcodegen generate` writes Hussar.xcodeproj (generated, not committed).
+name: Hussar
+options:
+  bundleIdPrefix: hu.fekete
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    ARCHS: "$(ARCHS_STANDARD)"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+packages:
+  HussarKit:
+    path: Packages/HussarKit
+targets:
+  Hussar:
+    type: application
+    platform: macOS
+    sources:
+      - path: Hussar
+    dependencies:
+      - package: HussarKit
+        product: AppUI
+    settings:
+      base:
+        PRODUCT_NAME: Hussar
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        MARKETING_VERSION: $(MARKETING_VERSION)
+        CURRENT_PROJECT_VERSION: $(CURRENT_PROJECT_VERSION)
+        CODE_SIGN_ENTITLEMENTS: Config/Hussar.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Hussar
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.board-games
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Fekete László · AGPL-3.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+  HussarUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: HussarUITests
+    dependencies:
+      - target: Hussar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: hu.fekete.hussar.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        # the XCTest runner is ad-hoc signed; library validation would refuse the test bundle
+        ENABLE_HARDENED_RUNTIME: NO
+        TEST_TARGET_NAME: Hussar
+schemes:
+  Hussar:
+    build:
+      targets:
+        Hussar: all
+        HussarUITests: [test]
+    test:
+      targets:
+        - HussarUITests

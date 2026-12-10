@@ -1,0 +1,236 @@
+import SwiftUI
+import ChessCore
+import BoardUI
+import L10n
+
+/// The local game screen: board on the left, moves and notes on the right.
+public struct GameScreen: View {
+    @Bindable var controller: LocalGameController
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var tab: Tab = .moves
+    @State private var showEndCard = false
+
+    enum Tab: Hashable { case moves, notes }
+
+    public init(controller: LocalGameController) { self.controller = controller }
+
+    public var body: some View {
+        HStack(alignment: .top, spacing: 20) {
+            BoardView(model: controller.board)
+                .padding(4)
+                .background(RoundedRectangle(cornerRadius: 6).fill(Theme.forest))
+                .shadow(color: .black.opacity(0.15), radius: 12, y: 6)
+                .frame(minWidth: 360, maxWidth: .infinity, maxHeight: .infinity)
+                .layoutPriority(1)
+            VStack(alignment: .leading, spacing: 12) {
+                header
+                Picker("", selection: $tab) {
+                    Text("Moves", bundle: .l10n).tag(Tab.moves)
+                    Text("Notes", bundle: .l10n).tag(Tab.notes)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .accessibilityIdentifier("panel-tabs")
+                switch tab {
+                case .moves: MoveList(game: controller.game, language: NotationLanguage(locale))
+                case .notes: NotesPanel(controller: controller)
+                }
+                controls
+            }
+            .frame(width: 280)
+        }
+        .padding(24)
+        .overlay {
+            if showEndCard, let outcome = controller.outcome {
+                GameEndCard(outcome: outcome, playerColor: controller.record.mode == .analysis ? nil : controller.record.playerColor) {
+                    withAnimation { showEndCard = false }
+                }
+                .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
+            }
+        }
+        .onChange(of: controller.outcome) { _, new in
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.3).delay(0.35)) {
+                showEndCard = new != nil
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title, bundle: .l10n).font(.title3.weight(.semibold))
+                statusText.font(.callout).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("game-status")
+            }
+            Spacer()
+        }
+    }
+
+    private var title: LocalizedStringKey {
+        switch controller.record.mode {
+        case .analysis: "Free play"
+        case .learn: "Learn"
+        case .practice: "Practice"
+        case .lichess: "Lichess"
+        }
+    }
+
+    private var statusText: Text {
+        if let o = controller.outcome { return Text(GameEndCard.headline(o, playerColor: nil), bundle: .l10n) }
+        return controller.game.sideToMove == .white ? Text("White to move", bundle: .l10n) : Text("Black to move", bundle: .l10n)
+    }
+
+    private var controls: some View {
+        HStack(spacing: 8) {
+            Button { controller.takeBack() } label: { Label { Text("Take back", bundle: .l10n) } icon: { Image(systemName: "arrow.uturn.backward") } }
+                .disabled(controller.game.moves.isEmpty)
+                .keyboardShortcut("z", modifiers: .command)
+                .accessibilityIdentifier("takeback")
+            Button { controller.flipBoard() } label: { Label { Text("Flip board", bundle: .l10n) } icon: { Image(systemName: "arrow.up.arrow.down") } }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+                .accessibilityIdentifier("flip")
+        }
+        .labelStyle(.iconOnly)
+        .controlSize(.large)
+    }
+}
+
+/// Moves in pairs, localized SAN (EN: K Q R B N, HU: K V B F H).
+struct MoveList: View {
+    let game: GameState
+    let language: NotationLanguage
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 2) {
+                    ForEach(rows, id: \.number) { row in
+                        HStack(spacing: 0) {
+                            Text("\(row.number).").monospacedDigit().foregroundStyle(.secondary).frame(width: 36, alignment: .trailing)
+                            cell(row.white, index: row.whiteIndex)
+                            cell(row.black, index: row.blackIndex)
+                        }
+                        .font(.system(.body, design: .rounded))
+                        .id(row.number)
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+            .frame(maxHeight: .infinity)
+            .background(RoundedRectangle(cornerRadius: 8).fill(.background.secondary))
+            .onChange(of: game.moves.count) { _, _ in
+                if let last = rows.last { withAnimation { proxy.scrollTo(last.number, anchor: .bottom) } }
+            }
+            .accessibilityIdentifier("move-list")
+        }
+    }
+
+    private func cell(_ san: String?, index: Int?) -> some View {
+        Text(san.map { SANLocalizer.display($0, in: language) } ?? "")
+            .fontWeight(index == game.moves.count - 1 ? .semibold : .regular)
+            .frame(width: 92, alignment: .leading)
+            .padding(.leading, 10)
+    }
+
+    private struct Row { let number: Int; let white: String?; let black: String?; let whiteIndex: Int?; let blackIndex: Int? }
+
+    private var rows: [Row] {
+        let parts = game.startFEN.split(separator: " ")
+        let startNumber = Int(parts.count > 5 ? parts[5] : "1") ?? 1
+        let blackFirst = parts.count > 1 && parts[1] == "b"
+        var result: [Row] = []
+        var i = 0, number = startNumber
+        let sans = game.sanMoves
+        if blackFirst, !sans.isEmpty {
+            result.append(Row(number: number, white: "…", black: sans[0], whiteIndex: nil, blackIndex: 0)); i = 1; number += 1
+        }
+        while i < sans.count {
+            let w = sans[i], b = i + 1 < sans.count ? sans[i + 1] : nil
+            result.append(Row(number: number, white: w, black: b, whiteIndex: i, blackIndex: b == nil ? nil : i + 1))
+            i += 2; number += 1
+        }
+        return result
+    }
+}
+
+struct NotesPanel: View {
+    let controller: LocalGameController
+    @State private var draft = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    if controller.notes.isEmpty {
+                        Text("Write your plan here. It stays with this game.", bundle: .l10n)
+                            .foregroundStyle(.secondary).padding(8)
+                    }
+                    ForEach(controller.notes) { n in
+                        Text(n.text).padding(8).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Theme.gold.opacity(0.15)))
+                    }
+                }
+            }
+            .frame(maxHeight: .infinity)
+            HStack {
+                TextField(text: $draft, prompt: Text("My plan: …", bundle: .l10n)) { EmptyView() }
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(add)
+                    .accessibilityIdentifier("note-field")
+                Button(action: add) { Image(systemName: "plus.circle.fill") }
+                    .buttonStyle(.borderless)
+                    .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .accessibilityIdentifier("note-add")
+            }
+        }
+    }
+
+    private func add() { controller.addNote(draft); draft = "" }
+}
+
+/// A friendly card when the game ends.
+struct GameEndCard: View {
+    let outcome: GameOutcome
+    let playerColor: PieceColor?
+    let dismiss: () -> Void
+
+    static func headline(_ o: GameOutcome, playerColor: PieceColor?) -> LocalizedStringKey {
+        if let w = o.winner, let me = playerColor { return w == me ? "You won!" : "Good game – you lost this one." }
+        switch o {
+        case .checkmate(let w): return w == .white ? "Checkmate – White wins" : "Checkmate – Black wins"
+        case .resigned(let w): return w == .white ? "Black resigned – White wins" : "White resigned – Black wins"
+        case .timeout(let w): return w == .white ? "Time out – White wins" : "Time out – Black wins"
+        case .stalemate: return "Draw by stalemate"
+        case .insufficientMaterial: return "Draw – not enough material to mate"
+        case .fiftyMoves: return "Draw by the fifty-move rule"
+        case .threefold: return "Draw by repetition"
+        case .drawAgreed: return "Draw agreed"
+        case .aborted: return "Game aborted"
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: outcome.winner == nil ? "hands.clap.fill" : "crown.fill")
+                .font(.system(size: 40)).foregroundStyle(Theme.gold)
+            Text(Self.headline(outcome, playerColor: playerColor), bundle: .l10n)
+                .font(.title2.weight(.semibold)).multilineTextAlignment(.center)
+            Text("Every game teaches something. Review it when you are ready.", bundle: .l10n)
+                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Button(action: dismiss) { Text("Close", bundle: .l10n).frame(minWidth: 100) }
+                .buttonStyle(.borderedProminent).tint(Theme.forest)
+                .keyboardShortcut(.defaultAction)
+                .accessibilityIdentifier("endcard-close")
+        }
+        .padding(28)
+        .frame(maxWidth: 360)
+        .background(RoundedRectangle(cornerRadius: 18).fill(.regularMaterial).shadow(radius: 20, y: 8))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("game-end-card")
+    }
+}
+
+extension NotationLanguage {
+    init(_ locale: Locale) { self = L10n.code(for: locale) == "hu" ? .hungarian : .english }
+}

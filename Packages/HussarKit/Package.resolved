@@ -1,0 +1,15 @@
+{
+  "originHash" : "4b95695712b108b05881d3dd8657f7a95bd27f59141267cad1f8e594cbc41806",
+  "pins" : [
+    {
+      "identity" : "chesskit-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/chesskit-app/chesskit-swift.git",
+      "state" : {
+        "revision" : "ef0523dbeb62a2caf7c11a9d38def7386c87107f",
+        "version" : "0.9.0"
+      }
+    }
+  ],
+  "version" : 3
+}

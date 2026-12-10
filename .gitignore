@@ -11,3 +11,7 @@ __pycache__/
 .build/
 DerivedData/
 *.xcuserstate
+build/
+Hussar.xcodeproj/
+Packages/HussarKit/.build/
+Packages/HussarKit/.swiftpm/
