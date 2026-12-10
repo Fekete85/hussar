@@ -277,3 +277,7 @@ resumes with `claude --continue`; the turn count then starts again.
   public repo `Fekete85/hussar` with a push after each milestone; visual direction: pieces A,
   board A, icon B; **default LLM changed from qwen3.6-35b-a3b to qwen3.8-27b** (§2 table superseded
   on this point, by the owner's choice).
+- 2026-12-10 – Owner decisions after M6: **D1 = arm64 app + universal Stockfish helper** (macOS 27
+  runs only on Apple silicon; forcing x86_64 makes Xcode warn on every target); GitHub release
+  v1.0.0 approved; the blackit download page / update feed becomes a separate later task.
+- 2026-12-10 – Owner additions during M6: a move sound per piece kind, and a capture animation.
