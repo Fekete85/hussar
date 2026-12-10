@@ -84,3 +84,6 @@ message; then the closing LOG entry and the status card set to `kesz`.
 - 2026-12-10 – First version, from the owner's feedback on 1.0.0.
 - 2026-12-10 – Owner decisions added (trays above/below, hint = best + ≤ 2 alternatives + plan,
   two Why buttons); v1.0's D8 moved here as E11.
+- 2026-12-10 – [Stop] (owner): design note `docs/design/v1.1-coach-and-board.md` approved (batch
+  approval for the phases); natural alternative = Maia's likely move; alternative margins < 0.05 /
+  < 0.10; trays in puzzles but not in endgame drills.
