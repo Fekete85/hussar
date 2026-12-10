@@ -103,7 +103,7 @@ public struct GameScreen: View {
     private var opponentRow: some View {
         HStack(spacing: 8) {
             Image(systemName: "person.crop.circle.fill").foregroundStyle(Theme.forest)
-            Text("Maia \(controller.record.opponentRating ?? 0)", bundle: .l10n).font(.headline)
+            Text(verbatim: "Maia \(controller.record.opponentRating ?? 0)").font(.headline)
             if controller.opponentThinking {
                 ProgressView().controlSize(.small)
                 Text("thinking…", bundle: .l10n).foregroundStyle(.secondary).font(.callout)
