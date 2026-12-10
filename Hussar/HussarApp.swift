@@ -1,14 +1,21 @@
 import SwiftUI
 import AppKit
 import AppUI
+import OnlineUI
 
 @main
 struct HussarApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @AppStorage("showMenuBarExtra") private var showMenuBar = true
 
     var body: some Scene {
         Settings {
             SettingsView()
+        }
+        MenuBarExtra(isInserted: $showMenuBar) {
+            MenuBarContent(app: delegate.model)
+        } label: {
+            MenuBarLabel(app: delegate.model)
         }
     }
 }
@@ -18,7 +25,7 @@ struct HussarApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: NSWindow?
-    private let model = AppModel()
+    let model = AppModel()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let host = NSHostingController(rootView: RootView(app: model))
@@ -34,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         w.makeKeyAndOrderFront(nil)
         window = w
         NSApp.activate()
+        if !ProcessInfo.processInfo.arguments.contains("-uitest") { OnlineController.requestNotificationPermission() }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

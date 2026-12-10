@@ -38,7 +38,7 @@ def used_keys():
         # both branches of a ternary inside Text(cond ? "A" : "B", bundle: .l10n)
         for m in re.finditer(r'\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)",\s*bundle:\s*\.l10n', src):
             keys.add(m.group(1)); keys.add(m.group(2))
-        for m in re.finditer(r'L10n\.(?:string|format)\("((?:[^"\\]|\\.)*)"', src):
+        for m in re.finditer(r'(?:L10n\.(?:string|format)|\bL)\("((?:[^"\\]|\\.)*)"', src):
             keys.add(m.group(1))
         # string literals returned where a LocalizedStringKey is expected (marked with // l10n)
         for block in re.finditer(r"->\s*LocalizedStringKey\s*\{(.*?)\n    \}", src, re.S):

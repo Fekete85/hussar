@@ -2,6 +2,7 @@ import SwiftUI
 import ChessCore
 import BoardUI
 import LocalUI
+import OnlineUI
 import L10n
 
 public struct RootView: View {
@@ -35,6 +36,10 @@ public struct RootView: View {
                 Label { Text("Endgames", bundle: .l10n) } icon: { Image(systemName: "flag.checkered") }
                     .tag(AppModel.Section.endgames)
                     .accessibilityIdentifier("sidebar-endgames")
+                Label { Text("Lichess", bundle: .l10n) } icon: { Image(systemName: "globe") }
+                    .badge(app.online.yourMoveCount)
+                    .tag(AppModel.Section.lichess)
+                    .accessibilityIdentifier("sidebar-lichess")
                 Label { Text("History", bundle: .l10n) } icon: { Image(systemName: "clock.arrow.circlepath") }
                     .tag(AppModel.Section.history)
                     .accessibilityIdentifier("sidebar-history")
@@ -54,6 +59,8 @@ public struct RootView: View {
                 PuzzlesScreen(controller: app.puzzles)
             case .endgames:
                 EndgameScreen(controller: app.endgames)
+            case .lichess:
+                LichessScreen(controller: app.online)
             case .history:
                 HistoryView(app: app)
             }
@@ -122,9 +129,13 @@ struct HistoryView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List(games) { rec in
-                    Button { rec.outcome == nil ? app.open(rec) : app.showReview(rec) } label: {
+                    Button { rec.outcome == nil && rec.mode != .lichess ? app.open(rec) : app.showReview(rec) } label: {
                         HStack {
                             VStack(alignment: .leading) {
+                                HStack {
+                                    if rec.mode == .lichess { Image(systemName: "globe").foregroundStyle(.secondary) }
+                                    if !rec.opponentName.isEmpty { Text(verbatim: rec.opponentName).fontWeight(.medium) }
+                                }
                                 Text(rec.updatedAt.formatted(.dateTime.locale(locale)))
                                 Text("\(rec.uciMoves.count) half-moves", bundle: .l10n).font(.caption).foregroundStyle(.secondary)
                             }
@@ -138,5 +149,35 @@ struct HistoryView: View {
             }
         }
         .navigationTitle(Text("History", bundle: .l10n))
+    }
+}
+
+/// The menu bar extra: "Your move: N" across the owner's Lichess games.
+public struct MenuBarContent: View {
+    let app: AppModel
+    public init(app: AppModel) { self.app = app }
+    public var body: some View {
+        if app.online.games.isEmpty {
+            Text("No Lichess games", bundle: .l10n)
+        }
+        ForEach(app.online.games) { g in
+            Button {
+                NSApp.activate(); app.section = .lichess; app.online.open(g.id)
+            } label: {
+                Text(verbatim: (g.isMyTurn ? "● " : "○ ") + g.opponent)
+            }
+        }
+        Divider()
+        Button { NSApp.activate(); app.section = .play } label: { Text("Open Hussar", bundle: .l10n) }
+        Button { NSApp.terminate(nil) } label: { Text("Quit", bundle: .l10n) }
+    }
+}
+
+public struct MenuBarLabel: View {
+    let app: AppModel
+    public init(app: AppModel) { self.app = app }
+    public var body: some View {
+        let n = app.online.yourMoveCount
+        if n > 0 { Text("Your move: \(n)", bundle: .l10n) } else { Image(systemName: "checkerboard.rectangle") }
     }
 }

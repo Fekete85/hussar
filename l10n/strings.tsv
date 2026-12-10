@@ -154,3 +154,45 @@ Start playing	Kezdjünk játszani
 Theme	Téma
 Your coach	Az edződ
 Your starting level: %lld. Maia will play a little above it.	A kezdő szinted: %lld. A Maia egy kicsit erősebben játszik majd.
+%@ challenges you	%@ kihív téged
+%lld days per move	%lld nap lépésenként
+Accept	Elfogadás
+Back	Vissza
+Challenge a friend	Barát kihívása
+Challenges	Kihívások
+Correspondence: 3 days per move	Levelezési: 3 nap lépésenként
+Correspondence: 7 days per move	Levelezési: 7 nap lépésenként
+Decline	Elutasítás
+Everything else in Hussar works offline: play Maia, solve puzzles, review your games.	A Huszárban minden más működik internet nélkül is: játék a Maia ellen, feladványok, elemzés.
+Game over – the review is in your history	Vége a játszmának – az elemzést az előzmények között találod
+Lichess needs the internet	A Lichesshez internet kell
+Lichess username	Lichess felhasználónév
+Looking for an opponent…	Ellenfelet keresek…
+New challenge	Új kihívás
+No Lichess games	Nincs Lichess-játszma
+No games yet. Start one on the right.	Még nincs játszmád. Jobbra indíthatsz egyet.
+Offer a draw	Döntetlen ajánlása
+Open Hussar	A Huszár megnyitása
+Open at login	Indítás bejelentkezéskor
+Play people on Lichess	Játssz emberek ellen a Lichessen
+Quit	Kilépés
+Rapid 10 + 5	Rapid 10 + 5
+Send challenge	Kihívás küldése
+Show Lichess games in the menu bar	Lichess-játszmák a menüsorban
+Sign in with Lichess	Bejelentkezés Lichess-fiókkal
+Sign in with your Lichess account in the browser. Hussar never helps in online games: no hints, no engine, no coach until the game is over.	Jelentkezz be a Lichess-fiókoddal a böngészőben. Online játszmában a Huszár sosem segít: nincs tipp, nincs motor, nincs edző, amíg a játszma tart.
+Sign out	Kijelentkezés
+Try again	Újra
+Unlimited	Korlátlan
+Waiting for the browser…	Várakozás a böngészőre…
+Waiting for your opponent	Az ellenfeled lépésére vársz
+Your games	A játszmáid
+Your move	Te lépsz
+Your move against %@	Te lépsz %@ ellen
+Your move: %lld	Te lépsz: %lld
+speed.rapid	rapid	rapid
+speed.classical	klasszikus	classical
+speed.correspondence	levelezési	correspondence
+speed.blitz	villám	blitz
+speed.bullet	golyó	bullet
+speed.unlimited	korlátlan	unlimited

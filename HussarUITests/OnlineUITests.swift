@@ -1,0 +1,41 @@
+import XCTest
+
+/// D9: an online (Lichess) game offers no hint, coach, takeback or analysis control.
+final class OnlineUITests: XCTestCase {
+    var app: XCUIApplication!
+    override func setUp() { continueAfterFailure = false }
+    override func tearDown() { app?.terminate() }
+
+    func square(_ name: String) -> XCUIElement { app.descendants(matching: .any)["square-\(name)"] }
+
+    func testOnlineGameHasNoAssistance() {
+        app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-lichessStub", "-AppleLanguages", "(en)", "-HussarLanguage", "en", "-ApplePersistenceIgnoreState", "YES"]
+        app.launch(); app.activate()
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 20))
+        app.descendants(matching: .any)["sidebar-lichess"].click()
+        let game = app.buttons["lichess-game-stub1"]
+        XCTAssertTrue(game.waitForExistence(timeout: 10))
+        game.click()
+        XCTAssertTrue(app.buttons["online-back"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["online-turn"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["online-turn"].text, "Your move")
+
+        // fair play: none of the assistance controls exist in an online game
+        for id in ["hint", "coach-why", "coach-field", "takeback", "hint-card", "review-screen", "endcard-review"] {
+            XCTAssertFalse(app.descendants(matching: .any)[id].exists, "\(id) must not exist in an online game")
+        }
+        XCTAssertFalse(app.radioButtons["Coach"].exists, "no coach tab")
+        XCTAssertFalse(app.staticTexts.matching(textMatches("(?i).*(best move|hint|stockfish|maia).*")).firstMatch.exists)
+
+        // the owner can play and write notes
+        square("g1").click(); square("f3").click()
+        let moves = app.descendants(matching: .any)["online-moves"]
+        let replied = NSPredicate(format: "label CONTAINS 'Nc6' OR value CONTAINS 'Nc6'")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: replied, object: moves)], timeout: 10), .completed)
+        app.textFields["online-note"].click(); app.textFields["online-note"].typeText("Plan: castle soon\r")
+        XCTAssertTrue(app.staticTexts["Plan: castle soon"].waitForExistence(timeout: 5))
+        for id in ["hint", "coach-why", "takeback"] { XCTAssertFalse(app.descendants(matching: .any)[id].exists) }
+        print("D9 ONLINE UI: online game shown, move played (Nf3 → Nc6), no hint/coach/takeback/analysis control present")
+    }
+}

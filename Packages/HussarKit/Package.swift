@@ -8,7 +8,7 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [.macOS("27.0")],
     products: [
-        .library(name: "AppUI", targets: ["AppUI"]),
+        .library(name: "AppUI", targets: ["AppUI", "OnlineUI"]),
     ],
     dependencies: [
         .package(url: "https://github.com/chesskit-app/chesskit-swift.git", exact: "0.9.0"),
@@ -25,10 +25,11 @@ let package = Package(
         .target(name: "BoardUI", dependencies: ["ChessCore", "L10n"], resources: [.process("Resources")]),
         .target(name: "LocalUI", dependencies: ["BoardUI", "ChessCore", "Engine", "Maia", "Coach", "Training", "Persistence", "L10n"]),
         .target(name: "OnlineUI", dependencies: ["BoardUI", "ChessCore", "Online", "Persistence", "L10n"]),
-        .target(name: "AppUI", dependencies: ["LocalUI", "OnlineUI", "BoardUI", "Persistence", "ChessCore", "Coach", "L10n"]),
+        .target(name: "AppUI", dependencies: ["LocalUI", "OnlineUI", "Online", "BoardUI", "Persistence", "ChessCore", "Coach", "L10n"]),
         .testTarget(name: "ChessCoreTests", dependencies: ["ChessCore"]),
         .testTarget(name: "PersistenceTests", dependencies: ["Persistence", "ChessCore"]),
         .testTarget(name: "L10nTests", dependencies: ["L10n"]),
+        .testTarget(name: "OnlineTests", dependencies: ["Online", "ChessCore"]),
         .testTarget(name: "TrainingTests", dependencies: ["Training", "ChessCore", "Engine"]),
         .testTarget(name: "CoachTests", dependencies: ["Coach", "ChessCore", "Engine"], resources: [.copy("Fixtures")]),
         .testTarget(name: "LocalUITests", dependencies: ["LocalUI", "ChessCore", "Engine", "Coach"]),

@@ -1,6 +1,38 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ challenges you": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ challenges you"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kihív téged"
+          }
+        }
+      }
+    },
+    "%lld days per move": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days per move"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld nap lépésenként"
+          }
+        }
+      }
+    },
     "%lld half-moves": {
       "localizations": {
         "en": {
@@ -97,6 +129,22 @@
         }
       }
     },
+    "Accept": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elfogadás"
+          }
+        }
+      }
+    },
     "Adaptive opponent (Maia ≈ %lld)": {
       "localizations": {
         "en": {
@@ -173,6 +221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Egy lépés után kérdezd meg: „Miért?”, vagy kérdezz az állásról."
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vissza"
           }
         }
       }
@@ -269,6 +333,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vigyázz: valamit meg kell védened."
+          }
+        }
+      }
+    },
+    "Challenge a friend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenge a friend"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barát kihívása"
+          }
+        }
+      }
+    },
+    "Challenges": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenges"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kihívások"
           }
         }
       }
@@ -465,6 +561,38 @@
         }
       }
     },
+    "Correspondence: 3 days per move": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondence: 3 days per move"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levelezési: 3 nap lépésenként"
+          }
+        }
+      }
+    },
+    "Correspondence: 7 days per move": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondence: 7 days per move"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levelezési: 7 nap lépésenként"
+          }
+        }
+      }
+    },
     "Custom": {
       "localizations": {
         "en": {
@@ -477,6 +605,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Egyéni"
+          }
+        }
+      }
+    },
+    "Decline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decline"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elutasítás"
           }
         }
       }
@@ -641,6 +785,22 @@
         }
       }
     },
+    "Everything else in Hussar works offline: play Maia, solve puzzles, review your games.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything else in Hussar works offline: play Maia, solve puzzles, review your games."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Huszárban minden más működik internet nélkül is: játék a Maia ellen, feladványok, elemzés."
+          }
+        }
+      }
+    },
     "Find the best move for Black": {
       "localizations": {
         "en": {
@@ -765,6 +925,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A játszma félbeszakadt"
+          }
+        }
+      }
+    },
+    "Game over – the review is in your history": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game over – the review is in your history"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vége a játszmának – az elemzést az előzmények között találod"
           }
         }
       }
@@ -1057,6 +1233,38 @@
         }
       }
     },
+    "Lichess needs the internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichess needs the internet"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Lichesshez internet kell"
+          }
+        }
+      }
+    },
+    "Lichess username": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichess username"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichess felhasználónév"
+          }
+        }
+      }
+    },
     "Look at your %@ on %@.": {
       "localizations": {
         "en": {
@@ -1069,6 +1277,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nézd meg ezt a bábudat: %1$@ (%2$@)."
+          }
+        }
+      }
+    },
+    "Looking for an opponent…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for an opponent…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ellenfelet keresek…"
           }
         }
       }
@@ -1217,6 +1441,22 @@
         }
       }
     },
+    "New challenge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New challenge"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új kihívás"
+          }
+        }
+      }
+    },
     "New game": {
       "localizations": {
         "en": {
@@ -1265,6 +1505,22 @@
         }
       }
     },
+    "No Lichess games": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Lichess games"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nincs Lichess-játszma"
+          }
+        }
+      }
+    },
     "No clock": {
       "localizations": {
         "en": {
@@ -1309,6 +1565,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Még nincs játszma"
+          }
+        }
+      }
+    },
+    "No games yet. Start one on the right.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No games yet. Start one on the right."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Még nincs játszmád. Jobbra indíthatsz egyet."
           }
         }
       }
@@ -1441,6 +1713,54 @@
         }
       }
     },
+    "Offer a draw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offer a draw"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döntetlen ajánlása"
+          }
+        }
+      }
+    },
+    "Open Hussar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Hussar"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Huszár megnyitása"
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open at login"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indítás bejelentkezéskor"
+          }
+        }
+      }
+    },
     "Play": {
       "localizations": {
         "en": {
@@ -1469,6 +1789,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lépd ezt: %@."
+          }
+        }
+      }
+    },
+    "Play people on Lichess": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play people on Lichess"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Játssz emberek ellen a Lichessen"
           }
         }
       }
@@ -1521,6 +1857,22 @@
         }
       }
     },
+    "Quit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilépés"
+          }
+        }
+      }
+    },
     "Random": {
       "localizations": {
         "en": {
@@ -1533,6 +1885,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Véletlen"
+          }
+        }
+      }
+    },
+    "Rapid 10 + 5": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapid 10 + 5"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapid 10 + 5"
           }
         }
       }
@@ -1649,6 +2017,22 @@
         }
       }
     },
+    "Send challenge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send challenge"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kihívás küldése"
+          }
+        }
+      }
+    },
     "Server": {
       "localizations": {
         "en": {
@@ -1681,6 +2065,22 @@
         }
       }
     },
+    "Show Lichess games in the menu bar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Lichess games in the menu bar"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichess-játszmák a menüsorban"
+          }
+        }
+      }
+    },
     "Show coordinates": {
       "localizations": {
         "en": {
@@ -1709,6 +2109,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mutasd a táblán"
+          }
+        }
+      }
+    },
+    "Sign in with Lichess": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Lichess"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bejelentkezés Lichess-fiókkal"
+          }
+        }
+      }
+    },
+    "Sign in with your Lichess account in the browser. Hussar never helps in online games: no hints, no engine, no coach until the game is over.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with your Lichess account in the browser. Hussar never helps in online games: no hints, no engine, no coach until the game is over."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jelentkezz be a Lichess-fiókoddal a böngészőben. Online játszmában a Huszár sosem segít: nincs tipp, nincs motor, nincs edző, amíg a játszma tart."
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijelentkezés"
           }
         }
       }
@@ -1921,6 +2369,70 @@
         }
       }
     },
+    "Try again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Újra"
+          }
+        }
+      }
+    },
+    "Unlimited": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korlátlan"
+          }
+        }
+      }
+    },
+    "Waiting for the browser…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the browser…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Várakozás a böngészőre…"
+          }
+        }
+      }
+    },
+    "Waiting for your opponent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your opponent"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ellenfeled lépésére vársz"
+          }
+        }
+      }
+    },
     "Welcome to Hussar": {
       "localizations": {
         "en": {
@@ -2097,6 +2609,70 @@
         }
       }
     },
+    "Your games": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your games"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A játszmáid"
+          }
+        }
+      }
+    },
+    "Your move": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te lépsz"
+          }
+        }
+      }
+    },
+    "Your move against %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move against %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te lépsz %@ ellen"
+          }
+        }
+      }
+    },
+    "Your move: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move: %lld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te lépsz: %lld"
+          }
+        }
+      }
+    },
     "Your plan: “%@”": {
       "localizations": {
         "en": {
@@ -2205,6 +2781,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Király és bástya a király ellen"
+          }
+        }
+      }
+    },
+    "speed.blitz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "blitz"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "villám"
+          }
+        }
+      }
+    },
+    "speed.bullet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bullet"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "golyó"
+          }
+        }
+      }
+    },
+    "speed.classical": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "classical"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klasszikus"
+          }
+        }
+      }
+    },
+    "speed.correspondence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "correspondence"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "levelezési"
+          }
+        }
+      }
+    },
+    "speed.rapid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rapid"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rapid"
+          }
+        }
+      }
+    },
+    "speed.unlimited": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlimited"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "korlátlan"
           }
         }
       }

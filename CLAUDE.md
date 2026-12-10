@@ -47,13 +47,21 @@ Operations and context (where it runs, release, owner decisions) are in the vaul
     `NewGameSheet`, `ReviewController`/`ReviewScreen`, `PuzzleController`/`PuzzlesScreen`,
     `EndgameScreen`, `Onboarding`, `Engines` (services, `-fastOpponent`, `-noLLM`),
     `PlayerRating` (adaptive Elo; UI tests use a separate defaults domain).
-  - `AppUI` – `AppModel`, `RootView`, `SettingsView`.
-  - `Online`, `OnlineUI` – milestone 5.
+  - `AppUI` – `AppModel` (also imports finished Lichess games, "Where was I?": AI recap for local
+    games, notes only for online games), `RootView`, `SettingsView`, `MenuBarContent`,
+    `NetworkGuard` (`-offline`: blocks all but localhost).
+  - `Online` – `LichessClient` actor (serial requests, 429 → 60 s, `Hussar/<version>` UA, Board
+    API, streams), `LichessAuth` (PKCE, loopback redirect), `TokenStore` (Keychain),
+    `LichessParse`, `StubTransport` (`-lichessStub`, in-process fake for UI tests). ChessCore only.
+  - `OnlineUI` – `OnlineController` (sign-in, games, event stream with reconnect, wake resync,
+    2-minute poll for correspondence turns, notifications, challenges, import of finished games),
+    `OnlineGameController` (board, moves, clocks, notes – nothing else), `LichessScreen`.
+    Must never import Engine, Maia or Coach (`scripts/check-fairplay.sh`, D9 UI test).
 - `HussarUITests/` – XCUITest (real mouse events; use `click(forDuration:thenDragTo:)` for drags;
   read texts with `.text` – macOS reports them as value or label). Launch arguments: `-uitest`
   (in-memory store, no onboarding), `-uitestStore <dir>`, `-fastOpponent`, `-noLLM`,
   `-uitestHooks` (hidden solution elements for tests only), `-cardsDueNow`, `-recapNow`,
-  `-demoPGN <file>`, `-reviewPGN <file>`, `-showOnboarding`. Needs Automation Mode enabled
+  `-demoPGN <file>`, `-reviewPGN <file>`, `-showOnboarding`, `-lichessStub`, `-offline`. Needs Automation Mode enabled
   without authentication on the Mac (done once by the owner).
 - `spike/` – M0 evidence (Python/Swift); third-party sources and models there are git-ignored.
 

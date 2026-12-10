@@ -1,15 +1,17 @@
 import Foundation
+import CryptoKit
 import Observation
 import AppKit
 import ChessCore
 import Persistence
 import LocalUI
+import OnlineUI
 
 /// App-wide state: the store, the open local game and the sidebar selection.
 @MainActor
 @Observable
 public final class AppModel {
-    public enum Section: String, Hashable, CaseIterable { case play, puzzles, endgames, history }
+    public enum Section: String, Hashable, CaseIterable { case play, puzzles, endgames, lichess, history }
 
     public var section: Section? = .play
     public private(set) var game: LocalGameController?
@@ -29,6 +31,7 @@ public final class AppModel {
     @ObservationIgnored public private(set) lazy var onboarding = OnboardingModel(engines: engines)
     public let store: GameStore?
     public let engines: Engines
+    public let online: OnlineController
     private var observers: [NSObjectProtocol] = []
 
     /// `HUSSAR_UITEST=1` (or launch argument `-uitest`) uses an in-memory store unless
@@ -48,7 +51,9 @@ public final class AppModel {
             startupError = error.localizedDescription
         }
         self.store = store
+        if arguments.contains("-offline") { NetworkGuard.install() }
         engines = Engines.bundled(arguments: arguments)
+        online = OnlineController(store: store, arguments: arguments)
         recapNow = arguments.contains("-recapNow")
         testHooks = arguments.contains("-uitestHooks")
         // first launch: onboarding (UI tests skip it unless they ask for it)
@@ -71,6 +76,7 @@ public final class AppModel {
                                                                playerColor: .white, opponentName: "Maia", outcome: doc.game.outcome),
                                            store: store, engines: engines)
         }
+        online.onFinishedGame = { [weak self] pgn, color, id in self?.importLichess(pgn: pgn, color: color, id: id) }
         let center = NotificationCenter.default
         for name in [NSApplication.willResignActiveNotification, NSApplication.willTerminateNotification] {
             observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
@@ -94,8 +100,25 @@ public final class AppModel {
     /// "Where was I?" for a local game after a long break (no AI for Lichess games, M5).
     func cameBack() {
         defer { lastActive = .now }
-        guard recapNow || Date.now.timeIntervalSince(lastActive) >= Self.recapAfter, let g = game, !g.isOver else { return }
-        g.makeRecap(language: coachLanguage)
+        guard recapNow || Date.now.timeIntervalSince(lastActive) >= Self.recapAfter else { return }
+        online.resync()
+        if section == .lichess, let og = online.current {
+            og.showNotesReminder = true          // online: the owner's notes only, no AI
+        } else if let g = game, !g.isOver {
+            g.makeRecap(language: coachLanguage)
+        }
+    }
+
+    /// A finished Lichess game goes into the history; its review is available from there.
+    func importLichess(pgn: String, color: PieceColor, id: String) {
+        guard let doc = try? PGN.parse(pgn) else { return }
+        let opponent = doc.tags.first { $0.0 == (color == .white ? "Black" : "White") }?.1 ?? "Lichess"
+        var rec = GameRecord(mode: .lichess, startFEN: doc.game.startFEN, uciMoves: doc.game.uciMoves, playerColor: color,
+                             opponentName: opponent, outcome: doc.game.outcome)
+        // a stable id per Lichess game, so a re-import updates instead of duplicating
+        let h = Array(SHA256.hash(data: Data("lichess-game-\(id)".utf8)))
+        rec.id = UUID(uuid: (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], h[8], h[9], h[10], h[11], h[12], h[13], h[14], h[15]))
+        try? store?.save(rec, isOpen: false)
     }
 
     public func finishOnboarding() {

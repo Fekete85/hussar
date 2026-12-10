@@ -5,13 +5,15 @@ A calm native macOS app for learning and playing chess. It plays like a human at
 with a local LLM (LM Studio). Everything runs offline, except online play on Lichess.
 Licence: **AGPL-3.0** (see [LICENSE](LICENSE); Maia-3 weights are AGPL-3.0, Stockfish GPL-3.0).
 
-**Status:** milestone 4 of 6 – animated 2D board, English/Hungarian UI and notation, autosave and
+**Status:** milestone 5 of 6 – animated 2D board, English/Hungarian UI and notation, autosave and
 resume; play Maia-3 (600–2600 or adaptive) in Learn mode (no clock, three-tier hints, takeback,
 coach chat, notes) or Practice mode (optional clock, no help); post-game review that explains the
 biggest mistakes with grounded LLM text or built-in templates; "Where was I?" after a break;
 334 k Lichess puzzles by theme and level, a spaced-repetition queue (missed puzzles and your own
-mistakes), endgame drills against Stockfish, onboarding with calibration puzzles. Lichess play
-and release follow
+mistakes), endgame drills against Stockfish, onboarding with calibration puzzles; Lichess play
+(PKCE sign-in, rapid/classical/correspondence seeks, friend challenges incl. unlimited, several
+correspondence games, notifications, "Your move: N" in the menu bar, open at login, finished
+games imported for review) with no assistance of any kind during online games. Release follows
 ([work plan](docs/plans/work-plan.md), [scope](docs/GOAL.md)).
 
 ## Requirements
@@ -50,6 +52,7 @@ Prints one `RESULT:` line with the test counts.
 - `scripts/tools/split_pieces.py` – splits the piece sheet SVG into 12 board-ready SVGs
 - `scripts/tools/l10n.py build|check` – String Catalog from `l10n/strings.tsv` / missing keys
 - `scripts/check-fairplay.sh` – online modules must not reach engine, Maia or coach
+- `scripts/offline-test.sh` – D10: the app with all network blocked except localhost
 
 ## Layout
 See [CLAUDE.md](CLAUDE.md) for the code layout and conventions, `docs/` for the PRD, ADRs,

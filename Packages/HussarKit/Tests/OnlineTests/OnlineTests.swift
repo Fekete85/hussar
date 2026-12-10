@@ -1,0 +1,120 @@
+import Foundation
+import Testing
+@testable import Online
+import ChessCore
+
+/// Scripted HTTP: responses by path, with a log of requests in order.
+final class MockTransport: LichessTransport, @unchecked Sendable {
+    var responses: [String: [(Int, String)]] = [:]
+    var streams: [String: [String]] = [:]
+    var log: [URLRequest] = []
+    var inFlight = 0, maxInFlight = 0
+    let lock = NSLock()
+
+    func data(for request: URLRequest) async throws -> (Data, Int) {
+        let path = request.url!.path
+        let r: (Int, String) = lock.withLock {
+            log.append(request); inFlight += 1; maxInFlight = max(maxInFlight, inFlight)
+            var list = responses[path] ?? [(404, "")]
+            let first = list.removeFirst(); if !list.isEmpty { responses[path] = list }
+            return first
+        }
+        try await Task.sleep(for: .milliseconds(5))
+        lock.withLock { inFlight -= 1 }
+        return (Data(r.1.utf8), r.0)
+    }
+
+    func lines(for request: URLRequest) async throws -> AsyncThrowingStream<String, Error> {
+        let ls = lock.withLock { log.append(request); return streams[request.url!.path] ?? [] }
+        return AsyncThrowingStream { c in ls.forEach { c.yield($0) }; c.finish() }
+    }
+}
+
+final class SleepRecorder: @unchecked Sendable { var slept: [Duration] = [] }
+
+@Suite("Lichess client (mocked HTTP)")
+struct LichessClientTests {
+    @Test func waitsSixtySecondsOn429ThenRetries() async throws {
+        let m = MockTransport()
+        m.responses["/api/account"] = [(429, ""), (200, #"{"id":"me","username":"Me"}"#)]
+        let rec = SleepRecorder()
+        let c = LichessClient(token: "t", transport: m, version: "1.0", sleep: { rec.slept.append($0) })
+        let user = try await c.account()
+        #expect(user.username == "Me")
+        #expect(rec.slept == [.seconds(60)])
+        #expect(m.log.count == 2)
+    }
+
+    @Test func twice429Fails() async throws {
+        let m = MockTransport()
+        m.responses["/api/account"] = [(429, ""), (429, "")]
+        let c = LichessClient(token: "t", transport: m, sleep: { _ in })
+        await #expect(throws: LichessError.rateLimited) { try await c.account() }
+    }
+
+    @Test func oneRequestAtATimeAndPlainUserAgent() async throws {
+        let m = MockTransport()
+        for i in 0..<5 { m.responses["/api/board/game/g\(i)/move/e2e4"] = [(200, "{}")] }
+        let c = LichessClient(token: "secret", transport: m, version: "1.2.3", sleep: { _ in })
+        try await withThrowingTaskGroup(of: Void.self) { g in
+            for i in 0..<5 { g.addTask { try await c.move("g\(i)", uci: "e2e4") } }
+            try await g.waitForAll()
+        }
+        #expect(m.maxInFlight == 1)
+        #expect(m.log.allSatisfy { $0.value(forHTTPHeaderField: "User-Agent") == "Hussar/1.2.3" })
+        #expect(m.log.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == "Bearer secret" })
+    }
+
+    @Test func httpErrorsSurface() async throws {
+        let m = MockTransport()
+        m.responses["/api/board/game/x/move/e2e5"] = [(400, #"{"error":"illegal"}"#)]
+        let c = LichessClient(token: "t", transport: m, sleep: { _ in })
+        await #expect(throws: LichessError.http(400)) { try await c.move("x", uci: "e2e5") }
+    }
+
+    @Test func seekRulesAndForms() async throws {
+        #expect(LichessClient.Seek.realTime(minutes: 10, increment: 0).isAllowed)       // rapid
+        #expect(!LichessClient.Seek.realTime(minutes: 3, increment: 2).isAllowed)       // blitz: not for Board API seeks
+        #expect(LichessClient.Seek.correspondence(days: 3).isAllowed)
+        #expect(!LichessClient.Seek.correspondence(days: 4).isAllowed)
+        let m = MockTransport()
+        m.responses["/api/board/seek"] = [(200, "{}")]
+        let c = LichessClient(token: "t", transport: m, sleep: { _ in })
+        try await c.seek(.correspondence(days: 3))
+        let body = String(decoding: m.log[0].httpBody ?? Data(), as: UTF8.self)
+        #expect(body.contains("days=3") && body.contains("rated=true"))
+        await #expect(throws: LichessError.http(400)) { try await c.seek(.realTime(minutes: 1, increment: 0)) }
+    }
+
+    @Test func unlimitedChallengeHasNoClockAndNoDays() async throws {
+        let m = MockTransport()
+        m.responses["/api/challenge/friend"] = [(200, #"{"challenge":{"id":"c1"}}"#)]
+        let c = LichessClient(token: "t", transport: m, sleep: { _ in })
+        #expect(try await c.challenge("friend") == "c1")
+        let body = String(decoding: m.log[0].httpBody ?? Data(), as: UTF8.self)
+        #expect(!body.contains("clock") && !body.contains("days"))
+    }
+
+    @Test func parsesGameStreamAndEvents() throws {
+        var s: OnlineGameState?
+        LichessParse.gameLine(#"{"type":"gameFull","id":"g1","white":{"id":"me","name":"Me"},"black":{"id":"bob","name":"Bob"},"initialFen":"startpos","speed":"rapid","clock":{"initial":600000,"increment":5000},"state":{"type":"gameState","moves":"e2e4","wtime":600000,"btime":600000,"winc":5000,"binc":5000,"status":"started"}}"#, into: &s, me: "me")
+        #expect(s?.myColor == .white && s?.moves == ["e2e4"] && s?.isMyTurn == false)
+        LichessParse.gameLine(#"{"type":"gameState","moves":"e2e4 e7e5","wtime":590000,"btime":580000,"winc":5000,"binc":5000,"status":"started"}"#, into: &s, me: "me")
+        #expect(s?.isMyTurn == true && s?.clock?.black == .milliseconds(580_000))
+        #expect(try s?.game().sanMoves == ["e4", "e5"])
+        LichessParse.gameLine(#"{"type":"gameState","moves":"e2e4 e7e5","status":"resign","winner":"black"}"#, into: &s, me: "me")
+        #expect(s?.isOver == true && s?.winner == .black)
+        #expect(LichessParse.event(#"{"type":"gameStart","game":{"gameId":"g1"}}"#) == .gameStart(id: "g1"))
+        #expect(LichessParse.event(#"{"type":"challenge","challenge":{"id":"c9","challenger":{"name":"Bob"},"speed":"correspondence","rated":false,"timeControl":{"type":"unlimited"}}}"#)
+            == .challenge(id: "c9", from: "Bob", speed: "correspondence", rated: false, unlimited: true))
+        #expect(LichessParse.event("") == nil)
+        let playing = LichessParse.playing(Data(#"{"nowPlaying":[{"gameId":"a","isMyTurn":true,"color":"black","speed":"correspondence","opponent":{"username":"Bob"},"fen":"x"}]}"#.utf8))
+        #expect(playing.first?.isMyTurn == true && playing.first?.color == .black)
+    }
+
+    @Test func pkceMatchesRFC7636() {
+        #expect(LichessAuth.codeChallenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk") == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+        let url = LichessAuth().authorizeURL(redirect: "http://localhost:1/", challenge: "c", state: "s").absoluteString
+        #expect(url.contains("code_challenge_method=S256") && url.contains("board:play"))
+    }
+}

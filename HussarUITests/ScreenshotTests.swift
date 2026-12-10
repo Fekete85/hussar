@@ -60,6 +60,22 @@ final class ScreenshotTests: XCTestCase {
         try save("review", lang)
         app.terminate()
 
+        launch(lang, extra: ["-lichessStub"])
+        app.descendants(matching: .any)["sidebar-lichess"].click()
+        _ = app.buttons["lichess-game-stub1"].waitForExistence(timeout: 10)
+        try save("lichess-lobby", lang)
+        app.buttons["lichess-game-stub1"].click()
+        _ = app.buttons["online-back"].waitForExistence(timeout: 10)
+        sleep(1)
+        try save("lichess-game", lang)
+        app.terminate()
+
+        launch(lang, extra: ["-offline"])
+        app.descendants(matching: .any)["sidebar-lichess"].click()
+        _ = app.buttons["lichess-signin"].waitForExistence(timeout: 10)
+        try save("lichess-signin", lang)
+        app.terminate()
+
         launch(lang, extra: ["-showOnboarding"])
         _ = app.descendants(matching: .any)["onboarding"].waitForExistence(timeout: 10)
         try save("onboarding", lang)

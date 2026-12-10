@@ -2,6 +2,7 @@ import SwiftUI
 import L10n
 import LocalUI
 import Coach
+import ServiceManagement
 
 public struct SettingsView: View {
     @AppStorage(L10n.overrideKey) private var language = "system"
@@ -10,6 +11,8 @@ public struct SettingsView: View {
     @AppStorage(LLMPreferences.endpointKey) private var llmEndpoint = LLMSettings().endpoint.absoluteString
     @AppStorage(LLMPreferences.modelKey) private var llmModel = LLMSettings().model
     @State private var llmStatus: Bool?
+    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    @AppStorage("showMenuBarExtra") private var showMenuBar = true
 
     public init() {}
 
@@ -27,6 +30,12 @@ public struct SettingsView: View {
             }
             .accessibilityIdentifier("settings-language")
             Toggle(isOn: $showCoordinates) { Text("Show coordinates", bundle: .l10n) }
+            Toggle(isOn: $showMenuBar) { Text("Show Lichess games in the menu bar", bundle: .l10n) }
+            Toggle(isOn: $launchAtLogin) { Text("Open at login", bundle: .l10n) }
+                .onChange(of: launchAtLogin) { _, on in
+                    do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } }
+                    catch { launchAtLogin = SMAppService.mainApp.status == .enabled }
+                }
             Section {
                 Toggle(isOn: $llmEnabled) { Text("Friendly explanations with a local LLM (LM Studio)", bundle: .l10n) }
                 TextField(text: $llmEndpoint) { Text("Server", bundle: .l10n) }
