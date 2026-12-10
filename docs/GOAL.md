@@ -265,7 +265,7 @@ resumes with `claude --continue`; the turn count then starts again.
 |---|---|
 | App name | **Huszár** (HU) / **Hussar** (EN); full name "Huszár: Learn Chess"; bundle id `hu.fekete.hussar` (project folder and repo stay `sakk`) |
 | Minimum macOS | **27** |
-| LLM model | Hungarian rated weak with Qwen3.6-35B → compare Qwen3.8-27B; final choice at Stop 2 |
+| LLM model | Hungarian rated weak with Qwen3.6-35B → compared with Qwen3.8-27B; **Stop 2: default `qwen/qwen3.8-27b`** (setting, Qwen3.6 selectable) |
 | Licence / distribution | **Open source, AGPL-3.0**, GitHub + download page / update feed on blackit (deployer, separate approval) |
 | GitHub remote | yes (public, after the owner approves the repo name) |
 | Puzzle subset | rating ≤ 2000, popularity ≥ 80, ≥ 500 plays, all themes |
@@ -273,3 +273,7 @@ resumes with `claude --continue`; the turn count then starts again.
 ## Change log
 - 2026-12-10 – First version, from the owner's decisions in the planning conversation.
 - 2026-12-10 – Stop 1 decisions recorded (table above); no fixed decision changed.
+- 2026-12-10 – Stop 2 (owner): Design Doc and work plan approved (batch approval for M1–M6);
+  public repo `Fekete85/hussar` with a push after each milestone; visual direction: pieces A,
+  board A, icon B; **default LLM changed from qwen3.6-35b-a3b to qwen3.8-27b** (§2 table superseded
+  on this point, by the owner's choice).
