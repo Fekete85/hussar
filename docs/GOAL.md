@@ -280,4 +280,6 @@ resumes with `claude --continue`; the turn count then starts again.
 - 2026-12-10 – Owner decisions after M6: **D1 = arm64 app + universal Stockfish helper** (macOS 27
   runs only on Apple silicon; forcing x86_64 makes Xcode warn on every target); GitHub release
   v1.0.0 approved; the blackit download page / update feed becomes a separate later task.
+- 2026-12-10 – The owner confirmed the installed notarized 1.0.0 works (D12). D8 (live Lichess
+  test) is moved into version 1.1 (`docs/GOAL-1.1.md`, E11) by the owner's decision.
 - 2026-12-10 – Owner additions during M6: a move sound per piece kind, and a capture animation.

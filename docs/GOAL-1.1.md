@@ -16,6 +16,14 @@ AGPL-3.0, notarized releases). Owner feedback of 2026-12-10 after using 1.0.0.
 | F4 | "Captured pieces could be shown, e.g. collected outside the board." | **Captured-pieces trays** beside the board (each side's captures), sorted by value, with the material balance ("+2"). The capture animation ends with the piece flying into the tray (Reduce Motion: fade into the tray). Also in review, puzzles (when applicable) and Lichess games (it is information, not assistance). Restored correctly after takeback and relaunch. |
 | F5 | "When the game ends, a button to start a new game straight away." | **Quick new game** on the game-end card: "New game" with the same settings, "Swap colours", plus the existing "Review" and "Close". Lichess games: "New game, same time control" (a new seek) and "Back to lobby". |
 
+### Owner decisions (2026-12-10, before the start)
+| Topic | Decision |
+|---|---|
+| Captured pieces (F4) | **Above and below the board**: the opponent's captures above, the owner's below (flipped with the board), material balance (+N) beside them |
+| Hint (F1–F2) | **Tier 3 = best move + at most 2 genuinely good alternatives** (distinct arrow colours, each with a "why"); "only one good move here" when that is the case; **the plan in the same card**, plus a separate "Plan" button |
+| Why? (F3) | **Two buttons**: "Why my move?" (purpose; if weaker: what was better and why) and **"Why that move?"** about the opponent's last move (what it threatens, what it aims at) |
+| v1.0 closure | The owner confirmed the installed 1.0 works (D12 ✓). **The live Lichess test (v1.0 D8) moves into 1.1 as E11.** |
+
 ## 2. Rules for the new explanations (grounding)
 
 - New fact types in code (Coach module): `MovePurpose` (threats created, pieces defended, opponent
@@ -35,8 +43,8 @@ Announce: **"Méret: M → flow: design note [Stop] → phases → release."**
 1. Status card `01_Memory/folyamatban/sakk-08-v11.md` (`szulo: "[[sakk]]"`), updated after every step.
 2. **Design note** `docs/design/v1.1-coach-and-board.md`: fact types, hint/plan UI, tray layout,
    end-card flow, test plan; plus 2 screenshots/mock-ups of the hint card with alternatives and
-   of the trays (EN + HU). **[Stop]** one AskUserQuestion with the open choices (e.g. tray position:
-   above/below the board or beside it; how many alternatives; Plan button placement). Approval =
+   of the trays (EN + HU). **[Stop]** one AskUserQuestion: approval of the design note (the main
+   choices are already decided above; ask only what the design work newly raises). Approval =
    batch approval for the phases.
 3. Phases (each: implement, tests, EN/HU screenshots inspected, commit, separate push, LOG entry):
    1. Coach facts: `MovePurpose`, `Candidate`, `PlanFacts` + validator + templates + fixtures.
@@ -61,15 +69,18 @@ Announce: **"Méret: M → flow: design note [Stop] → phases → release."**
 | E8 | Fair play | `scripts/check-fairplay.sh` PASS; the online UI test still finds no hint/why/plan/alternative control in a Lichess game |
 | E9 | Look and performance | EN + HU screenshots of the changed screens reviewed; `PerformanceUITests` still green (120 Hz, p99 ≤ 17 ms) |
 | E10 | Release | Notarized, stapled 1.1.0 DMG (`spctl -a -vv` accepted), installed in /Applications, GitHub release published, and **the owner confirms** the new features work on their Mac |
+| E11 | Lichess live (v1.0 D8) | **The owner confirms** a real rapid game and a correspondence move played through the installed 1.1.0, with a "your move" notification and the menu bar count; the finished game appears in History and its review opens |
 
-Print the E1–E10 table with the exact command/check and observed result for each item in one final
+Print the E1–E11 table with the exact command/check and observed result for each item in one final
 message; then the closing LOG entry and the status card set to `kesz`.
 
 ## Starting command
 
 ```
-/goal Build Hussar 1.1 exactly as specified in 20_Projects/sakk/.src/docs/GOAL-1.1.md (on top of docs/GOAL.md, whose fixed decisions still hold). Read both before starting and again after every context compaction. Process: design note first, then one Stop as a single AskUserQuestion with the open choices, waiting for the owner's answer; after approval run the phases autonomously. Keep the vault rules: update 01_Memory/folyamatban/sakk-08-v11.md after every step, a LOG.md entry after every phase, English commit messages, commit and push as separate commands, no server change without the owner's explicit approval. Never give any AI assistance in Lichess games, and no hints in Practice games before they end. The LLM only words facts computed in code; every new explanation goes through the grounding validator with a template fallback. The goal is met only when one final message prints the GOAL-1.1.md Definition of Done table E1-E10 with, for every item, the exact command or check run and its observed passing result, and the owner has confirmed in this conversation that the installed notarized 1.1.0 build works on their Mac. The goal is impossible if the owner rejects the plan at the Stop or declares the project stopped. Or stop after 150 turns.
+/goal Build Hussar 1.1 exactly as specified in 20_Projects/sakk/.src/docs/GOAL-1.1.md (on top of docs/GOAL.md, whose fixed decisions still hold). Read both before starting and again after every context compaction. Process: design note first, then one Stop as a single AskUserQuestion with the open choices, waiting for the owner's answer; after approval run the phases autonomously. Keep the vault rules: update 01_Memory/folyamatban/sakk-08-v11.md after every step, a LOG.md entry after every phase, English commit messages, commit and push as separate commands, no server change without the owner's explicit approval. Never give any AI assistance in Lichess games, and no hints in Practice games before they end. The LLM only words facts computed in code; every new explanation goes through the grounding validator with a template fallback. The goal is met only when one final message prints the GOAL-1.1.md Definition of Done table E1-E11 with, for every item, the exact command or check run and its observed passing result, and the owner has confirmed in this conversation that the installed notarized 1.1.0 build works on their Mac, including the live Lichess test (E11). The goal is impossible if the owner rejects the plan at the Stop or declares the project stopped. Or stop after 150 turns.
 ```
 
 ## Change log
 - 2026-12-10 – First version, from the owner's feedback on 1.0.0.
+- 2026-12-10 – Owner decisions added (trays above/below, hint = best + ≤ 2 alternatives + plan,
+  two Why buttons); v1.0's D8 moved here as E11.
