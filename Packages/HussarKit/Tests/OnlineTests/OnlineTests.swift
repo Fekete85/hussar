@@ -147,7 +147,8 @@ struct LoopbackTests {
         #expect(r.port != 0)
         async let code = r.code(timeout: .seconds(10))
         let (data, _) = try await URLSession.shared.data(from: URL(string: "http://localhost:\(r.port)/?code=abc&state=s1")!)
-        #expect(String(decoding: data, as: UTF8.self).contains("signed in"))
+        let page = String(decoding: data, as: UTF8.self)
+        #expect(page.contains("signed in to Lichess") || page.contains("Bejelentkeztél a Lichessbe"))
         #expect(try await code == "abc")
     }
 }
