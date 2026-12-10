@@ -47,6 +47,24 @@ public struct OnlineGameState: Sendable, Equatable {
         return .realTime(minutes: initial / 60, increment: inc)
     }
 
+    /// The finished game as a record (for the review after the game: never while it runs).
+    public var finishedRecord: GameRecord? {
+        guard isOver, status != "aborted", !moves.isEmpty else { return nil }
+        let outcome: GameOutcome
+        switch (status, winner) {
+        case ("mate", let w?): outcome = .checkmate(winner: w)
+        case ("resign", let w?): outcome = .resigned(winner: w)
+        case ("outoftime", let w?), ("timeout", let w?): outcome = .timeout(winner: w)
+        case ("stalemate", _): outcome = .stalemate
+        case (_, let w?): outcome = .resigned(winner: w)
+        default: outcome = .drawAgreed
+        }
+        var r = GameRecord(mode: .lichess, startFEN: initialFEN, uciMoves: moves, playerColor: myColor,
+                           opponentName: myColor == .white ? black : white, outcome: outcome)
+        r.id = GameRecord.lichessID(id)
+        return r
+    }
+
     public var isOver: Bool { !["created", "started"].contains(status) }
     public var sideToMove: PieceColor { moves.count % 2 == 0 ? whiteFirst : whiteFirst.opposite }
     var whiteFirst: PieceColor { initialFEN.split(separator: " ").dropFirst().first == "b" ? .black : .white }

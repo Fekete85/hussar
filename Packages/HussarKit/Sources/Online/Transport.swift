@@ -37,3 +37,14 @@ public enum LichessError: Error, Equatable {
     case badResponse
     case authFailed(String)
 }
+
+/// A short message for the UI; nil for a cancelled request (e.g. the seek ends when the game starts).
+public func lichessErrorMessage(_ error: Error) -> String? {
+    if error is CancellationError { return nil }
+    if let u = error as? URLError {
+        if u.code == .cancelled { return nil }
+        return u.localizedDescription
+    }
+    if case LichessError.http(let code) = error { return "Lichess HTTP \(code)" }
+    return error.localizedDescription
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 – 2026-12-10
+- **Review right after a Lichess game:** the end card of a finished Lichess game opens its review
+  (mistakes explained, retry cards) at once; analysis stays impossible while a game runs.
+- **Fix:** returning to the lobby showed a raw "cancelled" network error (the seek request is
+  cancelled on purpose when the game starts); Lichess errors are now short messages.
+
 ## 1.1.2 – 2026-12-10
 - The browser page after the Lichess sign-in has the app's look: its icon, ivory and forest green
   over a faint board pattern, light and dark mode, English or Hungarian by the browser's language;

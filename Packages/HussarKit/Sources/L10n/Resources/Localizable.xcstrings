@@ -1009,6 +1009,22 @@
         }
       }
     },
+    "Game over. Analysis is allowed now: review it here or later in your history.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game over. Analysis is allowed now: review it here or later in your history."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vége a játszmának. Most már elemezheted: nézd át itt, vagy később az Előzményekben."
+          }
+        }
+      }
+    },
     "Goal: checkmate": {
       "localizations": {
         "en": {

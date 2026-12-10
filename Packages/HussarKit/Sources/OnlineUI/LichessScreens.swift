@@ -15,7 +15,12 @@ public struct LichessScreen: View {
         Group {
             if let g = controller.current {
                 OnlineGameScreen(game: g, close: { controller.close() },
-                                 seek: { s in controller.close(); controller.seek(s) })
+                                 seek: { s in controller.close(); controller.seek(s) },
+                                 review: controller.onReview.map { open in {
+                                     // only a finished game has a record: no analysis while it runs
+                                     guard let rec = g.state?.finishedRecord else { return }
+                                     controller.close(); open(rec)
+                                 } })
             } else {
                 switch controller.status {
                 case .offline: offline
@@ -147,6 +152,7 @@ struct OnlineGameScreen: View {
     @Bindable var game: OnlineGameController
     let close: () -> Void
     var seek: (LichessClient.Seek) -> Void = { _ in }
+    var review: (() -> Void)?
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var draft = ""
@@ -220,6 +226,7 @@ struct OnlineGameScreen: View {
         .overlay {
             if showEndCard, let st = game.state, st.isOver {
                 OnlineEndCard(state: st, newGame: st.sameTimeControlSeek.map { s in { showEndCard = false; seek(s) } },
+                              review: st.finishedRecord != nil ? review : nil,
                               lobby: close) { withAnimation { showEndCard = false } }
                     .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
             }
@@ -245,6 +252,7 @@ struct OnlineGameScreen: View {
 struct OnlineEndCard: View {
     let state: OnlineGameState
     let newGame: (() -> Void)?
+    let review: (() -> Void)?
     let lobby: () -> Void
     let dismiss: () -> Void
 
@@ -253,7 +261,13 @@ struct OnlineEndCard: View {
             Image(systemName: state.winner == nil ? "hands.clap.fill" : (state.winner == state.myColor ? "crown.fill" : "flag.fill"))
                 .font(.system(size: 40)).foregroundStyle(Theme.gold)
             Text(headline, bundle: .l10n).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
-            Text("Game over – the review is in your history", bundle: .l10n).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text("Game over. Analysis is allowed now: review it here or later in your history.", bundle: .l10n)
+                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+            if let review {
+                Button(action: review) { Label { Text("Review the game", bundle: .l10n) } icon: { Image(systemName: "magnifyingglass") }.frame(minWidth: 200) }
+                    .buttonStyle(.borderedProminent).tint(Theme.gold)
+                    .accessibilityIdentifier("online-endcard-review")
+            }
             if let newGame {
                 Button(action: newGame) { Text("New game, same time control", bundle: .l10n).frame(minWidth: 200) }
                     .buttonStyle(.borderedProminent).tint(Theme.forest)

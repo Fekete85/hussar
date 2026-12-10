@@ -83,6 +83,12 @@ public final class AppModel {
         Sounds.preload()
         if arguments.contains("-perfDemo") { runPerfDemo() }
         online.onFinishedGame = { [weak self] pgn, color, id in self?.importLichess(pgn: pgn, color: color, id: id) }
+        // review a finished Lichess game straight from its end card (analysis only after the game)
+        online.onReview = { [weak self] rec in
+            guard let self, rec.mode == .lichess, rec.outcome != nil else { return }
+            if (try? self.store?.game(rec.id)) == nil { try? self.store?.save(rec, isOpen: false) }
+            self.showReview(rec)
+        }
         let center = NotificationCenter.default
         for name in [NSApplication.willResignActiveNotification, NSApplication.willTerminateNotification] {
             observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
@@ -142,8 +148,7 @@ public final class AppModel {
         var rec = GameRecord(mode: .lichess, startFEN: doc.game.startFEN, uciMoves: doc.game.uciMoves, playerColor: color,
                              opponentName: opponent, outcome: doc.game.outcome)
         // a stable id per Lichess game, so a re-import updates instead of duplicating
-        let h = Array(SHA256.hash(data: Data("lichess-game-\(id)".utf8)))
-        rec.id = UUID(uuid: (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], h[8], h[9], h[10], h[11], h[12], h[13], h[14], h[15]))
+        rec.id = GameRecord.lichessID(id)
         try? store?.save(rec, isOpen: false)
     }
 

@@ -5,6 +5,8 @@ import Foundation
 public final class StubTransport: LichessTransport, @unchecked Sendable {
     private let lock = NSLock()
     private var moves = ["e2e4", "e7e5"]
+    /// "started", or "resign" after the owner resigned (the review after the game is tested with it).
+    private var status = "started"
     private var continuations: [AsyncThrowingStream<String, Error>.Continuation] = []
     private let replies = ["b8c6", "g8f6", "f8c5", "d7d6", "c8g4", "a7a6", "h7h6", "b7b5"]
 
@@ -30,7 +32,15 @@ public final class StubTransport: LichessTransport, @unchecked Sendable {
             }
             return (Data(#"{"ok":true}"#.utf8), 200)
         }
-        if path.hasSuffix("/resign") || path.hasSuffix("/abort") || path.contains("/draw/") { return (Data("{}".utf8), 200) }
+        if path.hasSuffix("/resign") {
+            let line: String = lock.withLock { status = "resign"; return state() }
+            Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(200))
+                self?.lock.withLock { self?.continuations.forEach { $0.yield(line) } }
+            }
+            return (Data("{}".utf8), 200)
+        }
+        if path.hasSuffix("/abort") || path.contains("/draw/") { return (Data("{}".utf8), 200) }
         if path.hasPrefix("/api/challenge/") { return (Data(#"{"challenge":{"id":"c1"}}"#.utf8), 200) }
         if path == "/api/board/seek" { return (Data("{}".utf8), 200) }
         if path.hasPrefix("/game/export/") { return (Data("[Event \"Stub\"]\n\n1. e4 e5 *\n".utf8), 200) }
@@ -39,7 +49,7 @@ public final class StubTransport: LichessTransport, @unchecked Sendable {
     }
 
     private func state() -> String {
-        #"{"type":"gameState","moves":"\#(moves.joined(separator: " "))","status":"started"}"#
+        #"{"type":"gameState","moves":"\#(moves.joined(separator: " "))","status":"\#(status)"\#(status == "resign" ? #","winner":"black""# : "")}"#
     }
 
     public func lines(for request: URLRequest) async throws -> AsyncThrowingStream<String, Error> {

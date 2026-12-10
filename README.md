@@ -13,8 +13,8 @@ move; if good, why the natural alternative is worse) and **"Why that move?"** ab
 last move. All facts come from code; the LLM only words them and every text is validated. Captured
 pieces collect in **trays above and below the board** with the material balance (+N); a captured
 piece flies into its tray (Reduce Motion: it fades). The game-end card starts a **new game with the
-same settings** or with **colours swapped** in one click; after a Lichess game, a new seek with the
-same time control or back to the lobby.
+same settings** or with **colours swapped** in one click; after a Lichess game, its review (analysis only
+once the game is over), a new seek with the same time control, or back to the lobby.
 
 **Version 1.0:** animated 2D board, English/Hungarian UI and notation, autosave and
 resume; play Maia-3 (600–2600 or adaptive) in Learn mode (no clock, three-tier hints, takeback,

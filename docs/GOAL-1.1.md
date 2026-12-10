@@ -94,3 +94,6 @@ message; then the closing LOG entry and the status card set to `kesz`.
   VStack the demo is back at 0.8–1.2 % hitches, so the limit stays 2 %.
 - 2026-12-10 – E11 found a sign-in bug in 1.1.0 (redirect to localhost:0). Owner: fix released as
   **1.1.1** (new GitHub release); E10 and E11 refer to the installed 1.1.1.
+- 2026-12-10 – During E11 (owner): a Review button on the Lichess end card (analysis after the game is
+  allowed by GOAL.md §2); raw network errors replaced by short messages. Released as 1.1.3 with the
+  1.1.2 sign-in page; E10/E11 refer to the installed 1.1.3.

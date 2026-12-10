@@ -169,3 +169,27 @@ struct SignInPageTests {
         }
     }
 }
+
+@Suite("Finished Lichess game → review record")
+struct FinishedRecordTests {
+    func state(_ status: String, winner: PieceColor?) -> OnlineGameState {
+        OnlineGameState(id: "abc", white: "me", black: "you", myColor: .white, initialFEN: GameState.standardFEN,
+                        moves: ["e2e4", "e7e5"], status: status, winner: winner, clock: nil, daysPerTurn: 3, speed: "correspondence", drawOffer: nil)
+    }
+
+    @Test func onlyAFinishedGameHasARecord() {
+        #expect(state("started", winner: nil).finishedRecord == nil)       // never during the game
+        #expect(state("aborted", winner: nil).finishedRecord == nil)
+        let r = state("mate", winner: .black).finishedRecord
+        #expect(r?.outcome == .checkmate(winner: .black) && r?.mode == .lichess && r?.opponentName == "you" && r?.uciMoves.count == 2)
+        #expect(r?.id == GameRecord.lichessID("abc"))                    // same id as the later PGN import
+        #expect(state("resign", winner: .white).finishedRecord?.outcome == .resigned(winner: .white))
+        #expect(state("draw", winner: nil).finishedRecord?.outcome == .drawAgreed)
+    }
+
+    @Test func cancelledRequestsAreNotErrors() {
+        #expect(lichessErrorMessage(URLError(.cancelled)) == nil)
+        #expect(lichessErrorMessage(CancellationError()) == nil)
+        #expect(lichessErrorMessage(URLError(.notConnectedToInternet)) != nil)
+    }
+}

@@ -38,4 +38,28 @@ final class OnlineUITests: XCTestCase {
         for id in ["hint", "plan", "coach-why-mine", "coach-why-theirs", "arrow-1", "takeback"] { XCTAssertFalse(app.descendants(matching: .any)[id].exists) }
         print("D9 ONLINE UI: online game shown, move played (Nf3 → Nc6), no hint/coach/takeback/analysis control present")
     }
+
+    /// After the game (owner resigns in the stub): the end card offers the review – analysis is
+    /// allowed only now – and it opens with the game's moves.
+    func testReviewAfterTheLichessGame() {
+        app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-lichessStub", "-noLLM", "-AppleLanguages", "(en)", "-HussarLanguage", "en", "-ApplePersistenceIgnoreState", "YES"]
+        app.launch(); app.activate()
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 20))
+        app.descendants(matching: .any)["sidebar-lichess"].click()
+        XCTAssertTrue(app.buttons["lichess-game-stub1"].waitForExistence(timeout: 10))
+        app.buttons["lichess-game-stub1"].click()
+        XCTAssertTrue(app.staticTexts["online-turn"].waitForExistence(timeout: 10))
+        square("g1").click(); square("f3").click()
+        let moves = app.descendants(matching: .any)["online-moves"]
+        let replied = NSPredicate(format: "label CONTAINS 'Nc6' OR value CONTAINS 'Nc6'")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: replied, object: moves)], timeout: 10), .completed)
+        XCTAssertFalse(app.descendants(matching: .any)["online-endcard-review"].exists, "no review while the game runs")
+        app.buttons["Resign"].click()
+        let review = app.buttons["online-endcard-review"]
+        XCTAssertTrue(review.waitForExistence(timeout: 10), "end card with Review")
+        review.click()
+        XCTAssertTrue(app.descendants(matching: .any)["review-screen"].waitForExistence(timeout: 10))
+        print("E11 SUPPORT: after the Lichess game (resigned) the end card opened the review of the 4-move game")
+    }
 }

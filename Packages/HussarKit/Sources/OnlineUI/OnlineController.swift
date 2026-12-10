@@ -69,6 +69,12 @@ public final class OnlineController {
         return rep.representation(using: .png, properties: [:])
     }
 
+    /// Opens the review of a finished game (set by the app; the analysis lives outside the online modules).
+    public var onReview: ((GameRecord) -> Void)?
+
+    /// A short message for the UI; nil for a cancelled request (e.g. the seek ends when the game starts).
+    nonisolated static func describe(_ error: Error) -> String? { lichessErrorMessage(error) }
+
     public func signIn() {
         guard !offline else { status = .offline("offline"); return }
         status = .signingIn
@@ -81,7 +87,7 @@ public final class OnlineController {
                 TokenStore.save(token)
                 connect(token: token)
             } catch {
-                status = .signedOut; lastError = "\(error)"
+                status = .signedOut; lastError = Self.describe(error)
             }
         }
     }
@@ -109,7 +115,7 @@ public final class OnlineController {
             } catch LichessError.http(401) {
                 TokenStore.delete(); status = .signedOut
             } catch {
-                status = .offline("\(error)")
+                status = .offline(Self.describe(error) ?? "")
             }
         }
     }
@@ -131,7 +137,7 @@ public final class OnlineController {
             games = list.sorted { ($0.isMyTurn ? 0 : 1, $0.id) < ($1.isMyTurn ? 0 : 1, $1.id) }
             if status != .online { status = .online }
         } catch {
-            if case LichessError.http = error { lastError = "\(error)" } else { status = .offline("\(error)") }
+            if case LichessError.http = error { lastError = Self.describe(error) } else { status = .offline(Self.describe(error) ?? "") }
         }
     }
 
@@ -192,7 +198,7 @@ public final class OnlineController {
         guard let c = client else { return }
         seeking = true; lastError = nil
         seekTask = Task {
-            do { try await c.seek(s) } catch { lastError = "\(error)" }
+            do { try await c.seek(s) } catch { lastError = Self.describe(error) }
             if case .correspondence = s { seeking = false; await refresh() }
         }
     }
@@ -203,14 +209,14 @@ public final class OnlineController {
         guard let c = client, !username.isEmpty else { return }
         Task {
             do { _ = try await c.challenge(username, clockMinutes: minutes, increment: increment, days: days); lastError = nil }
-            catch { lastError = "\(error)" }
+            catch { lastError = Self.describe(error) }
         }
     }
 
     public func accept(_ id: String) {
         guard let c = client else { return }
         challenges.removeAll { $0.id == id }
-        Task { do { try await c.accept(challenge: id) } catch { lastError = "\(error)" } }
+        Task { do { try await c.accept(challenge: id) } catch { lastError = Self.describe(error) } }
     }
 
     public func decline(_ id: String) {
@@ -295,7 +301,7 @@ public final class OnlineGameController {
                     LichessParse.gameLine(line, into: &s, me: me)
                     if let s, s != self.state { self.update(s) }
                 }
-            } catch { self?.error = "\(error)" }
+            } catch { self?.error = OnlineController.describe(error) }
         }
     }
 
@@ -324,7 +330,7 @@ public final class OnlineGameController {
         game = g; board.animateLastMove(of: g); board.movableSide = nil
         Task {
             do { try await client.move(id, uci: uci); moved() }
-            catch { self.error = "\(error)"; if let s = self.state, let back = try? s.game() { self.game = back; self.board.show(back); self.board.movableSide = s.myColor } }
+            catch { self.error = OnlineController.describe(error); if let s = self.state, let back = try? s.game() { self.game = back; self.board.show(back); self.board.movableSide = s.myColor } }
         }
     }
 
