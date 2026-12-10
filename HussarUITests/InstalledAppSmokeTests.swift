@@ -1,11 +1,12 @@
 import XCTest
 
-/// D12 support: the notarized build in /Applications runs Maia, Stockfish, the coach and the
+/// D12 / E10 support: the notarized build in /Applications runs Maia, Stockfish, the coach and the
 /// puzzles under the hardened runtime. Uses a throwaway store (-uitest); skipped if not installed.
 final class InstalledAppSmokeTests: XCTestCase {
     func testInstalledNotarizedBuild() throws {
         let url = URL(fileURLWithPath: "/Applications/Hussar.app")
         try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "Hussar is not installed")
+        let version = Bundle(url: url)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let app = XCUIApplication(url: url)
         app.launchArguments = ["-uitest", "-fastOpponent", "-uitestHooks", "-AppleLanguages", "(en)", "-HussarLanguage", "en",
                                "-ApplePersistenceIgnoreState", "YES"]
@@ -30,6 +31,12 @@ final class InstalledAppSmokeTests: XCTestCase {
         for _ in 0..<3 { hint.click() }
         let card = app.descendants(matching: .any)["candidate-1"]
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value MATCHES '^[a-h][1-8].*'"), object: card)], timeout: 30), .completed, "Stockfish hint missing")
+        // 1.1: alternatives with ranks, the plan, the trays
+        XCTAssertTrue(app.descendants(matching: .any)["candidate-rank-1"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["plan-text"].waitForExistence(timeout: 60), "no plan")
+        XCTAssertTrue(app.descendants(matching: .any)["tray-white"].exists && app.descendants(matching: .any)["tray-black"].exists)
+        let candidates = (1...3).filter { app.descendants(matching: .any)["candidate-\($0)"].exists }.count
+        let plan = app.descendants(matching: .any)["plan-text"].text
         app.radioButtons["Coach"].firstMatch.click()
         app.buttons["coach-why-mine"].click()
         let answer = app.descendants(matching: .any)["coach-answer"].firstMatch
@@ -37,6 +44,6 @@ final class InstalledAppSmokeTests: XCTestCase {
         let answerText = answer.text, hintMove = card.value as? String ?? ""
         app.descendants(matching: .any)["sidebar-puzzles"].click()
         XCTAssertTrue(app.staticTexts["puzzle-rating"].waitForExistence(timeout: 10))
-        print("D12 INSTALLED SMOKE: Maia answered \(maiaMove), hint \(hintMove), coach: \(answerText.prefix(60)), puzzle \(app.staticTexts["puzzle-rating"].text)")
+        print("E10 INSTALLED SMOKE \(version): \(candidates) candidates, plan: \(plan.prefix(70)), trays shown; Maia answered \(maiaMove), hint \(hintMove), coach: \(answerText.prefix(60)), puzzle \(app.staticTexts["puzzle-rating"].text)")
     }
 }

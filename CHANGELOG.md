@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.1.0 – 2026-12-10
+From the owner's feedback on 1.0 ([brief](docs/GOAL-1.1.md), [design](docs/design/v1.1-coach-and-board.md)).
+
+- **Hint with alternatives** (Learn): the best move and up to two genuinely good alternatives, with
+  numbered arrows in distinct colours, "best / also good / playable but slower" and what each move
+  does; "Only one good move here" when that is the case.
+- **Plan**: the likely plan of the next moves in the hint card and on its own Plan button, next to
+  your own note ("Your plan: …").
+- **"Why my move?"** explains the purpose of your move (threats, defence, development, centre,
+  castling, open files, passed pawns, what it prepares); for a weaker move the refutation and the
+  better move; for a good move why the natural (human-likely) alternative is worse.
+  **"Why that move?"** explains your opponent's last move from your side.
+- **Captured-pieces trays** above and below the board with the material balance; a captured piece
+  flies into its tray (Reduce Motion: it fades). In games, review, puzzles and Lichess games.
+- **Quick new game** on the end card: New game (same settings) and Swap colours; after a Lichess
+  game a new seek with the same time control, or back to the lobby.
+- All facts still come from code; every new explanation is checked by the grounding validator and
+  falls back to EN/HU templates. No assistance of any kind in Lichess games; no hints or "why" in
+  Practice games before they end.
+
+## 1.0.0 – 2026-12-10
+First release: Learn and Practice against Maia-3, review and coach, puzzles, endgame drills,
+Lichess play without assistance, EN/HU.

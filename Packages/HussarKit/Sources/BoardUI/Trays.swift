@@ -15,7 +15,7 @@ public struct BoardWithTrays: View {
 
     public init(model: BoardModel, shadow: Bool = true) { self.model = model; self.shadow = shadow }
 
-    static let space = "board-with-trays"
+    nonisolated static let space = "board-with-trays"
 
     // A plain VStack: a GeometryReader around the board cost ~1 % extra frame hitches
     // (the whole window re-laid out during piece animations).
@@ -105,7 +105,7 @@ struct TrayRow: View {
     }
 
     /// x of slot `i`: pieces of one kind overlap, a small gap between kinds.
-    static func slotX(_ i: Int, _ kinds: [PieceKind], _ h: CGFloat) -> CGFloat {
+    nonisolated static func slotX(_ i: Int, _ kinds: [PieceKind], _ h: CGFloat) -> CGFloat {
         var x: CGFloat = 0
         for j in 0..<i { x += kinds[j] == kinds[j + 1] ? h * 0.45 : h * 0.85 }
         return x

@@ -67,3 +67,6 @@ Source files: `Assets/Source/candidates/`. Prompts: STYLE (v1) + the SUBJECT bel
 | `icon-c.png` | GPT Image 2.6 | 2k, high, 1:1 | 2 | 0bcc963c | Friendly smiling ivory knight with plume on a 2×2 board corner, gold sun, forest green |
 
 Candidates: **17.75** credits.
+
+## Version 1.1
+No new Higgsfield assets: the trays reuse the piece set; arrow and badge colours are code (gold `#C9A24A`, blue `#3E7CB1`, slate `#6B7A8F`). No credits used.
